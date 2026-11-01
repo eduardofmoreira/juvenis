@@ -23,6 +23,7 @@ $primeiroNome = explode(' ', $eu['nome'])[0];
 cabecalho('Meu painel', '../', null, menuJuvenil());
 ?>
 <section class="painel cartao-eu">
+  <p class="pass-topo eyebrow"><span>Passaporte do Céu</span><span>Filipenses 3:20</span></p>
   <?php if ($imagem): ?>
     <img class="avatar grande" src="<?= e($imagem) ?>" alt="Seu avatar">
   <?php else: ?>
@@ -44,6 +45,7 @@ cabecalho('Meu painel', '../', null, menuJuvenil());
     <span>talentos</span>
     <a class="btn" href="loja.php">Ir à loja</a>
   </div>
+  <p class="mrz" aria-hidden="true"><?= e(linhaPassaporte($eu['nome'], $x['nivel'], $x['xp'])) ?></p>
 </section>
 
 <section class="painel">

@@ -25,8 +25,9 @@ cabecalho('Entrar', '../', null, []);
   <h1>Olá, juvenil!</h1>
   <p class="muted">Digite o código que o professor entregou para ver seu XP, seus selos e a loja de talentos.</p>
   <?php if ($erro): ?><div class="aviso erro"><?= e($erro) ?></div><?php endif; ?>
-  <form method="post" class="painel">
+  <form method="post" class="painel capa">
     <?= campoCsrf() ?>
+    <span class="eyebrow">Passaporte do Céu</span>
     <label for="codigo">Seu código</label>
     <input type="text" id="codigo" name="codigo" value="<?= e($codigo) ?>" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EF23" class="campo-codigo" required autofocus>
     <div class="acoes"><button type="submit">Entrar</button></div>

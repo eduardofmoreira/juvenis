@@ -11,6 +11,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - No **JS do src** pode usar sintaxe moderna, porque o Babel converte. **Não use APIs novas sem polyfill.** Os polyfills que já existem estão no topo do `<script>`: `padStart`, `toggleAttribute`, `NodeList.forEach`. Evite `Object.entries/values`, `Array.flat`, `replaceAll`, `.at()`, `e.key` puro (use o `KEYS` com `keyCode`), `[...NodeList]` (use `[].slice.call`) e `fetch`.
 - No **CSS do src** pode usar `clamp/min/max/color-mix/var()/inset`, porque o `build.py` cria a alternativa antiga sozinho. Estes recursos precisam de regra manual no bloco `.legacy`: **grid, `gap` em flex, `aspect-ratio`, `display:contents`, `:focus-visible`** e gradientes com duas posições na mesma cor (`cor 0 8px`).
 - **Interface em português do Brasil**, para adolescentes de 12 a 14 anos, e legível numa TV a 3 m.
+- **Identidade visual "Passaporte do Céu"** (Filipenses 3:20), igual na plataforma e no `publico/estilo.css`: fundo tinta-índigo `#181634`, painéis `#242150`, texto `#f7f2e8` e ouro `#ffc94d` nas ações. Títulos em Big Shoulders Display, texto em Atkinson Hyperlegible Next e rótulos e datas em Space Mono. As lições são carimbos de visto (moldura dupla na cor da lição, levemente inclinados, com "Concluída" nas que já passaram). Os selos e as peças conquistadas seguem o mesmo carimbo, e o painel do juvenil é a página de identidade do passaporte (`linhaPassaporte()` em `app/layout.php`).
 
 ## Arquitetura do `src/plataforma.src.html`
 
@@ -46,7 +47,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 **Navegador antigo**
 - O JS detecta navegadores sem `aspect-ratio` e adiciona `class="legacy"` no `<html>`. O bloco `.legacy` do CSS refaz o layout com flex e margens.
-- Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em laranja.
+- Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em ouro (`--torch`).
 
 ## Build (`build.py`)
 

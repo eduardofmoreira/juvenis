@@ -21,7 +21,7 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title><?= e($titulo) ?> · Juvenis</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="<?= e($base) ?>estilo.css">
 </head>
 <body>
@@ -73,6 +73,22 @@ function iniciais($nome)
 function menuJuvenil()
 {
     return [['./', 'Meu painel'], ['loja.php', 'Loja'], ['sair.php', 'Sair']];
+}
+
+/**
+ * Linha de leitura do "Passaporte do Céu" (como a faixa de letras no pé de um passaporte):
+ * P<CEU<NOME<SOBRENOME<<NIVEL2<<124XP<<<…  Só letras sem acento, números e "<".
+ */
+function linhaPassaporte($nome, $nivel, $xp)
+{
+    $nome = strtr(mb_strtoupper($nome), [
+        'Á' => 'A', 'À' => 'A', 'Â' => 'A', 'Ã' => 'A', 'Ä' => 'A', 'É' => 'E', 'Ê' => 'E', 'È' => 'E', 'Ë' => 'E',
+        'Í' => 'I', 'Ì' => 'I', 'Î' => 'I', 'Ï' => 'I', 'Ó' => 'O', 'Ò' => 'O', 'Ô' => 'O', 'Õ' => 'O', 'Ö' => 'O',
+        'Ú' => 'U', 'Ù' => 'U', 'Û' => 'U', 'Ü' => 'U', 'Ç' => 'C', 'Ñ' => 'N',
+    ]);
+    $nome = trim(preg_replace('/[^A-Z0-9]+/', '<', $nome), '<');
+    $linha = 'P<CEU<' . $nome . '<<NIVEL' . (int) $nivel . '<<' . (int) $xp . 'XP<<FILIPENSES<3<20';
+    return str_pad($linha, 88, '<');
 }
 
 /** Barra de progresso (0 a 100). */

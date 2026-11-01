@@ -1,39 +1,49 @@
-/* Login e área administrativa. Sem grid, sem gap e sem variáveis CSS:
-   funciona no navegador da TV (Chromium 47) e em qualquer celular. */
+/* Login, área administrativa e área do juvenil. Sem grid, sem gap e sem variáveis CSS:
+   funciona no navegador da TV (Chromium 47) e em qualquer celular.
+   Identidade "Passaporte do Céu" (a mesma da plataforma):
+   tinta #181634 · página #242150 · fundo de campo #100e26 · linha #3b3772
+   papel #f7f2e8 · apagado #b4afd9 · ouro #ffc94d (sombra #a87512) · verde #5be3a0 · vermelho #ff5d6e
+   Big Shoulders Display (títulos) · Atkinson Hyperlegible Next (texto) · Space Mono (rótulos e códigos) */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#141c2e;color:#f3efe6;font-family:"Nunito",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.45}
-a{color:#ffb347}
-h1,h2{font-family:"Lilita One","Arial Black",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0 0 12px}
-h1{font-size:30px;color:#ffb347}
-h2{font-size:22px}
+body{margin:0;background:#181634;background:-webkit-radial-gradient(50% 0,110% 420px,#2c2866 0,#181634 100%) no-repeat,#181634;background:radial-gradient(110% 420px at 50% 0,#2c2866 0,#181634 100%) no-repeat,#181634;color:#f7f2e8;font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.45}
+a{color:#ffc94d}
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow","Arial Black",sans-serif;font-weight:800;line-height:1;margin:0 0 12px}
+h1{font-size:40px;color:#f7f2e8}
+h2{font-size:28px}
 .wrap{max-width:960px;margin:0 auto;padding:16px}
 .estreito{max-width:440px}
+.rotulo-mono,.eyebrow{font:700 12px/1.3 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#ffc94d}
 
-.topo{background:#0d1322;border-bottom:2px solid #2f3d5e}
+.topo{background:#100e26;border-bottom:2px solid #3b3772}
 .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
-.topo .marca{font-family:"Lilita One","Arial Black",system-ui,sans-serif;font-size:22px;color:#ffb347;text-decoration:none;margin:4px 16px 4px 0}
-.topo nav a{margin:4px 0 4px 12px}
+.topo .marca{font:900 28px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#ffc94d;text-decoration:none;margin:4px 16px 4px 0;letter-spacing:.01em}
+.topo nav a{margin:4px 0 4px 14px;font-weight:700;color:#f7f2e8;text-decoration:none;border-bottom:2px solid #3b3772;padding-bottom:1px}
+.topo nav a:hover,.topo nav a:focus{border-bottom-color:#ffc94d;color:#ffc94d}
 
-.painel{background:#1e2942;border:2px solid #2f3d5e;border-radius:18px;padding:20px;margin:16px 0}
-.muted{color:#a6afc6}
-.aviso{border-radius:14px;padding:12px 16px;margin:16px 0;font-weight:800}
-.aviso.ok{background:#173a2a;border:2px solid #6fe39a;color:#c9f7db}
-.aviso.erro{background:#3d1a1a;border:2px solid #ff6b5b;color:#ffd1cb}
+.painel{background:#242150;border:2px solid #3b3772;border-radius:12px;padding:20px;margin:16px 0}
+.muted{color:#b4afd9}
+.aviso{border-radius:10px;padding:12px 16px;margin:16px 0;font-weight:700}
+.aviso.ok{background:#173a33;border:2px solid #5be3a0;color:#cdf8e2}
+.aviso.erro{background:#3e1830;border:2px solid #ff5d6e;color:#ffd3d8}
 .aviso ul{margin:6px 0 0;padding-left:20px}
 
-label{display:block;font-weight:800;margin:14px 0 6px}
-input[type=text],input[type=email],input[type=password],input[type=date]{
-  display:block;width:100%;font:inherit;color:#f3efe6;background:#0d1322;border:2px solid #2f3d5e;border-radius:12px;padding:10px 12px}
-input:focus{outline:3px solid #ffb347;outline-offset:1px;border-color:#ffb347}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number]{
+  display:block;width:100%;font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;border-radius:10px;padding:10px 12px}
+input:focus,select:focus{outline:3px solid #ffc94d;outline-offset:1px;border-color:#ffc94d}
 .check{display:flex;align-items:center;font-weight:700;margin:14px 0}
-.check input{width:22px;height:22px;margin:0 10px 0 0}
-.dica{font-size:14px;color:#a6afc6;margin:4px 0 0}
+.check input{width:22px;height:22px;margin:0 10px 0 0;accent-color:#ffc94d}
+.dica{font-size:14px;color:#b4afd9;margin:4px 0 0}
 
-.btn,button{display:inline-block;font:800 16px "Nunito",ui-sans-serif,system-ui,sans-serif;border-radius:999px;padding:10px 20px;border:2px solid #ffb347;background:#ffb347;color:#1a1206;cursor:pointer;text-decoration:none;margin:4px 8px 4px 0}
-.btn.alt,button.alt{background:transparent;color:#f3efe6;border-color:#2f3d5e}
-.btn.perigo,button.perigo{background:transparent;color:#ff6b5b;border-color:#ff6b5b}
-.btn.pequeno,button.pequeno{font-size:14px;padding:6px 14px}
+.btn,button{display:inline-block;font:800 16px "Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;border-radius:10px;padding:10px 20px;border:2px solid #ffc94d;background:#ffc94d;color:#241a05;cursor:pointer;text-decoration:none;margin:4px 8px 4px 0;box-shadow:0 4px 0 #a87512}
+.btn:active,button:active{-webkit-transform:translateY(2px);transform:translateY(2px);box-shadow:0 2px 0 #a87512}
+.btn:focus,button:focus{outline:3px solid #f7f2e8;outline-offset:2px}
+.btn.alt,button.alt{background:#242150;color:#f7f2e8;border-color:#3b3772;box-shadow:0 4px 0 #100e26}
+.btn.perigo,button.perigo{background:transparent;color:#ff5d6e;border-color:#ff5d6e;box-shadow:none}
+.btn.pequeno,button.pequeno{font-size:14px;padding:6px 14px;box-shadow:0 3px 0 #a87512}
+.btn.alt.pequeno,button.alt.pequeno{box-shadow:0 3px 0 #100e26}
+.btn.perigo.pequeno,button.perigo.pequeno{box-shadow:none}
 .acoes{margin-top:20px}
 
 .barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0}
@@ -41,34 +51,34 @@ input:focus{outline:3px solid #ffb347;outline-offset:1px;border-color:#ffb347}
 
 /* Lista dos juvenis */
 .lista{list-style:none;margin:0;padding:0}
-.lista li{display:flex;align-items:center;flex-wrap:wrap;border-top:2px solid #2f3d5e;padding:12px 0}
+.lista li{display:flex;align-items:center;flex-wrap:wrap;border-top:2px solid #3b3772;padding:12px 0}
 .lista li:first-child{border-top:0}
 .lista .info{-webkit-box-flex:1;-webkit-flex:1 1 220px;flex:1 1 220px;min-width:0;margin:0 12px}
-.lista .nome{font-weight:900;font-size:19px}
-.lista .inativo .nome{text-decoration:line-through;color:#a6afc6}
-.selo{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;background:#2f3d5e;color:#f3efe6;vertical-align:middle}
-.selo.niver{background:#ffb347;color:#1a1206}
+.lista .nome{font-weight:800;font-size:19px}
+.lista .inativo .nome{text-decoration:line-through;color:#b4afd9}
+.selo{display:inline-block;font:700 11px/1.5 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.03em;text-transform:uppercase;border:1.5px solid #b4afd9;border-radius:4px;padding:1px 7px;margin-left:6px;color:#b4afd9;vertical-align:middle}
+.selo.niver{border-color:#ffc94d;color:#ffc94d}
 
-.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#0d1322;border:3px solid #2f3d5e;-webkit-flex:0 0 auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#a6afc6}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#100e26;border:3px solid #3b3772;-webkit-flex:0 0 auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#b4afd9}
 .avatar.grande{width:140px;height:140px;font-size:44px}
 .foto-atual{display:flex;align-items:center;flex-wrap:wrap}
 .foto-atual>*{margin:0 16px 8px 0}
 
 /* Editor de avatar */
-fieldset.avatar-editor{border:2px solid #2f3d5e;border-radius:16px;padding:12px 16px 16px;margin:20px 0}
-fieldset.avatar-editor legend{font-weight:900;padding:0 8px}
+fieldset.avatar-editor{border:2px solid #3b3772;border-radius:12px;padding:12px 16px 16px;margin:20px 0}
+fieldset.avatar-editor legend{font-weight:800;padding:0 8px}
 .avatar-topo{display:flex;flex-wrap:wrap;align-items:center}
 .avatar-topo>*{margin:0 18px 10px 0}
-.rotulo{display:block;font-weight:800;margin:14px 0 6px}
-.seg{display:inline-flex;border:2px solid #2f3d5e;border-radius:999px;overflow:hidden;margin:4px 8px 4px 0;vertical-align:middle}
-.seg label{margin:0;font-weight:800;cursor:pointer}
+.rotulo{display:block;font-weight:700;margin:14px 0 6px}
+.seg{display:inline-flex;border:2px solid #3b3772;border-radius:10px;overflow:hidden;margin:4px 8px 4px 0;vertical-align:middle}
+.seg label{margin:0;font-weight:700;cursor:pointer}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
 .seg span{display:block;padding:8px 18px}
-.seg input:checked+span{background:#ffb347;color:#1a1206}
-.seg input:focus+span{outline:3px solid #f3efe6;outline-offset:-3px}
+.seg input:checked+span{background:#ffc94d;color:#241a05}
+.seg input:focus+span{outline:3px solid #f7f2e8;outline-offset:-3px}
 .galeria{display:flex;flex-wrap:wrap;margin:6px 0}
-.galeria button{background:transparent;border:3px solid transparent;border-radius:50%;padding:0;margin:0 6px 6px 0;width:70px;height:70px;cursor:pointer}
-.galeria button:hover,.galeria button:focus{border-color:#ffb347;outline:none}
+.galeria button{background:transparent;border:3px solid transparent;border-radius:50%;padding:0;margin:0 6px 6px 0;width:70px;height:70px;cursor:pointer;box-shadow:none}
+.galeria button:hover,.galeria button:focus{border-color:#ffc94d;outline:none}
 .galeria button.oculto{display:none}
 .galeria img{display:block;width:64px;height:64px;border-radius:50%}
 .avatar-campos{display:flex;flex-wrap:wrap}
@@ -76,70 +86,93 @@ fieldset.avatar-editor legend{font-weight:900;padding:0 8px}
 .amostras{display:flex;flex-wrap:wrap}
 .amostras label{margin:0 6px 6px 0;cursor:pointer}
 .amostras input{position:absolute;opacity:0;width:1px;height:1px}
-.amostras span{display:block;width:32px;height:32px;border-radius:50%;border:3px solid #0d1322;box-shadow:0 0 0 2px #2f3d5e}
-.amostras input:checked+span{box-shadow:0 0 0 3px #ffb347}
-.amostras input:focus+span{box-shadow:0 0 0 3px #f3efe6}
-select{font:inherit;color:#f3efe6;background:#0d1322;border:2px solid #2f3d5e;border-radius:12px;padding:9px 12px;min-width:200px}
+.amostras span{display:block;width:32px;height:32px;border-radius:50%;border:3px solid #100e26;box-shadow:0 0 0 2px #3b3772}
+.amostras input:checked+span{box-shadow:0 0 0 3px #ffc94d}
+.amostras input:focus+span{box-shadow:0 0 0 3px #f7f2e8}
+select{font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;border-radius:10px;padding:9px 12px;min-width:200px}
 
 /* Pontos do sábado (professor) */
-.regras summary{cursor:pointer;font-weight:900}
+.regras summary{cursor:pointer;font-weight:800}
 .regras ul{margin:10px 0 0;padding-left:20px}
 .lista.pontos li{align-items:flex-start}
 .marcas{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px}
 .marcas>*{margin:0 6px 6px 0}
 .marcas select{min-width:0}
-.tog{display:inline-block;margin:0 6px 6px 0;cursor:pointer;font-weight:800}
+.tog{display:inline-block;margin:0 6px 6px 0;cursor:pointer;font-weight:700}
 .tog input{position:absolute;opacity:0;width:1px;height:1px}
-.tog span{display:block;border:2px solid #2f3d5e;border-radius:999px;padding:7px 14px}
-.tog input:checked+span{background:#6fe39a;border-color:#6fe39a;color:#0d1322}
+.tog span{display:block;border:2px solid #3b3772;border-radius:8px;padding:7px 14px}
+.tog input:checked+span{background:#5be3a0;border-color:#5be3a0;color:#100e26}
 .tog input:checked+span:before{content:"✓ "}
-.tog input:focus+span{outline:3px solid #ffb347;outline-offset:1px}
-.barra-xp{height:16px;background:#0d1322;border:2px solid #2f3d5e;border-radius:999px;overflow:hidden;margin:8px 0}
-.barra-xp i{display:block;height:100%;background:#ffb347;background:-webkit-linear-gradient(left,#ffb347,#6fe39a);background:linear-gradient(90deg,#ffb347,#6fe39a);border-radius:999px}
-.codigo-novo .codigo{display:inline-block;font:900 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:3px;background:#0d1322;color:#ffb347;border-radius:10px;padding:4px 14px;margin:6px 0}
-.codigo-novo p{font-weight:600;margin:8px 0 0}
+.tog input:focus+span{outline:3px solid #ffc94d;outline-offset:1px}
+.barra-xp{height:16px;background:#100e26;border:2px solid #3b3772;border-radius:999px;overflow:hidden;margin:8px 0}
+.barra-xp i{display:block;height:100%;background:#ffc94d;border-radius:999px}
+.codigo-novo .codigo{display:inline-block;font:700 30px/1.2 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:3px;background:#100e26;color:#ffc94d;border:2px dashed #ffc94d;border-radius:8px;padding:4px 14px;margin:6px 0}
+.codigo-novo p{font-weight:700;margin:8px 0 0}
 
-/* Área do juvenil */
-.campo-codigo{font:900 26px ui-monospace,Consolas,monospace !important;letter-spacing:4px;text-transform:uppercase;text-align:center}
-.cartao-eu{display:flex;flex-wrap:wrap;align-items:center}
+/* ---------- Área do juvenil ---------- */
+.campo-codigo{font:700 26px "Space Mono",ui-monospace,Consolas,monospace !important;letter-spacing:4px;text-transform:uppercase;text-align:center}
+
+/* Capa do passaporte (entrada do juvenil): moldura dupla em ouro */
+.capa{position:relative;border:3px solid #ffc94d;border-radius:10px;background:#1f1c47}
+.capa:after{content:"";position:absolute;top:5px;right:5px;bottom:5px;left:5px;border:1.5px solid #ffc94d;border-radius:5px;opacity:.5;pointer-events:none}
+.capa .eyebrow{display:block;text-align:center;margin-bottom:4px}
+.capa label{text-align:center}
+.capa .acoes button{display:block;width:100%;margin:0}
+
+/* Página de identidade do passaporte (painel e loja) */
+.cartao-eu{display:flex;flex-wrap:wrap;align-items:center;position:relative;overflow:hidden;padding-bottom:16px}
 .cartao-eu>*{margin:6px 16px 6px 0}
 .cartao-eu .info{-webkit-flex:1 1 220px;flex:1 1 220px;min-width:0}
-.cartao-eu h1{margin-bottom:4px}
-.cartao-eu .nivel{font-weight:900;font-size:20px;color:#6fe39a;margin:0}
-.talentos{text-align:center;background:#0d1322;border:2px solid #ffb347;border-radius:18px;padding:12px 18px}
-.talentos strong{display:block;font:400 40px/1 "Lilita One","Arial Black",sans-serif;color:#ffb347}
-.talentos span{display:block;font-weight:800;margin-bottom:6px}
+.cartao-eu h1{margin-bottom:6px}
+.cartao-eu .avatar.grande{border-radius:12px;border-color:#ffc94d}
+.cartao-eu .nivel{font:800 26px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#5be3a0;margin:0}
+.pass-topo{width:100%;margin:0 0 8px !important;padding-bottom:10px;border-bottom:1.5px dashed #3b3772;display:flex;flex-wrap:wrap;justify-content:space-between}
+.pass-topo span{margin-right:12px}
+.pass-topo span+span{color:#b4afd9}
+.mrz{width:100%;margin:12px -20px -16px !important;padding:10px 20px;background:#100e26;font:700 13px/1.5 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#b4afd9;white-space:nowrap;overflow:hidden;width:-webkit-calc(100% + 40px);width:calc(100% + 40px)}
+.talentos{text-align:center;background:#100e26;border:2px solid #ffc94d;border-radius:10px;padding:12px 18px}
+.talentos strong{display:block;font:900 48px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#ffc94d}
+.talentos span{display:block;font:700 12px "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 .talentos .btn{margin:6px 0 0}
+
 .ranking{list-style:none;margin:0;padding:0}
-.ranking li{display:flex;align-items:center;border-top:2px solid #2f3d5e;padding:8px 6px}
+.ranking li{display:flex;align-items:center;border-top:2px solid #3b3772;padding:8px 6px}
 .ranking li:first-child{border-top:0}
-.ranking li.eu{background:#2a2414;border-radius:14px;border-top-color:transparent}
-.ranking .pos{width:40px;font-weight:900;font-size:18px;color:#ffb347;-webkit-flex:0 0 auto;flex:0 0 auto}
+.ranking li.eu{background:#332c4a;border-radius:10px;border-top-color:transparent;box-shadow:inset 0 0 0 2px #ffc94d}
+.ranking li.eu+li{border-top-color:transparent}
+.ranking .pos{width:44px;font:900 24px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#ffc94d;-webkit-flex:0 0 auto;flex:0 0 auto}
 .ranking .avatar{width:44px;height:44px;font-size:16px;margin-right:10px}
-.ranking .nome{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;font-weight:900}
-.ranking .nome small{display:block;font-weight:700;color:#a6afc6}
-.ranking .pts{font-weight:900;white-space:nowrap;margin-left:8px}
+.ranking .nome{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;font-weight:800}
+.ranking .nome small{display:block;font-weight:400;color:#b4afd9}
+.ranking .pts{font-weight:800;white-space:nowrap;margin-left:8px}
+
+/* Peças da armadura e selos: carimbos. Os que faltam ficam só tracejados; os conquistados ganham moldura dupla e uma leve inclinação. */
 .pecas,.selos,.historico,.regras-xp{list-style:none;margin:0;padding:0}
 .pecas,.selos{display:flex;flex-wrap:wrap}
-.pecas li,.selos li{-webkit-flex:1 1 200px;flex:1 1 200px;border:2px dashed #2f3d5e;border-radius:14px;padding:10px 12px;margin:0 8px 8px 0;color:#a6afc6}
-.pecas li.tem,.selos li.tem{border:2px solid #ffb347;color:#f3efe6;background:#2a2414}
-.pecas strong,.selos strong{display:block}
+.pecas li,.selos li{position:relative;-webkit-flex:1 1 200px;flex:1 1 200px;border:2px dashed #3b3772;border-radius:8px;padding:12px 14px;margin:0 10px 10px 0;color:#b4afd9}
+.pecas li.tem,.selos li.tem{border:3px solid #ffc94d;color:#f7f2e8;background:#2e2850}
+.pecas li.tem:after,.selos li.tem:after{content:"";position:absolute;top:4px;right:4px;bottom:4px;left:4px;border:1.5px solid #ffc94d;border-radius:4px;opacity:.5;pointer-events:none}
+.pecas li.tem:nth-child(odd),.selos li.tem:nth-child(odd){-webkit-transform:rotate(-1deg);transform:rotate(-1deg)}
+.pecas li.tem:nth-child(even),.selos li.tem:nth-child(even){-webkit-transform:rotate(.8deg);transform:rotate(.8deg)}
+.pecas strong,.selos strong{display:block;font:800 21px/1.05 "Big Shoulders Display","Arial Narrow",sans-serif;margin-bottom:3px}
 .pecas span,.selos span{display:block;font-size:14px}
-.selos li.tem strong:before{content:"★ ";color:#ffb347}
-.historico li{border-top:2px solid #2f3d5e;padding:8px 0}
+.selos li.tem strong:before{content:"★ ";color:#ffc94d}
+.historico li{border-top:2px solid #3b3772;padding:8px 0}
 .historico li:first-child{border-top:0}
-.historico span{display:block;font-size:14px;color:#a6afc6}
+.historico strong{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-size:14px}
+.historico span{display:block;font-size:14px;color:#b4afd9}
 .regras-xp li{padding:4px 0}
-.regras-xp b{display:inline-block;min-width:44px;color:#6fe39a}
+.regras-xp b{display:inline-block;min-width:48px;font:900 22px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#5be3a0}
+
 .loja{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
-.loja li{width:150px;margin:0 10px 12px 0;text-align:center;background:#0d1322;border:2px solid #2f3d5e;border-radius:16px;padding:10px 8px}
-.loja li.tem{border-color:#6fe39a}
-.loja li.vestido{border-color:#ffb347;box-shadow:0 0 0 2px #ffb347}
+.loja li{width:150px;margin:0 10px 12px 0;text-align:center;background:#100e26;border:2px solid #3b3772;border-radius:10px;padding:10px 8px}
+.loja li.tem{border-color:#5be3a0}
+.loja li.vestido{border-color:#ffc94d;box-shadow:0 0 0 2px #ffc94d}
 .loja img{display:block;width:96px;height:96px;border-radius:50%;margin:0 auto 6px}
 .loja strong{display:block;font-size:15px;line-height:1.2}
-.loja small{display:block;color:#a6afc6;font-size:12px}
-.loja .preco{display:block;font-weight:800;font-size:14px;margin:6px 0 2px;color:#6fe39a}
-.loja .preco.bloqueado{color:#a6afc6}
+.loja small{display:block;color:#b4afd9;font-size:12px}
+.loja .preco{display:block;font:700 12px/1.4 "Space Mono",ui-monospace,Consolas,monospace;margin:6px 0 2px;color:#5be3a0}
+.loja .preco.bloqueado{color:#b4afd9}
 .loja form{margin:0}
 .loja button{margin:4px 0 0}
 @media (max-width:420px){.loja li{width:46%;width:calc(50% - 10px)}}
