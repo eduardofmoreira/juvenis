@@ -7,11 +7,11 @@ SET NAMES utf8mb4;
 CREATE TABLE IF NOT EXISTS usuarios (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
   nome        VARCHAR(100) NOT NULL,
-  email       VARCHAR(150) NOT NULL,
+  login       VARCHAR(150) NOT NULL,      -- nome de usuário (ou e-mail) para entrar
   senha_hash  VARCHAR(255) NOT NULL,
   criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_usuarios_email (email)
+  UNIQUE KEY uk_usuarios_login (login)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- "Manter conectado neste aparelho" (a TV fica logada sem digitar a senha toda semana)

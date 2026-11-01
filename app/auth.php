@@ -7,7 +7,7 @@
 
 const COOKIE_LEMBRAR = 'juvenis_lembrar';
 
-/** Usuário logado (id, nome, email) ou null. */
+/** Usuário logado (id, nome, login) ou null. */
 function usuarioLogado()
 {
     iniciarSessao();
@@ -32,11 +32,11 @@ function exigirLogin($urlEntrar)
     return $u;
 }
 
-/** Confere e-mail e senha. Devolve o usuário ou null. */
-function conferirSenha($email, $senha)
+/** Confere usuário e senha. Devolve o usuário ou null. */
+function conferirSenha($login, $senha)
 {
-    $st = db()->prepare('SELECT id, nome, email, senha_hash FROM usuarios WHERE email = ?');
-    $st->execute([mb_strtolower(trim($email))]);
+    $st = db()->prepare('SELECT id, nome, login, senha_hash FROM usuarios WHERE login = ?');
+    $st->execute([mb_strtolower(trim($login))]);
     $u = $st->fetch();
     if (!$u || !password_verify($senha, $u['senha_hash'])) {
         return null;
@@ -77,7 +77,7 @@ function guardarNaSessao(array $usuario)
     $_SESSION['usuario'] = [
         'id'    => (int) $usuario['id'],
         'nome'  => $usuario['nome'],
-        'email' => $usuario['email'],
+        'login' => $usuario['login'],
     ];
 }
 
@@ -100,7 +100,7 @@ function entrarPeloCookie()
     }
     list($seletor, $validador) = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
     $st = db()->prepare(
-        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.email
+        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login
            FROM acessos_lembrados a JOIN usuarios u ON u.id = a.usuario_id
           WHERE a.seletor = ?'
     );
@@ -112,7 +112,7 @@ function entrarPeloCookie()
         return null;
     }
     session_regenerate_id(true);
-    return ['id' => $linha['id'], 'nome' => $linha['nome'], 'email' => $linha['email']];
+    return ['id' => $linha['id'], 'nome' => $linha['nome'], 'login' => $linha['login']];
 }
 
 function gravarCookie($nome, $valor, $expira)

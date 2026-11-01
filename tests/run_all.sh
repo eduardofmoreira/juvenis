@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Roda todos os testes a partir da raiz do projeto: bash tests/run_all.sh
 # O teste do servidor PHP (test_servidor.py) só roda se JUVENIS_URL estiver definida, por exemplo:
-#   JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_EMAIL=... JUVENIS_SENHA=... bash tests/run_all.sh
+#   JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=... JUVENIS_SENHA=... bash tests/run_all.sh
 set -e
 cd "$(dirname "$0")/.."
 mkdir -p tests/out

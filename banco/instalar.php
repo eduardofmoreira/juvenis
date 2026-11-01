@@ -36,6 +36,11 @@ $sql = preg_replace('/^\s*--.*$/m', '', $sql);
 foreach (array_filter(array_map('trim', explode(';', $sql))) as $comando) {
     $pdo->exec($comando);
 }
+// Bancos criados antes de 01/11/2026 tinham "email" no lugar de "login"
+if ($pdo->query("SHOW COLUMNS FROM usuarios LIKE 'email'")->fetch()) {
+    $pdo->exec('ALTER TABLE usuarios CHANGE email login VARCHAR(150) NOT NULL');
+    echo "Coluna usuarios.email renomeada para login.\n";
+}
 echo "Tabelas criadas ou já existentes.\n";
 
 // 3. Lições
@@ -67,7 +72,7 @@ echo count($arquivos) . " lições importadas no trimestre \"{$capa['quarter']}\
 
 $usuarios = (int) $pdo->query('SELECT COUNT(*) FROM usuarios')->fetchColumn();
 if (!$usuarios) {
-    echo "\nAinda não há usuário para entrar. Crie um com:\n  php banco/criar-usuario.php seu@email.com \"Seu nome\"\n";
+    echo "\nAinda não há usuário para entrar. Crie um com:\n  php banco/criar-usuario.php seu-usuario \"Seu nome\"\n";
 }
 
 function lerJson($arquivo)

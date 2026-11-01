@@ -2,7 +2,7 @@
 
 Precisa do Apache/PHP rodando e de um usuário criado com banco/criar-usuario.php:
 
-  JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_EMAIL=teste@juvenis.local JUVENIS_SENHA=... python tests/test_servidor.py
+  JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=eduardo JUVENIS_SENHA=... python tests/test_servidor.py
 
 Cria juvenis com nomes "Teste ..." e apaga tudo no fim.
 """
@@ -10,7 +10,7 @@ import asyncio, os, re
 from playwright.async_api import async_playwright
 
 URL = os.environ.get('JUVENIS_URL', 'http://localhost/juvenis-projeto/').rstrip('/') + '/'
-EMAIL = os.environ.get('JUVENIS_EMAIL', 'teste@juvenis.local')
+LOGIN = os.environ.get('JUVENIS_LOGIN', 'eduardo')
 SENHA = os.environ.get('JUVENIS_SENHA', '')
 os.makedirs('tests/out', exist_ok=True)
 FAIL = []
@@ -62,10 +62,10 @@ async def main():
         # 1. login
         await pg.goto(URL)
         check('entrar.php' in pg.url, 'sem login, a plataforma manda para entrar.php')
-        await pg.fill('#email', EMAIL)
+        await pg.fill('#login', LOGIN)
         await pg.fill('#senha', 'senha-errada')
         await pg.click('button:has-text("Entrar")')
-        check(await pg.locator('text=E-mail ou senha incorretos').count() == 1, 'senha errada é recusada')
+        check(await pg.locator('text=Usuário ou senha incorretos').count() == 1, 'senha errada é recusada')
         await pg.fill('#senha', SENHA)
         await pg.click('button:has-text("Entrar")')
         await pg.wait_for_load_state()

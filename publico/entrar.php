@@ -8,20 +8,21 @@ if (usuarioLogado()) {
 }
 
 $erro = null;
-$email = '';
+$login = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+    // "email" era o nome do campo até 01/11/2026: aceita uma página de login antiga ainda aberta
+    $login = isset($_POST['login']) ? trim($_POST['login']) : (isset($_POST['email']) ? trim($_POST['email']) : '');
     $senha = isset($_POST['senha']) ? $_POST['senha'] : '';
     if (!csrfValido(isset($_POST['csrf']) ? $_POST['csrf'] : '')) {
         $erro = 'A página ficou aberta tempo demais. Tente de novo.';
     } else {
-        $usuario = conferirSenha($email, $senha);
+        $usuario = conferirSenha($login, $senha);
         if ($usuario) {
             entrarComo($usuario, !empty($_POST['lembrar']));
             redirecionar($volta);
         }
         sleep(1); // atrasa tentativas de adivinhar a senha
-        $erro = 'E-mail ou senha incorretos.';
+        $erro = 'Usuário ou senha incorretos.';
     }
 }
 
@@ -34,8 +35,8 @@ cabecalho('Entrar');
   <form method="post" class="painel" action="entrar.php">
     <?= campoCsrf() ?>
     <input type="hidden" name="volta" value="<?= e($volta) ?>">
-    <label for="email">E-mail</label>
-    <input type="email" id="email" name="email" value="<?= e($email) ?>" required autofocus autocomplete="username">
+    <label for="login">Usuário</label>
+    <input type="text" id="login" name="login" value="<?= e($login) ?>" required autofocus autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="senha">Senha</label>
     <input type="password" id="senha" name="senha" required autocomplete="current-password">
     <label class="check"><input type="checkbox" name="lembrar" value="1" checked> Manter conectado neste aparelho</label>

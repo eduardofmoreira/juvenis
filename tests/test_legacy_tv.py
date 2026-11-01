@@ -40,5 +40,9 @@ async def main():
             await pg.evaluate('stopTimer();modal.hidden=true;C=null;render()')
         await pg.evaluate('for(let i=0;i<4;i++)S.roster.push({name:"Visitante "+(i+1),on:true});startGame();render()')
         print('board10',await pg.evaluate(OVER)); await pg.screenshot(path='tests/out/leg_board10.png')
+        # turma grande com nomes longos: o placar não pode passar da largura nem precisar de rolagem
+        await pg.evaluate('for(const n of ["Maria Eduarda Fernandes","João Pedro Albuquerque","Valentina Souza","Bernardo"])S.roster.push({name:n,on:true});startGame();render()')
+        print('board14 placar',await pg.evaluate('(()=>{const o=document.querySelector(".score ol");return "h "+(o.scrollWidth-o.clientWidth)+" v "+(o.scrollHeight-o.clientHeight)+" pagina "+(document.documentElement.scrollWidth-innerWidth)})()'))
+        await pg.screenshot(path='tests/out/leg_board14.png')
         print('ERRS',errs);await b.close()
 asyncio.run(main())

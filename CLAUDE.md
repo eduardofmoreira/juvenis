@@ -62,7 +62,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 ## Servidor (`publico/`, `app/`, `banco/`)
 
 - **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `ativo`), `presencas` (sem linha = presente) e `visitantes` (por dia).
-- `php banco/instalar.php` cria as tabelas e importa ou atualiza o `data/`. `php banco/criar-usuario.php email "Nome"` cria um login.
+- `php banco/instalar.php` cria as tabelas e importa ou atualiza o `data/`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário).
 - `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
 - As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.
 - O CSS do login e do admin (`publico/estilo.css`) não usa grid, `gap` nem variáveis, para abrir no navegador da TV.

@@ -56,7 +56,7 @@ Requisitos: PHP 7.4 ou mais novo com `pdo_mysql` e `gd` (e `exif`, opcional, par
 ```bash
 cp config/config.exemplo.php config/config.php          # e ajuste o acesso ao banco
 php banco/instalar.php                                    # cria o banco/tabelas e importa data/*.json
-php banco/criar-usuario.php voce@email.com "Seu nome"     # login da plataforma e da área administrativa
+php banco/criar-usuario.php seu-usuario "Seu nome"        # login da plataforma e da área administrativa
 ```
 
 - **No WAMP:** abra `http://localhost/juvenis-projeto/`. O `.htaccess` da raiz manda tudo para `publico/`. Para a TV acessar pela rede, o `httpd-vhosts.conf` precisa liberar a pasta (`Require all granted`), como já é feito para o `task-hub`.
@@ -70,7 +70,7 @@ O que fica no banco e o que fica no aparelho:
 |---|---|
 | lições, juvenis (nome, nascimento, foto, ativo), chamada do dia, visitantes do dia, usuários | Modo TV, som, altura da escada e a partida do jogo em andamento |
 
-Teste ponta a ponta do servidor: `JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_EMAIL=... JUVENIS_SENHA=... bash tests/run_all.sh`.
+Teste ponta a ponta do servidor: `JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=... JUVENIS_SENHA=... bash tests/run_all.sh`.
 
 ## Deploy
 
