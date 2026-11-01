@@ -1,0 +1,73 @@
+{
+  "quarter": "A graça de Deus nos liberta",
+  "year": "2026",
+  "period": "4º trimestre",
+  "intro": "Para fechar o ano, o trimestre mostra que a graça de Deus traz liberdade: liberdade para falar do amor Dele, para viver com Ele e para ser salvo por Jesus. A jornada começa com Paulo, livre em Cristo mesmo perseguido e preso, passa por Oseias, cujo perdão a Gômer retrata Deus resgatando Seu povo, e termina com a história do nascimento de Jesus, o maior presente do Céu.",
+  "lessons": [
+    {
+      "n": 1,
+      "date": "3 de outubro",
+      "title": "Oposição em Icônio"
+    },
+    {
+      "n": 2,
+      "date": "10 de outubro",
+      "title": "Milagre em Listra"
+    },
+    {
+      "n": 3,
+      "date": "17 de outubro",
+      "title": "Viagem a Jerusalém"
+    },
+    {
+      "n": 4,
+      "date": "24 de outubro",
+      "title": "O prisioneiro de Deus"
+    },
+    {
+      "n": 5,
+      "date": "31 de outubro",
+      "title": "Guerra no Céu"
+    },
+    {
+      "n": 6,
+      "date": "7 de novembro",
+      "title": "O profeta da graça"
+    },
+    {
+      "n": 7,
+      "date": "14 de novembro",
+      "title": "Carta de amigo"
+    },
+    {
+      "n": 8,
+      "date": "21 de novembro",
+      "title": "A canção de Habacuque"
+    },
+    {
+      "n": 9,
+      "date": "28 de novembro",
+      "title": "Maria, a virgem"
+    },
+    {
+      "n": 10,
+      "date": "5 de dezembro",
+      "title": "A hora da verdade"
+    },
+    {
+      "n": 11,
+      "date": "12 de dezembro",
+      "title": "Boas-novas em Belém"
+    },
+    {
+      "n": 12,
+      "date": "19 de dezembro",
+      "title": "Sonhos e uma estrela"
+    },
+    {
+      "n": 13,
+      "date": "26 de dezembro",
+      "title": "Um presente de Deus"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<?php
+/*
+ * Copie este arquivo para config/config.php e ajuste os valores.
+ * O config.php fica fora do Git (tem a senha do banco).
+ */
+return [
+    'banco' => [
+        'host'    => '127.0.0.1',
+        'porta'   => 3306,
+        'nome'    => 'juvenis',
+        'usuario' => 'root',
+        'senha'   => '',
+    ],
+
+    // Fuso usado para saber qual é o "dia da chamada".
+    'fuso' => 'America/Sao_Paulo',
+
+    // Pasta onde as fotos dos juvenis são gravadas. Fica FORA da pasta publico/:
+    // as fotos só são entregues pelo foto.php, para quem estiver logado.
+    'pasta_fotos' => __DIR__ . '/../armazenamento/fotos',
+
+    // Por quantos dias o aparelho fica conectado quando a pessoa marca "manter conectado".
+    'dias_lembrar' => 365,
+];

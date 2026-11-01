@@ -1,0 +1,101 @@
+# CLAUDE.md: Plataforma Juvenis
+
+Leia o README.md primeiro. Este arquivo explica como o código está organizado, as regras que não podem ser quebradas e o que ainda falta fazer.
+
+## Regras do projeto
+
+- **A interface é um arquivo só.** Tudo fica em `src/plataforma.src.html`: CSS em `<style>` e JS em `<script>`. Não use bundler nem framework. O dono do projeto trabalha com PHP puro e código legado e prefere coisas simples.
+- **O servidor é PHP puro + MySQL (PDO), sem framework e sem Composer**, compatível com PHP 7.4+. Fica em `publico/` (raiz da web), `app/`, `banco/` e `config/`.
+- **Edite o `src/`, o `data/` e o PHP.** Os arquivos em `dist/` são gerados pelo `python3 build.py`.
+- **Precisa rodar no Chromium 47** (TV Samsung 2017). Antes de entregar, rode `bash tests/run_all.sh`, que inclui o `tools/check_syntax.js`.
+- No **JS do src** pode usar sintaxe moderna, porque o Babel converte. **Não use APIs novas sem polyfill.** Os polyfills que já existem estão no topo do `<script>`: `padStart`, `toggleAttribute`, `NodeList.forEach`. Evite `Object.entries/values`, `Array.flat`, `replaceAll`, `.at()`, `e.key` puro (use o `KEYS` com `keyCode`), `[...NodeList]` (use `[].slice.call`) e `fetch`.
+- No **CSS do src** pode usar `clamp/min/max/color-mix/var()/inset`, porque o `build.py` cria a alternativa antiga sozinho. Estes recursos precisam de regra manual no bloco `.legacy`: **grid, `gap` em flex, `aspect-ratio`, `display:contents`, `:focus-visible`** e gradientes com duas posições na mesma cor (`cor 0 8px`).
+- **Interface em português do Brasil**, para adolescentes de 12 a 14 anos, e legível numa TV a 3 m.
+
+## Arquitetura do `src/plataforma.src.html`
+
+**Dados**
+- `const DATA=BOOT&&BOOT.data||/*DATA*/` recebe `{capa, lessons[]}`. Nas versões estáticas, o build injeta o JSON no lugar de `/*DATA*/`. No servidor, `/*DATA*/` vira `null` e o `publico/index.php` define `window.BOOT={data, roster, api, csrf, admin, sair, user}` antes do script, trocando o `<!--BOOT-->` de `dist/plataforma.servidor.html`. O formato de cada lição está em `data/SCHEMA.md`.
+- **`BOOT` existe = modo servidor.** Nesse modo `S.roster` vem do banco (`{id, name, on, photo, visitor}`) e cada mudança na chamada chama `api(acao, dados, ok, falhou)` (XMLHttpRequest com `X-CSRF-Token`). Os juvenis cadastrados não podem ser removidos pela plataforma, só os visitantes. Os erros aparecem no `#aviso`.
+
+**Estado**
+- `S` fica salvo no `localStorage` com a chave `STORE`: `KEY="juvenis-t4-2026"`, com `-web` na versão pública e `-srv` no servidor. Não mude a linha do `KEY`, porque o `build.py` a substitui pelo texto exato.
+- Campos de `S`: `roster` (a turma), `sound`, `goal` (altura da escada), `tv` (Modo TV) e `game`.
+- `game` guarda `{n, phase, live, goal, turn, rot, used{}, players[]}`.
+- `V = {page:"home"|"lesson", n, tab}` é a navegação. `T[n]` guarda o estado da apresentação de cada lição: slide, respostas, sorteados e palavras escondidas.
+
+**Renderização**
+- `render()` define `data-tv` e `data-view` no `<html>` e redesenha o `#app` inteiro com template strings.
+- As telas são `renderHome` e `renderLesson`. As abas são `tabGeral`, `tabVerso`, `tabSemana`, `tabApres` e `tabJogo`; o jogo se divide em `gameSetup`, `gameBoard` e `gameWin`.
+
+**Eventos**
+- Não há `onclick` no HTML. Os botões usam `data-on="nomeDaFuncao(args JSON)"`, gerado por `act(fn,...args)`.
+- Um único listener de clique chama `window[nome](...args)`. Por isso, **as ações precisam ser funções declaradas no nível global**.
+- Formulários usam `data-submit="fn"`.
+
+**Jogo**
+- `sectors(L)` monta a roleta com 10 casas.
+- `openChallenge(sec)` monta o desafio na janela `#sheet`, e `resolve(ok)` sobe ou desce o jogador.
+- `pick(kind, arr)` sorteia **sem repetir** dentro da partida. Os itens usados ficam em `game.used[kind]`. Quando um tipo se esgota, o sorteio recomeça sem repetir o último item.
+- O desafio "Verso" alterna 5 modos: montar o verso, completar o verso (2 vezes), adivinhar a referência e completar a mensagem central.
+- O desafio "Ordem" usa `orderPool(L)`: as sequências completas e variações com 3 dos 4 fatos.
+
+**Modo TV**
+- São as regras `[data-tv]` no CSS. Tudo é medido em `rem`, e o `html` tem `font-size: calc(100vh/45)`.
+- `[data-view="apres"|"board"]` trava a tela em `100vh`.
+
+**Navegador antigo**
+- O JS detecta navegadores sem `aspect-ratio` e adiciona `class="legacy"` no `<html>`. O bloco `.legacy` do CSS refaz o layout com flex e margens.
+- Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em laranja.
+
+## Build (`build.py`)
+
+1. Injeta os dados no lugar de `/*DATA*/`.
+2. No CSS, para cada declaração com `clamp/min/max/color-mix/var(--token)/inset`, insere **antes** uma alternativa (`lower()` e `subst_vars()`). O navegador moderno usa a última declaração; o antigo descarta a que não entende e fica com a alternativa.
+3. Converte o JS com `tools/babel47.js` (preset-env, alvo Chrome 47, modo loose).
+4. Gera quatro arquivos:
+   - `dist/plataforma.html`;
+   - `dist/index.html`: página completa, sem nomes (`START=[]`), com `noindex`;
+   - `dist/plat_legacy_sim.html`: remove as declarações modernas e força `LEGACY` e `NOVARS`, para simular a TV de 2017 num Chromium atual.
+   - `dist/plataforma.servidor.html`: página completa sem dados e sem nomes, com `<!--BOOT-->` no `<head>`. É o template do `publico/index.php`.
+
+## Servidor (`publico/`, `app/`, `banco/`)
+
+- **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `ativo`), `presencas` (sem linha = presente) e `visitantes` (por dia).
+- `php banco/instalar.php` cria as tabelas e importa ou atualiza o `data/`. `php banco/criar-usuario.php email "Nome"` cria um login.
+- `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
+- As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.
+- O CSS do login e do admin (`publico/estilo.css`) não usa grid, `gap` nem variáveis, para abrir no navegador da TV.
+
+## Testes (`tests/`)
+
+| Arquivo | O que verifica |
+|---|---|
+| `test_platform.py` | todas as abas das 13 lições, a apresentação inteira e os desafios do jogo, em 400px e 1280px |
+| `test_tv_mode.py` | Modo TV em 1920×1080, 960×540 e 1366×768: nada transborda e o foco vai para o lugar certo |
+| `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47 |
+| `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
+| `test_repetition.py` | conta repetições em 30 rodadas. "help" e "trouble" se repetem de propósito, porque são eventos |
+| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV e permissões. Só roda com `JUVENIS_URL` definida |
+
+As capturas de tela ficam em `tests/out/`.
+
+## Situação atual e pendências
+
+- [ ] **Servidor PHP + MySQL:** funciona no WAMP local. Falta publicar no servidor de produção (DocumentRoot em `publico/`, HTTPS) e criar os logins reais.
+- [ ] Relatório de presença por juvenil e aniversariantes no admin (os dados já estão em `presencas` e `juvenis`).
+- [ ] Editar as lições pelo admin. Hoje elas são corrigidas no `data/` e importadas com `banco/instalar.php`.
+- [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.
+- [ ] Confirmar se o GitHub Pages está ativo (Settings > Pages > Branch `main` / root).
+- [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
+- [ ] Na casa "Pergunta", o jogo usa as mesmas 10 perguntas da apresentação. Se a turma achar repetitivo, crie `questions_game` em cada lição (10 perguntas extras) e use-as em `openChallenge`.
+- [ ] **Revisar o conteúdo em `data/`:**
+  - As lições 1 e 2 estão sem a resposta do desafio da semana.
+  - As respostas das lições 3 e 5 a 13 foram reconstruídas a partir dos PDFs e precisam ser conferidas.
+  - Algumas falas do "Quem disse?" vêm da história da revista, não da Bíblia.
+  - A Lição 13 tem a data da segunda-feira errada no PDF.
+- [ ] O relógio interativo da Lição 4 ("Ainda há tempo") só existe em `legado/apresentacao-licao4.html`. Se quiser, leve-o para a plataforma como um tipo de desafio semanal.
+
+## Origem do conteúdo
+
+Os PDFs da revista estão no Google Drive, na pasta "JUVENIS", compartilhada pela dona `historias.tia.ane@gmail.com`. Os JSON foram extraídos deles. O verso para decorar, a mensagem central e os títulos foram copiados exatamente da revista. O resto foi parafraseado.

@@ -1,0 +1,85 @@
+{
+  "n": 8,
+  "date": "21 de novembro",
+  "title": "A canção de Habacuque",
+  "subtitle": "Poesia e inspiração para expressar fé e confiança em Deus",
+  "refs": "Habacuque 3",
+  "study": "Os Ungidos, p. 166-170",
+  "verse": {"text": "Ainda que a figueira não floresça e não haja frutos nas videiras, ainda que a colheita de azeitonas não dê em nada e os campos fiquem vazios e improdutivos, ainda que os rebanhos morram nos campos e os currais fiquem vazios, mesmo assim me alegrarei no Senhor; exultarei no Deus de minha salvação!", "ref": "Habacuque 3:17, 18"},
+  "msg": "Nosso poderoso Deus é Amigo e Companheiro em todas as circunstâncias.",
+  "summary": "O profeta Habacuque não entendia por que Deus deixava a Babilônia ameaçar Judá e resolveu perguntar ao Senhor sobre Seus planos. Deus avisou que tudo ia piorar, mas garantiu que no fim a justiça venceria. Numa visão cheia de luz, o profeta viu o poder de Deus e a volta de Jesus para libertar Seu povo. Mesmo sabendo que os tempos difíceis não tinham acabado, Habacuque escreveu uma canção de confiança total em Deus.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Cristo é um grande Amigo\" e estude Os Ungidos, p. 166-170. Leitura do dia: Salmo 106."},
+    {"d": "Domingo", "t": "Leia a história \"A canção de Habacuque\", comece a decorar Habacuque 3:17, 18 e diga a Deus que Ele é seu melhor Amigo. Salmo 107."},
+    {"d": "Segunda", "t": "Leia Habacuque 3:1-6 e cante um hino sobre o poder de Deus. Dê uma nota de 1 a 10 para sua alegria no Senhor. Salmo 108."},
+    {"d": "Terça", "t": "Repita o verso de memória. Pesquise dois personagens bíblicos e duas pessoas famosas que venceram dificuldades com a ajuda de Deus. Salmo 109."},
+    {"d": "Quarta", "t": "Leia Habacuque 3:11-13, liste três dificuldades que você enfrentou e escreva um poema curto agradecendo a Deus por guiá-lo. Salmo 110."},
+    {"d": "Quinta", "t": "Leia o Salmo 121 e entreviste um adulto sobre uma vez em que confiou em Deus num momento difícil. Leitura do dia: Salmo 111."},
+    {"d": "Sexta", "t": "No pôr do sol, leia sua descrição favorita de Deus na Bíblia e crie com a família uma descrição criativa da glória de Deus. Salmo 112."}
+  ],
+  "weekly": {"title": "Cristo é um grande Amigo", "how": "Copie as palavras dos retângulos seguindo a ordem dos números para montar um verso que ensina a confiar em Deus mesmo quando tudo dá errado.", "answer": "Ainda que as figueiras não produzam frutas, e as parreiras não deem uvas; ainda que não haja azeitonas para apanhar, nem trigo para colher; ainda que não haja mais ovelhas nos campos, nem gado nos currais, mesmo assim eu darei graças ao Senhor e louvarei a Deus, o meu Salvador. (Habacuque 3:17, 18, NTLH)"},
+  "questions": [
+    {"q": "Qual nação inimiga estava ameaçando conquistar Judá?", "o": ["Egito", "Babilônia", "Grécia"], "a": 1, "r": "Habacuque 1:6"},
+    {"q": "O que Habacuque fez quando não entendeu o que estava acontecendo?", "o": ["Pediu ao Senhor que falasse sobre Seus planos", "Fugiu para o deserto", "Juntou um exército"], "a": 0, "r": "Habacuque 1:2-4"},
+    {"q": "Como Deus reagiu às perguntas de Habacuque, segundo a lição?", "o": ["Ficou com raiva dele", "Ignorou o profeta", "Ouviu com paciência"], "a": 2, "r": "Habacuque 2:1-3"},
+    {"q": "Na visão, de qual monte vinha o Santo Deus?", "o": ["Monte Parã", "Monte Carmelo", "Monte das Oliveiras"], "a": 0, "r": "Habacuque 3:3"},
+    {"q": "O que saltava da mão de Deus, segundo Habacuque 3:4?", "o": ["Água", "Raios de luz", "Pombas"], "a": 1, "r": "Habacuque 3:4"},
+    {"q": "O que acontece quando Deus para, em Habacuque 3:6?", "o": ["O mar seca", "Chove fogo", "A Terra treme"], "a": 2, "r": "Habacuque 3:6"},
+    {"q": "Habacuque lembrou dos escritos de Moisés sobre o poder de Deus em qual monte?", "o": ["Sinai", "Sião", "Ararate"], "a": 0, "r": "Êxodo 19:16-18"},
+    {"q": "O que deixou de brilhar ao ver o brilho das flechas de Deus?", "o": ["As estrelas e os relâmpagos", "O sol e a lua", "As tochas do templo"], "a": 1, "r": "Habacuque 3:11"},
+    {"q": "Mesmo sem frutos, colheita ou rebanhos, o que Habacuque decidiu fazer?", "o": ["Mudar de país", "Reclamar com o rei", "Alegrar-se no Senhor"], "a": 2, "r": "Habacuque 3:17, 18"},
+    {"q": "Com o andar de qual animal Habacuque compara a firmeza que Deus lhe dá?", "o": ["Corça", "Leão", "Águia"], "a": 0, "r": "Habacuque 3:19"}
+  ],
+  "tf": [
+    {"t": "Deus avisou Habacuque que as coisas iriam piorar para Judá.", "a": true, "x": "", "r": "Habacuque 1:5, 6"},
+    {"t": "Habacuque ficou com raiva e parou de falar com Deus.", "a": false, "x": "Ele levou suas dúvidas a Deus e terminou com uma canção de confiança.", "r": "Habacuque 3:1, 18"},
+    {"t": "Na visão, Jesus voltava à Terra com as cores do nascer do sol.", "a": true, "x": "", "r": "Habacuque 3:3, 4"},
+    {"t": "Deus disse que, no fim de tudo, faria a justiça prevalecer.", "a": true, "x": "", "r": "Habacuque 2:3"},
+    {"t": "Habacuque só aceitava se alegrar se a colheita fosse boa.", "a": false, "x": "Ele se alegraria no Senhor mesmo sem colheita nem rebanhos.", "r": "Habacuque 3:17, 18"},
+    {"t": "Quando Habacuque terminou a canção, os tempos difíceis já tinham acabado.", "a": false, "x": "Os problemas continuavam, mas ele sabia que Deus estava no controle.", "r": "Habacuque 3:16"},
+    {"t": "Habacuque disse que o Senhor Deus é a sua força.", "a": true, "x": "", "r": "Habacuque 3:19"},
+    {"t": "A visão mostrou que nenhuma nação poderosa impediria o plano de Deus.", "a": true, "x": "", "r": "Habacuque 3:12, 13"}
+  ],
+  "who": {
+    "names": ["Habacuque", "Deus", "Moisés", "Miriã", "Ellen G. White"],
+    "items": [
+      {"t": "Até quando, Senhor, clamarei por socorro?", "a": "Habacuque", "r": "Habacuque 1:2"},
+      {"t": "Escreva a visão com clareza em tábuas.", "a": "Deus", "r": "Habacuque 2:2"},
+      {"t": "O justo viverá pela sua fé.", "a": "Deus", "r": "Habacuque 2:4"},
+      {"t": "Mesmo assim me alegrarei no Senhor!", "a": "Habacuque", "r": "Habacuque 3:18"},
+      {"t": "O Senhor é a minha força e o meu cântico.", "a": "Moisés", "r": "Êxodo 15:2"},
+      {"t": "Cantem ao Senhor, pois triunfou gloriosamente!", "a": "Miriã", "r": "Êxodo 15:21"},
+      {"t": "O Senhor jamais abandona aqueles que Nele põem sua confiança.", "a": "Ellen G. White", "r": "Profetas e Reis, p. 335"}
+    ]
+  },
+  "words": [
+    ["HABACUQUE", "Profeta que transformou suas dúvidas em canção"],
+    ["BABILÔNIA", "Nação que ameaçava conquistar Judá"],
+    ["JUDÁ", "Reino do povo de Deus na época do profeta"],
+    ["FIGUEIRA", "Árvore que talvez não floresça, diz o verso"],
+    ["AZEITONAS", "Colheita que poderia não dar em nada"],
+    ["CURRAIS", "Lugar dos rebanhos que poderia ficar vazio"],
+    ["VISÃO", "Forma como Deus mostrou Sua glória ao profeta"],
+    ["SINAI", "Monte onde Deus mostrou Seu poder no tempo de Moisés"],
+    ["CORÇA", "Animal de passo firme nas montanhas"],
+    ["SALVAÇÃO", "Habacuque exultou no Deus da sua..."]
+  ],
+  "order": [
+    {"t": "A jornada de Habacuque", "r": "Habacuque 1-3", "e": ["Habacuque pergunta a Deus sobre Seus planos", "Deus avisa que Babilônia crescerá", "O profeta vê a glória de Deus", "Habacuque canta sua confiança em Deus"]},
+    {"t": "A canção do profeta", "r": "Habacuque 3:3-19", "e": ["Deus vem de Edom e do Parã", "Raios de luz saem da Sua mão", "O sol e a lua param", "Deus torna firmes os pés do profeta"]}
+  ],
+  "report": [
+    {"t": "Você é repórter em Judá: conte por que Habacuque estava preocupado e o que ele perguntou a Deus.", "r": "Habacuque 1:1-6"},
+    {"t": "Transmissão ao vivo da visão: descreva a luz, a música e a glória que Habacuque viu.", "r": "Habacuque 3:3-6"},
+    {"t": "Boletim especial: conte o que acontecia com a natureza quando Deus saía para salvar Seu povo.", "r": "Habacuque 3:9-15"},
+    {"t": "Entrevista final: explique por que Habacuque decidiu se alegrar mesmo sem colheita nem rebanhos.", "r": "Habacuque 3:17-19"}
+  ],
+  "testimony": "Conte uma situação difícil em que você pode escolher confiar em Deus como seu Amigo e Companheiro.",
+  "theme": {
+    "help": "Visão",
+    "helpText": "Deus mostrou Sua glória e a volta de Jesus ao profeta!",
+    "trouble": "Babilônia!",
+    "troubleText": "O exército babilônico está avançando sobre Judá!"
+  },
+  "color": "#FFB020"
+}

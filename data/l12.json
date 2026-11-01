@@ -1,0 +1,84 @@
+{
+  "n": 12,
+  "date": "19 de dezembro",
+  "title": "Sonhos e uma estrela",
+  "subtitle": "Guiados por uma estrela, os sábios encontraram o lugar em que Jesus nasceu.",
+  "refs": "Mateus 2:1-15",
+  "study": "O Libertador, p. 31-35",
+  "verse": {"text": "O Senhor os guiará continuamente [...]. Vocês serão como um jardim bem regado, como a fonte que não para de jorrar", "ref": "Isaías 58:11"},
+  "msg": "Adoramos a Deus quando seguimos Sua orientação.",
+  "summary": "Sábios do Oriente viram uma estrela diferente e, estudando as profecias e guiados por sonhos, decidiram partir com presentes para encontrar o Rei prometido. Em Jerusalém, a pergunta deles deixou Herodes preocupado, e ele descobriu pelos estudiosos que o Messias nasceria em Belém. Seguindo a estrela, os sábios encontraram Jesus numa casa simples, O adoraram e entregaram ouro, incenso e mirra. Deus os avisou em sonho para não voltar a Herodes e também avisou José, que fugiu com Maria e Jesus para o Egito.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Confiança total em Jesus\". Estude O Libertador, p. 31-35. Reavivados: Salmo 134."},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Desenhe, pinte ou modele a estrela que guiou os sábios. Agradeça a Deus por guiar você. Salmo 135."},
+    {"d": "Segunda", "t": "Leia Mateus 2:1-3. Por que Herodes ficou tão perturbado com o novo rei? Peça para perceber os sinais de Deus na natureza. Salmo 136."},
+    {"d": "Terça", "t": "Leia Mateus 2:4-6. Se os sacerdotes sabiam onde o Messias nasceria, por que não foram procurá-Lo? Peça coragem para seguir a Deus. Salmo 137."},
+    {"d": "Quarta", "t": "Leia Mateus 2:7-12. Pesquise para que serviam ouro, incenso e mirra. Qual é o seu \"presente\" para Jesus? Anote no diário. Salmo 138."},
+    {"d": "Quinta", "t": "Leia Mateus 2:13-15. Se tivesse só duas horas para mudar de país, o que levaria? Ore para estar pronto a seguir Deus. Salmo 139."},
+    {"d": "Sexta", "t": "Cante hinos de Natal, terminando com \"Estrela de Luz\" (HA 85). Leia Mateus 2:1-15, Isaías 9:6, 7, Miqueias 5:2 e Números 24:17. Salmo 140."}
+  ],
+  "weekly": {"title": "Confiança total em Jesus", "how": "Use a quantidade de letras de cada palavra de um banco de palavras para completar dois versos bíblicos que dão ânimo para seguir o plano de Deus.", "answer": "\"Não se turbe o vosso coração; credes em Deus, crede também em Mim\" (João 14:1) e \"No mundo, passais por aflições; mas tende bom ânimo; Eu venci o mundo\" (João 16:33)."},
+  "questions": [
+    {"q": "De onde vieram os magos que procuravam Jesus?", "o": ["Do Oriente", "Do Egito", "De Roma"], "a": 0, "r": "Mateus 2:1"},
+    {"q": "Em que cidade os magos perguntaram pelo Rei dos Judeus?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 2, "r": "Mateus 2:1, 2"},
+    {"q": "Como Herodes reagiu à pergunta dos magos?", "o": ["Ficou muito alegre", "Ficou perturbado", "Foi adorar junto com eles"], "a": 1, "r": "Mateus 2:3"},
+    {"q": "Segundo a profecia, onde o Cristo deveria nascer?", "o": ["Em Belém da Judeia", "Em Jerusalém", "Em Nazaré"], "a": 0, "r": "Mateus 2:5, 6"},
+    {"q": "Quem Herodes reuniu para descobrir onde o Cristo nasceria?", "o": ["Os soldados romanos", "Os principais sacerdotes e escribas", "Os pastores de Belém"], "a": 1, "r": "Mateus 2:4"},
+    {"q": "O que Herodes pediu aos magos?", "o": ["Que ficassem morando em Belém", "Que trouxessem presentes para ele", "Que voltassem para avisá-lo onde estava o menino"], "a": 2, "r": "Mateus 2:8"},
+    {"q": "Quais presentes os magos deram a Jesus?", "o": ["Ouro, incenso e mirra", "Prata, perfume e pão", "Ouro, linho e azeite"], "a": 0, "r": "Mateus 2:11"},
+    {"q": "Como Deus avisou os magos para não voltarem a Herodes?", "o": ["Por um anjo no palácio", "Em sonho", "Fazendo a estrela sumir"], "a": 1, "r": "Mateus 2:12"},
+    {"q": "Para onde José levou Maria e Jesus para fugir de Herodes?", "o": ["Babilônia", "Damasco", "Egito"], "a": 2, "r": "Mateus 2:13, 14"},
+    {"q": "Onde a estrela parou?", "o": ["Sobre o templo de Jerusalém", "Sobre o lugar onde estava o menino", "Sobre o palácio de Herodes"], "a": 1, "r": "Mateus 2:9"}
+  ],
+  "tf": [
+    {"t": "Os magos viram a estrela no Oriente.", "a": true, "x": "", "r": "Mateus 2:2"},
+    {"t": "Herodes queria mesmo adorar o menino Jesus.", "a": false, "x": "Herodes queria encontrar o menino para matá-Lo.", "r": "Mateus 2:8, 13"},
+    {"t": "Os sacerdotes e escribas sabiam, pela profecia, que o Cristo nasceria em Belém.", "a": true, "x": "", "r": "Mateus 2:5, 6"},
+    {"t": "Quando viram a estrela de novo, os magos ficaram muito alegres.", "a": true, "x": "", "r": "Mateus 2:10"},
+    {"t": "Os magos encontraram Jesus deitado na manjedoura do estábulo.", "a": false, "x": "Eles encontraram o menino com Maria numa casa.", "r": "Mateus 2:11"},
+    {"t": "Os magos voltaram ao palácio para contar tudo a Herodes.", "a": false, "x": "Avisados em sonho, voltaram para casa por outro caminho.", "r": "Mateus 2:12"},
+    {"t": "Um anjo avisou José em sonho para fugir para o Egito.", "a": true, "x": "", "r": "Mateus 2:13"},
+    {"t": "A ida ao Egito cumpriu a profecia \"Do Egito chamei o Meu Filho\".", "a": true, "x": "", "r": "Mateus 2:15"}
+  ],
+  "who": {
+    "names": ["Magos", "Herodes", "Sacerdotes e escribas", "Anjo do Senhor", "Balaão", "Miqueias", "José"],
+    "items": [
+      {"t": "Onde está o recém-nascido Rei dos Judeus? Vimos a Sua estrela!", "a": "Magos", "r": "Mateus 2:2"},
+      {"t": "Procurem o menino e, quando o acharem, venham me avisar.", "a": "Herodes", "r": "Mateus 2:8"},
+      {"t": "Em Belém da Judeia, porque assim está escrito pelo profeta.", "a": "Sacerdotes e escribas", "r": "Mateus 2:5"},
+      {"t": "Levante-se, pegue o menino e a mãe dele e fuja para o Egito.", "a": "Anjo do Senhor", "r": "Mateus 2:13"},
+      {"t": "Uma estrela procederá de Jacó.", "a": "Balaão", "r": "Números 24:17"},
+      {"t": "E tu, Belém, de ti sairá Aquele que governará Israel.", "a": "Miqueias", "r": "Miqueias 5:2"}
+    ]
+  },
+  "words": [
+    ["ESTRELA", "Sinal no céu que guiou os sábios"],
+    ["MAGOS", "Sábios que vieram do Oriente"],
+    ["HERODES", "Rei que ficou perturbado"],
+    ["OURO", "Presente digno de um rei"],
+    ["INCENSO", "Presente de aroma usado na adoração"],
+    ["MIRRA", "Terceiro presente dos sábios"],
+    ["EGITO", "País para onde a família fugiu"],
+    ["SONHO", "Jeito que Deus usou para avisar"],
+    ["ORIENTE", "Região de onde os sábios vieram"],
+    ["JERUSALÉM", "Cidade onde perguntaram pelo Rei"]
+  ],
+  "order": [
+    {"t": "A busca dos sábios", "r": "Mateus 2:1-11", "e": ["Os magos veem a estrela no Oriente", "Perguntam pelo Rei em Jerusalém", "Herodes consulta sacerdotes e escribas", "Encontram Jesus e oferecem presentes"]},
+    {"t": "Planos de Deus contra Herodes", "r": "Mateus 2:12-15", "e": ["Os magos são avisados em sonho", "Voltam para casa por outro caminho", "Um anjo avisa José em sonho", "A família foge para o Egito"]}
+  ],
+  "report": [
+    {"t": "Repórter no observatório: conte como os sábios viram a estrela e decidiram partir.", "r": "Mateus 2:1, 2"},
+    {"t": "Repórter no palácio: conte como Herodes reagiu e o que descobriu sobre Belém.", "r": "Mateus 2:3-8"},
+    {"t": "Repórter em Belém: narre o encontro dos sábios com Jesus e os presentes.", "r": "Mateus 2:9-11"},
+    {"t": "Repórter urgente: conte como Deus protegeu Jesus dos planos de Herodes.", "r": "Mateus 2:12-15"}
+  ],
+  "testimony": "Conte uma vez em que você seguiu a orientação de Deus, mesmo sem saber direito aonde ela levaria. O que aconteceu?",
+  "theme": {
+    "help": "Estrela",
+    "helpText": "A estrela guiou os sábios direto até o menino Jesus!",
+    "trouble": "Herodes!",
+    "troubleText": "O rei Herodes armou um plano malvado para achar e eliminar o menino."
+  },
+  "color": "#40C4FF"
+}

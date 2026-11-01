@@ -1,0 +1,9 @@
+tools/node_modules/
+tests/out/
+__pycache__/
+
+# servidor PHP
+config/config.php
+armazenamento/fotos/*
+!armazenamento/fotos/.gitkeep
+.idea/workspace.xml

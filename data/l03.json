@@ -1,0 +1,84 @@
+{
+  "n": 3,
+  "date": "17 de outubro",
+  "title": "Viagem a Jerusalém",
+  "subtitle": "Enviado por Deus, Paulo não se deteve, mesmo sabendo do perigo que o ameaçava",
+  "refs": "Atos 21:1-17",
+  "study": "Os Embaixadores, p. 181-185",
+  "verse": {"text": "Deus concedeu um dom a cada um, e vocês devem usá-lo para servir uns aos outros, fazendo bom uso da múltipla e variada graça divina", "ref": "1 Pedro 4:10"},
+  "msg": "Fazemos a obra de Deus quando usamos nossos dons para servir ao próximo.",
+  "summary": "Voltando da última viagem missionária, Paulo passou uma semana com os cristãos de Tiro, que, guiados pelo Espírito, avisaram que perigos o esperavam em Jerusalém. Em Cesareia, ele se hospedou na casa de Filipe, o evangelista, cujas quatro filhas profetizavam. Lá o profeta Ágabo amarrou as próprias mãos e pés com o cinto de Paulo para mostrar que ele seria preso, mas Paulo decidiu seguir em frente, pronto até para morrer por Jesus. No caminho, a casa de Mnasom serviu de abrigo, mostrando que cada cristão, com seu dom, é um elo na corrente da graça de Deus.",
+  "days": [
+    {"d": "Sábado", "t": "Comece a atividade da semana \"Use seus dons\" e estude Os Embaixadores, p. 181-185."},
+    {"d": "Domingo", "t": "Leia a história. Escreva em tiras de papel os dons que Deus lhe deu e una-as numa corrente. Decore o verso e ore pedindo formas de usar seus dons."},
+    {"d": "Segunda", "t": "Leia Atos 21:1-6. Que dons os discípulos de Tiro usaram para ajudar Paulo? Peça a Deus que o Espírito Santo guie sua vida."},
+    {"d": "Terça", "t": "Leia Atos 21:7-14. Descubra os dons que aparecem ali e planeje usar a hospitalidade para ajudar alguém nesta semana."},
+    {"d": "Quarta", "t": "Leia Atos 21:15-17. Pense: por que a hospitalidade era tão importante no tempo de Paulo? E hoje? Peça coragem para usar seus dons."},
+    {"d": "Quinta", "t": "Compare Efésios 4:11, 12 com 1 Coríntios 12:28-31. Quais desses dons você acha que tem? Acrescente-os à sua corrente e louve a Deus por eles."},
+    {"d": "Sexta", "t": "No culto em família, leia a história, conversem sobre os dons de cada um, aumentem a corrente e cantem \"Hoje Ajuda a Alguém\" (HA nº 234)."}
+  ],
+  "weekly": {"title": "Use seus dons", "how": "Um verso bíblico está escrito em código, com as letras agrupadas de forma embaralhada e a letra X separando as palavras. Decifre-o para descobrir como usar seus dons.", "answer": "Procurem acima de tudo ter os dons que fazem com que a igreja cresça espiritualmente (1 Coríntios 14:12, NTLH)."},
+  "questions": [
+    {"q": "Quantos dias Paulo ficou com os discípulos em Tiro?", "o": ["Três dias", "Sete dias", "Um mês"], "a": 1, "r": "Atos 21:4"},
+    {"q": "Por que o navio parou em Tiro?", "o": ["Para descarregar a carga", "Para fugir de uma tempestade", "Para buscar novos soldados"], "a": 0, "r": "Atos 21:3"},
+    {"q": "O que os discípulos de Tiro fizeram na praia, na despedida?", "o": ["Cantaram e dançaram", "Fizeram uma refeição", "Ajoelharam-se e oraram"], "a": 2, "r": "Atos 21:5"},
+    {"q": "Na casa de quem Paulo se hospedou em Cesareia?", "o": ["Filipe, o evangelista", "Pedro, o pescador", "Cornélio, o centurião"], "a": 0, "r": "Atos 21:8"},
+    {"q": "Filipe era um dos sete escolhidos para ajudar os apóstolos. Quantas filhas profetisas ele tinha?", "o": ["Duas", "Três", "Quatro"], "a": 2, "r": "Atos 21:9"},
+    {"q": "Que objeto de Paulo o profeta Ágabo usou para amarrar as mãos e os pés?", "o": ["Uma corda do navio", "O cinto de Paulo", "Um pergaminho"], "a": 1, "r": "Atos 21:11"},
+    {"q": "Segundo Ágabo, para quem os judeus entregariam Paulo?", "o": ["Aos samaritanos", "Ao sumo sacerdote", "Aos gentios"], "a": 2, "r": "Atos 21:11"},
+    {"q": "O que Paulo respondeu aos amigos que choravam pedindo que ele não fosse?", "o": ["Que estava pronto até para morrer pelo nome de Jesus", "Que voltaria para Tiro", "Que mandaria Silas em seu lugar"], "a": 0, "r": "Atos 21:13"},
+    {"q": "De onde era Mnasom, o antigo discípulo que hospedou Paulo e seus companheiros?", "o": ["De Roma", "De Chipre", "Do Egito"], "a": 1, "r": "Atos 21:16"},
+    {"q": "Como os irmãos de Jerusalém receberam Paulo quando ele chegou?", "o": ["Com desconfiança", "Com alegria", "Com uma prisão"], "a": 1, "r": "Atos 21:17"}
+  ],
+  "tf": [
+    {"t": "Os discípulos de Tiro, guiados pelo Espírito, avisaram Paulo para não subir a Jerusalém.", "a": true, "x": "", "r": "Atos 21:4"},
+    {"t": "Na despedida em Tiro, só os homens foram até a praia.", "a": false, "x": "Foram todos, com as mulheres e os filhos.", "r": "Atos 21:5"},
+    {"t": "Filipe, que hospedou Paulo, era um dos sete escolhidos para ajudar os apóstolos.", "a": true, "x": "", "r": "Atos 21:8"},
+    {"t": "As filhas de Filipe também tinham o dom de profecia.", "a": true, "x": "", "r": "Atos 21:9"},
+    {"t": "Ágabo amarrou as mãos e os pés de Paulo com uma corrente de ferro.", "a": false, "x": "Ele usou o cinto de Paulo e amarrou os próprios pés e mãos.", "r": "Atos 21:11"},
+    {"t": "Depois do aviso de Ágabo, Paulo desistiu de ir a Jerusalém.", "a": false, "x": "Paulo continuou a viagem, pronto até para morrer por Jesus.", "r": "Atos 21:13"},
+    {"t": "Os amigos de Paulo acabaram dizendo: \"Faça-se a vontade do Senhor\".", "a": true, "x": "", "r": "Atos 21:14"},
+    {"t": "Segundo 1 Pedro 4:10, Deus deu dons apenas aos pastores e apóstolos.", "a": false, "x": "Deus concedeu um dom a cada um, para servir uns aos outros.", "r": "1 Pedro 4:10"}
+  ],
+  "who": {
+    "names": ["Paulo", "Ágabo", "Discípulos de Tiro", "Amigos de Paulo", "Pedro", "Filipe"],
+    "items": [
+      {"t": "Não suba a Jerusalém! (aviso dado pelo Espírito)", "a": "Discípulos de Tiro", "r": "Atos 21:4"},
+      {"t": "Isto diz o Espírito Santo: assim os judeus vão amarrar o dono deste cinto.", "a": "Ágabo", "r": "Atos 21:11"},
+      {"t": "Por que vocês estão chorando e partindo meu coração?", "a": "Paulo", "r": "Atos 21:13"},
+      {"t": "Estou pronto não só para ser preso, mas até para morrer em Jerusalém.", "a": "Paulo", "r": "Atos 21:13"},
+      {"t": "Faça-se a vontade do Senhor.", "a": "Amigos de Paulo", "r": "Atos 21:14"},
+      {"t": "Deus concedeu um dom a cada um, e vocês devem usá-lo para servir.", "a": "Pedro", "r": "1 Pedro 4:10"}
+    ]
+  },
+  "words": [
+    ["TIRO", "Cidade onde o navio foi descarregado"],
+    ["NAVIO", "Meio de transporte de Paulo pelo mar"],
+    ["CINTO", "Objeto que Ágabo usou para se amarrar"],
+    ["ÁGABO", "Profeta que veio da Judeia"],
+    ["FILIPE", "Evangelista que hospedou Paulo"],
+    ["CESAREIA", "Cidade onde Filipe morava"],
+    ["MNASOM", "Antigo discípulo vindo de Chipre"],
+    ["DONS", "Presentes que Deus dá a cada um"],
+    ["PROFECIA", "Dom das filhas de Filipe"],
+    ["CORRENTE", "Feita com elos de papel nesta semana"]
+  ],
+  "order": [
+    {"t": "A viagem pelo mar", "r": "Atos 21:1-8", "e": ["O navio passa por Cós e Rodes", "Paulo fica sete dias em Tiro", "Oração de despedida na praia", "Paulo chega à casa de Filipe"]},
+    {"t": "O aviso em Cesareia", "r": "Atos 21:10-16", "e": ["Ágabo chega da Judeia", "Ágabo se amarra com o cinto", "Paulo diz que está pronto para morrer", "Viagem até a casa de Mnasom"]}
+  ],
+  "report": [
+    {"t": "Conte como foi a despedida de Paulo na praia de Tiro.", "r": "Atos 21:3-6"},
+    {"t": "Apresente a família de Filipe e os dons que eles usavam para Deus.", "r": "Atos 21:8-9"},
+    {"t": "Narre ao vivo a cena em que Ágabo pega o cinto de Paulo.", "r": "Atos 21:10-11"},
+    {"t": "Explique por que Paulo não desistiu de ir para Jerusalém.", "r": "Atos 21:12-14"}
+  ],
+  "testimony": "Qual é um dom que Deus lhe deu e como você pode usá-lo para servir alguém nesta semana?",
+  "theme": {
+    "help": "Casa amiga",
+    "helpText": "Filipe abriu sua casa e Paulo descansou entre amigos!",
+    "trouble": "Correntes!",
+    "troubleText": "Ágabo avisou que Paulo seria amarrado em Jerusalém!"
+  },
+  "color": "#2EC4B6"
+}

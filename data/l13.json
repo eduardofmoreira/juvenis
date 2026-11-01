@@ -1,0 +1,86 @@
+{
+  "n": 13,
+  "date": "26 de dezembro",
+  "title": "Um presente de Deus",
+  "subtitle": "Coincidências entre o nascimento de Jesus Cristo e Sua morte na cruz",
+  "refs": "Jeremias 29:11-14",
+  "study": "Primeiros Escritos, p. 147-149; Caminho a Cristo, p. 37-48",
+  "verse": {"text": "'Eu é que sei que pensamentos tenho a respeito de vocês', diz o Senhor. 'São pensamentos de paz e não de mal, para dar-lhes um futuro e uma esperança.'", "ref": "Jeremias 29:11, NAA"},
+  "msg": "Como Deus planejou o dom da salvação para nós, vamos planejar buscá-Lo diariamente.",
+  "summary": "Na última aula do trimestre, o Prof. Tiago mostra à turma como o nascimento de Jesus já apontava para a Sua morte na cruz: cidades lotadas, lugares emprestados e o Pão da Vida nascendo na \"Casa de Pão\". Rafael e Mariana descobrem outros paralelos, como os dois Josés que envolveram Jesus em panos e os anjos que trouxeram boas notícias no começo e no fim da história. Manu quer dar algo a Jesus em gratidão, e o professor explica que Ele só quer o nosso coração. A turma aprende uma oração para se entregar a Deus todas as manhãs e começar o novo ano com Ele.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade Coração novo. Estude Primeiros Escritos, p. 147-149, e Caminho a Cristo, p. 37-48. Leia o Salmo 141."},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Faça a oração de entrega a Deus todas as manhãs da semana. Leia o Salmo 142."},
+    {"d": "Segunda", "t": "Leia João 3:16, 17 e repita os versos três vezes ao dia. Anote o que eles ensinam sobre o plano de salvação. Leia o Salmo 143."},
+    {"d": "Terça", "t": "Relembre as lições do trimestre e conte a um adulto do que você mais gostou na lição que escolheu. Leia o Salmo 144."},
+    {"d": "Quarta", "t": "Leia Jeremias 29:11-14. Imagine um autorretrato seu buscando a Deus de todo o coração e agradeça pelo plano de salvação. Leia o Salmo 145."},
+    {"d": "Quinta", "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o Salmo 146."},
+    {"d": "Sexta", "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o Salmo 147."}
+  ],
+  "weekly": {"title": "Coração novo", "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.", "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26)."},
+  "questions": [
+    {"q": "Em que cidade Jesus nasceu?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 0, "r": "Lucas 2:4-7"},
+    {"q": "Por que Belém estava lotada quando Jesus nasceu?", "o": ["Por causa da festa da Páscoa", "Por causa de uma guerra", "Por causa do censo de César Augusto"], "a": 2, "r": "Lucas 2:1-3"},
+    {"q": "Por que Jerusalém estava cheia de gente quando Jesus morreu?", "o": ["Por causa de um censo", "Por causa da Páscoa", "Por causa da coroação de um rei"], "a": 1, "r": "João 19:14"},
+    {"q": "O que significa o nome Belém?", "o": ["Casa de Pão", "Cidade de Davi", "Casa de Oração"], "a": 0, "r": "Lição 13"},
+    {"q": "Como Jesus chamou a Si mesmo, ligando-se ao nome de Belém?", "o": ["Luz do Mundo", "Bom Pastor", "Pão da Vida"], "a": 2, "r": "João 6:35"},
+    {"q": "O que é uma manjedoura?", "o": ["Uma cama de hospedaria", "O lugar onde os animais comem", "Um tipo de berço de madeira do templo"], "a": 1, "r": "Lucas 2:7"},
+    {"q": "Onde Jesus e os discípulos fizeram a última ceia?", "o": ["Num salão emprestado", "No templo de Jerusalém", "Na casa de Pedro"], "a": 0, "r": "Lucas 22:11-12"},
+    {"q": "Quem ajudou a envolver o corpo de Jesus em panos depois que Ele morreu?", "o": ["Pedro", "José de Arimateia", "Zaqueu"], "a": 1, "r": "Lucas 23:50-53"},
+    {"q": "Segundo o Prof. Tiago, o que Jesus mais quer receber de nós?", "o": ["Muitas ofertas", "Presentes de Natal", "O nosso coração"], "a": 2, "r": "Lição 13"},
+    {"q": "Segundo Jeremias 29:13, quando encontraremos a Deus?", "o": ["Quando formos perfeitos", "Quando O buscarmos de todo o coração", "Quando formos ao templo uma vez por ano"], "a": 1, "r": "Jeremias 29:13"}
+  ],
+  "tf": [
+    {"t": "O nome Belém significa \"Casa de Pão\".", "a": true, "x": "", "r": "Lição 13"},
+    {"t": "Belém estava lotada no nascimento de Jesus por causa da Páscoa.", "a": false, "x": "Estava lotada por causa do censo de César Augusto; a Páscoa lotou Jerusalém na morte de Jesus.", "r": "Lucas 2:1-3"},
+    {"t": "Jesus fez a última ceia em um salão emprestado.", "a": true, "x": "", "r": "Lucas 22:11-12"},
+    {"t": "Anjos deram boas notícias tanto no nascimento quanto na ressurreição de Jesus.", "a": true, "x": "", "r": "Lucas 2:10; 24:4-6"},
+    {"t": "Em Jeremias 29:11, Deus diz que Seus pensamentos sobre nós são de mal.", "a": false, "x": "São pensamentos de paz, para nos dar futuro e esperança.", "r": "Jeremias 29:11"},
+    {"t": "A oração de entrega a Deus deve ser feita só uma vez por ano.", "a": false, "x": "A ideia é se consagrar a Deus todas as manhãs.", "r": "Caminho a Cristo, p. 45"},
+    {"t": "Na última ceia, Jesus partiu o pão e disse que era o Seu corpo.", "a": true, "x": "", "r": "Mateus 26:26"},
+    {"t": "Em Ezequiel 36:26, Deus promete trocar o coração de pedra por um coração de carne.", "a": true, "x": "", "r": "Ezequiel 36:26"}
+  ],
+  "who": {
+    "names": ["Prof. Tiago", "Rafael", "Manu", "Mariana", "Jesus", "Anjo", "Deus"],
+    "items": [
+      {"t": "Tudo o que Ele quer é o seu coração.", "a": "Prof. Tiago", "r": "Lição 13"},
+      {"t": "Parece simples, mas não é fácil descobrir como fazer isso.", "a": "Rafael", "r": "Lição 13"},
+      {"t": "O lugar em que os animais comem.", "a": "Manu", "r": "Lição 13"},
+      {"t": "Agora eu sinto que estou pronta para começar um novo ano.", "a": "Mariana", "r": "Lição 13"},
+      {"t": "Tomem e comam, porque este é o Meu corpo.", "a": "Jesus", "r": "Mateus 26:26"},
+      {"t": "Eu trago notícias de grande alegria a vocês!", "a": "Anjo", "r": "Lucas 2:10"},
+      {"t": "São pensamentos de paz e não de mal.", "a": "Deus", "r": "Jeremias 29:11"},
+      {"t": "Eu gostaria de ter algo para dar a Ele em gratidão.", "a": "Manu", "r": "Lição 13"}
+    ]
+  },
+  "words": [
+    ["BELÉM", "Cidade onde Jesus nasceu"],
+    ["MANJEDOURA", "Onde os animais comem e o bebê Jesus foi colocado"],
+    ["CENSO", "Contagem do povo ordenada por César Augusto"],
+    ["PÁSCOA", "Festa que lotou Jerusalém na morte de Jesus"],
+    ["ESTREBARIA", "Lugar emprestado onde Jesus nasceu"],
+    ["CORAÇÃO", "O que Jesus mais quer que você Lhe entregue"],
+    ["ESPERANÇA", "Deus quer nos dar um futuro e uma..."],
+    ["SALVAÇÃO", "O grande presente que Deus planejou para nós"],
+    ["PASTORES", "Ouviram do anjo a notícia de grande alegria"],
+    ["SEPULTURA", "Onde o outro José deixou o corpo de Jesus"]
+  ],
+  "order": [
+    {"t": "O nascimento de Jesus", "r": "Lucas 2:1-16", "e": ["César Augusto ordena um censo", "José e Maria viajam a Belém", "Jesus nasce e é posto na manjedoura", "Um anjo anuncia aos pastores"]},
+    {"t": "A morte e a ressurreição", "r": "Mateus 26:26; Lucas 23:50-24:6", "e": ["Jesus parte o pão na última ceia", "Jesus morre na cruz", "José de Arimateia envolve o corpo em panos", "Anjos anunciam que Jesus ressuscitou"]}
+  ],
+  "report": [
+    {"t": "Repórter em Belém: conte como estava a cidade lotada e onde Jesus nasceu.", "r": "Lucas 2:1-7"},
+    {"t": "Repórter no campo: conte o que o anjo disse aos pastores naquela noite.", "r": "Lucas 2:8-14"},
+    {"t": "Repórter no salão emprestado: conte o que Jesus fez com o pão na última ceia.", "r": "Mateus 26:26"},
+    {"t": "Repórter no túmulo: conte a boa notícia que os anjos deram às mulheres.", "r": "Lucas 24:1-6"}
+  ],
+  "testimony": "Como você pode separar um momento todas as manhãs para entregar o seu dia a Deus?",
+  "theme": {
+    "help": "Anjo",
+    "helpText": "Um anjo trouxe notícias de grande alegria: o Salvador nasceu!",
+    "trouble": "Sem lugar!",
+    "troubleText": "Belém lotada: não havia lugar na hospedaria para José e Maria."
+  },
+  "color": "#FFB627"
+}

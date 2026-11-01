@@ -1,0 +1,11 @@
+{
+  "name": "juvenis-build-tools",
+  "private": true,
+  "description": "Ferramentas de build: Babel (JS para Chromium 47) e acorn (verificação de sintaxe)",
+  "dependencies": {
+    "@babel/core": "7.24.4",
+    "@babel/preset-env": "7.24.4",
+    "acorn": "8.11.3",
+    "acorn-walk": "8.3.2"
+  }
+}

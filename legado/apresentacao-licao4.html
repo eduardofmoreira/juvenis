@@ -1,0 +1,274 @@
+<title>Juvenis Lição 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<style>
+/* Layout: palco de apresentação em tela cheia, um slide por vez, barra de seções no topo e navegação embaixo. Mar Mediterrâneo das viagens de Paulo. */
+:root{
+  --sea:#0f2f3a; --deep:#0a2129; --card:#16404d; --line:#25596a;
+  --fg:#eef6f4; --muted:#9cc0c4; --sun:#ffc94a; --ok:#5ee0a0; --bad:#ff7a6b;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Nunito Sans",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--sea);color:var(--fg);font-family:var(--body);font-size:16px;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;box-sizing:border-box;max-width:1100px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.brand span{color:var(--sun)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:600 .8rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tabs button.on{background:var(--sun);color:var(--deep);border-color:var(--sun)}
+.bar{height:4px;background:var(--deep);border-radius:4px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .3s}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;padding-block:16px}
+.slide{margin:auto 0;width:100%;display:flex;flex-direction:column;gap:18px;animation:in .35s ease}
+@keyframes in{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}.bar i{transition:none}}
+.eyebrow{font:800 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+h1,h2{font-family:var(--display);font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.015em;line-height:1.08}
+h1{font-size:clamp(2.4rem,7vw,4.6rem)}
+h2{font-size:clamp(1.5rem,4vw,2.5rem)}
+.ref{display:inline-block;font-weight:700;color:var(--muted);font-size:1rem}
+.lead{font-size:clamp(1rem,2.2vw,1.25rem);color:var(--muted);max-width:60ch;line-height:1.5;margin:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;font:600 clamp(1rem,2.3vw,1.3rem)/1.35 var(--body);color:var(--fg);background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px 16px;cursor:pointer}
+.opt:hover{border-color:var(--line)}
+.opt b{flex:none;width:2em;height:2em;display:grid;place-items:center;border-radius:50%;background:var(--deep);color:var(--sun);font-family:var(--display)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.ok b{background:var(--ok);color:var(--deep)}
+.opt.bad{border-color:var(--bad);opacity:.75}
+.opt.bad b{background:var(--bad);color:var(--deep)}
+.feedback{min-height:1.5em;font-weight:800;font-size:1.05rem}
+.feedback.ok{color:var(--ok)}.feedback.bad{color:var(--bad)}
+.btn{font:800 1rem var(--body);border-radius:999px;padding:12px 20px;cursor:pointer;border:2px solid var(--sun);background:transparent;color:var(--sun)}
+.btn.fill{background:var(--sun);color:var(--deep)}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.quote{font-size:clamp(1.15rem,2.8vw,1.6rem);line-height:1.6;background:var(--card);border-radius:14px;padding:20px;margin:0}
+.blank{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--sun);text-align:center;color:var(--sun);font-family:var(--display);font-weight:800}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{width:clamp(36px,8vw,64px);aspect-ratio:1;max-width:100%;display:grid;place-items:center;background:var(--fg);color:var(--deep);font:800 clamp(1.2rem,4vw,2.2rem) var(--display);border-radius:10px;box-shadow:0 4px 0 var(--sun)}
+.tiles.answer .tile{background:var(--ok);box-shadow:0 4px 0 color-mix(in srgb,var(--ok) 50%,var(--deep))}
+.hint{font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.45;margin:0;max-width:55ch}
+.hint strong{color:var(--sun)}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{background:var(--card);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.box.wide{grid-column:1/-1}
+.box p{margin:0;line-height:1.55;font-size:1.08rem}
+.box ul{margin:0;padding-left:1.1em;line-height:1.7}
+.cover-list{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;color:var(--muted)}
+.verse{background:var(--deep);border-left:4px solid var(--sun);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.verse p{margin:0;font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.6}
+.verse small{color:var(--muted);font-weight:700}
+.btn.small{padding:8px 16px;font-size:.92rem}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border-radius:999px;padding:6px 6px 6px 18px;align-self:flex-start;max-width:100%}
+.who strong{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,3vw,1.6rem);color:var(--sun);min-width:6ch}
+.roll{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:14px;padding:16px}
+.kid{font:800 1.05rem var(--body);border-radius:999px;padding:8px 16px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.kid.on{background:var(--sun);border-color:var(--sun);color:var(--deep);text-decoration:none}
+.roll input{font:600 1rem var(--body);color:var(--fg);background:var(--deep);border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-width:0;flex:1 1 180px;max-width:280px}
+.roll input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.mem{font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.7;background:var(--card);border-radius:14px;padding:20px;margin:0}
+.gap{display:inline-block;border-bottom:3px solid var(--sun);color:transparent;cursor:pointer;line-height:1.2;border-radius:2px}
+.gap:hover{background:color-mix(in srgb,var(--sun) 15%,transparent)}
+.msg{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.25;margin:0;color:var(--sun)}
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+.op{font-weight:800;padding:4px 10px;border-radius:8px;background:var(--card);color:var(--muted);font-variant-numeric:tabular-nums}
+.op.done{color:var(--ok)}.op.now{background:var(--sun);color:var(--deep)}
+.clockwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.clock{position:relative;width:100%;max-width:400px;aspect-ratio:1;border-radius:50%;background:var(--deep);border:4px solid var(--sun);box-sizing:border-box;justify-self:center}
+.hour{position:absolute;transform:translate(-50%,-50%);font:800 clamp(.75rem,2.2vw,1rem)/1.1 var(--body);background:var(--card);color:var(--fg);border-radius:10px;padding:4px 7px;display:flex;flex-direction:column;align-items:center}
+.hour small{font-size:.68em;color:var(--muted)}
+.hour.at{background:var(--sun);color:var(--deep)}.hour.at small{color:var(--deep)}
+.hand{position:absolute;left:calc(50% - 3px);bottom:50%;width:6px;height:26%;background:var(--sun);border-radius:6px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--sun)}
+@media (max-width:640px){.clockwrap{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hand{transition:none}}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700}
+@media (max-width:640px){.next-grid{grid-template-columns:1fr}.tabs button{padding:5px 9px;font-size:.7rem}}
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">Juvenis <span>· Lição 4</span></div>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <div class="bar"><i id="bar"></i></div>
+  <main id="stage" tabindex="-1"></main>
+  <footer>
+    <button class="btn" id="prev">← Voltar</button>
+    <span class="count" id="count"></span>
+    <button class="btn fill" id="next">Avançar →</button>
+  </footer>
+</div>
+
+<script>
+const QUESTIONS=[
+ {q:"O que fez Paulo ao chegar em Jerusalém?",ref:"Atos 21:18 e 19",o:["Encontrou-se com Tiago e todos os presbíteros.","Contou aos que o ouviam o que Deus fizera entre os gentios por seu ministério.","As duas alternativas acima estão corretas."],a:2},
+ {q:"De que os judeus vindos da Ásia acusaram Paulo?",ref:"Atos 21:28 e 29",o:["De ser contra o povo, contra a lei e contra o templo.","De introduzir gregos no templo, profanando o recinto sagrado.","As duas alternativas acima estão corretas."],a:2},
+ {q:"O que os judeus queriam fazer com Paulo?",ref:"Atos 21:31",o:["Queriam dar uma lição em Paulo.","Queriam matar a Paulo.","Queriam abençoar Paulo e ensiná-lo."],a:1},
+ {q:"Por que os soldados precisaram carregar Paulo?",ref:"Atos 21:35",o:["Por causa da violência da multidão.","Porque Paulo estava muito machucado.","Porque Paulo era aleijado."],a:0},
+ {q:"Quem o comandante achou que era Paulo?",ref:"Atos 21:38",o:["O mesmo Paulo que perseguia os cristãos.","O egípcio que conduziu ao deserto quatro mil sicários (assassinos).","A pessoa escolhida por Deus para pregar aos gentios."],a:1},
+ {q:"Quem era Paulo, e o que ele pediu ao comandante?",ref:"Atos 21:39",o:["Paulo era judeu, natural de Tarso, e pediu permissão para falar ao povo.","Paulo era romano, e pediu para falar com o rei.","Paulo era egípcio, da linhagem de Faraó, e pediu permissão para ir ao Sinédrio."],a:0},
+ {q:"O que fazia Paulo antes de conhecer Jesus?",ref:"Atos 22:4 e 5",o:["Ensinava a exatidão da lei aos judeus.","Fazia tendas com sua família, em Tarso.","Prendia e metia em cárceres homens e mulheres para serem punidos."],a:2},
+ {fill:true,q:"Complete as palavras que faltam para descobrir o que Paulo ouviu de Deus",ref:"Atos 22:7 e 8"},
+ {q:"Onde Paulo foi enviado para falar de Jesus?",ref:"Atos 22:21",o:["Para ficar em Jerusalém.","Para longe, aos gentios.","Para sua família em Tarso, da Cilícia."],a:1},
+ {q:"Por que Paulo livrou-se de ser açoitado?",ref:"Atos 22:25-28",o:["Porque ele era cidadão romano.","Porque ele era parente do rei.","Porque ele era deficiente."],a:0}
+];
+const VERSES=[
+ "<sup>18</sup> No dia seguinte, Paulo foi conosco encontrar-se com Tiago, e todos os presbíteros se reuniram. <sup>19</sup> E, tendo-os saudado, contou minuciosamente o que Deus fizera entre os gentios por seu ministério.",
+ "<sup>28</sup> …gritando: Israelitas, socorro! Este é o homem que por toda parte ensina todos a serem contra o povo, contra a lei e contra este lugar; e, ainda mais, introduziu até gregos no templo e profanou este recinto sagrado. <sup>29</sup> Pois, antes, tinham visto Trófimo, o efésio, em sua companhia na cidade e julgavam que Paulo o introduzira no templo.",
+ "<sup>31</sup> Procurando eles matá-lo, chegou ao conhecimento do comandante da força que toda a Jerusalém estava amotinada.",
+ "<sup>35</sup> Ao chegar às escadas, foi preciso que os soldados o carregassem, por causa da violência da multidão.",
+ "<sup>38</sup> Não és tu, porventura, o egípcio que, há tempos, sublevou e conduziu ao deserto quatro mil sicários?",
+ "<sup>39</sup> Respondeu-lhe Paulo: Eu sou judeu, natural de Tarso, cidade não insignificante da Cilícia; e rogo-te que me permitas falar ao povo.",
+ "<sup>4</sup> Persegui este Caminho até à morte, prendendo e metendo em cárceres homens e mulheres, <sup>5</sup> de que são testemunhas o sumo sacerdote e todos os anciãos. Destes, recebi cartas para os irmãos; e fui até Damasco, no propósito de trazer manietados para Jerusalém os que também lá estivessem, para serem punidos.",
+ "<sup>7</sup> Então, caí por terra, ouvindo uma voz que me dizia: Saulo, Saulo, por que me persegues? <sup>8</sup> Perguntei: quem és tu, Senhor? Ao que me respondeu: Eu sou Jesus, o Nazareno, a quem tu persegues.",
+ "<sup>21</sup> Mas ele me disse: Vai, porque eu te enviarei para longe, aos gentios.",
+ "<sup>25</sup> Quando o estavam amarrando com correias, disse Paulo ao centurião presente: Ser-vos-á, porventura, lícito açoitar um cidadão romano, sem estar condenado? <sup>26</sup> Ouvindo isto, o centurião procurou o comandante e lhe disse: Que estás para fazer? Porque este homem é cidadão romano. <sup>27</sup> Vindo o comandante, perguntou a Paulo: Dize-me: és tu cidadão romano? Respondeu ele: Sou. <sup>28</sup> Respondeu-lhe o comandante: A mim me custou grande soma de dinheiro este título de cidadão. Disse Paulo: Pois eu o tenho por direito de nascimento."
+];
+const vopen={};
+function verseUI(i){const o=!!vopen[cur];return `<div class="row"><button class="btn small" data-on="toggleVerse()">${o?"Esconder versículo":"Ler versículo"}</button></div>${o?`<div class="verse"><p>${VERSES[i]}</p><small>${QUESTIONS[i].ref} · Almeida Revista e Atualizada</small></div>`:""}`}
+function toggleVerse(){vopen[cur]=!vopen[cur];render()}
+let KIDS=["Isaac","Samuel França","Dylan","Samuel Augusto","Lara","Daphne"];
+let bag=[],last=null;const who={};const absent=new Set();
+function present(){return KIDS.filter(k=>!absent.has(k))}
+function toggleKid(i){const k=KIDS[i];absent.has(k)?absent.delete(k):absent.add(k);bag=[];render()}
+function addKid(e){e.preventDefault();const v=document.getElementById("visitor").value.trim();if(v&&!KIDS.includes(v)){KIDS.push(v);bag=[]}render()}
+function whoUI(){return `<div class="who"><span class="eyebrow">Quem responde</span><strong id="whoName">${who[cur]||"?"}</strong><button class="btn small fill" data-on="draw()">${who[cur]?"Sortear outro":"Sortear juvenil"}</button></div>`}
+function draw(){
+  const P=present();if(!P.length)return;
+  if(!bag.length){bag=shuffle(P);if(bag[bag.length-1]===last)bag.unshift(bag.pop())}
+  const pick=bag.pop();last=pick;const el=document.getElementById("whoName");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!el){who[cur]=pick;render();return}
+  let n=0;const t=setInterval(()=>{el.textContent=P[n++%P.length];if(n>14){clearInterval(t);who[cur]=pick;render()}},70);
+}
+const WORDS=[
+ ["COMANDANTE","Chefe dos soldados romanos que tirou Paulo das mãos da multidão."],
+ ["JERUSALÉM","A cidade onde Paulo chegou e se encontrou com Tiago."],
+ ["MINISTÉRIO","Por meio dele, Deus fez grandes coisas entre os gentios."],
+ ["ACUSAÇÃO","O que os judeus vindos da Ásia levantaram contra Paulo."],
+ ["SOLDADOS","Precisaram carregar Paulo para protegê-lo."],
+ ["MULTIDÃO","Estava tão violenta que queria matar Paulo."],
+ ["CÁRCERES","Lugar onde Saulo metia homens e mulheres."],
+ ["CRISTÃOS","Antes de conhecer Jesus, Saulo perseguia os…"],
+ ["PAULO","Judeu, natural de Tarso, cidadão romano."],
+ ["JESUS","O Nazareno que falou com Saulo no caminho."]
+];
+const L="ABC".split("");
+const VERSE_TXT="Mas minha vida não vale coisa alguma para mim, a menos que eu a use para completar minha carreira e a missão que me foi confiada pelo Senhor Jesus: dar testemunho das boas-novas da graça de Deus.";
+const VW=VERSE_TXT.split(" ");const hidden=new Set();
+function hideMore(){const free=VW.map((_,i)=>i).filter(i=>!hidden.has(i));const n=Math.ceil(VW.length/4);shuffle(free).slice(0,n).forEach(i=>hidden.add(i));render()}
+function showAll(){hidden.clear();render()}
+function peek(i){hidden.delete(i);render()}
+const CLOCK={words:{12:"Fale",1:"medo",2:"Jesus",3:"há",4:"outros",5:"sobre",6:"aos",7:"amanhã",8:"depois",9:"enquanto",10:"calado",11:"tempo"},ops:[5,-3,4,-2,5,6,-4]};
+const clk={step:0,pos:0,deg:0,phrase:["Fale"]};
+function clockStep(){if(clk.step>=CLOCK.ops.length)return;const o=CLOCK.ops[clk.step];clk.pos=((clk.pos+o)%12+12)%12;clk.deg+=o*30;clk.phrase.push(CLOCK.words[clk.pos||12]);clk.step++;render()}
+function clockReset(){Object.assign(clk,{step:0,pos:0,deg:0,phrase:["Fale"]});render()}
+function nextSlide(){go(cur+1)}
+function shuffle(w){const c=[...w];let s;do{for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}s=c.join("")}while(s===w&&w.length>1);return c}
+
+const slides=[{sec:0,t:"cover"},{sec:1,t:"verse"}];
+QUESTIONS.forEach((q,i)=>slides.push({sec:2,t:"q",i}));
+slides.push({sec:3,t:"gameIntro"});
+WORDS.forEach((w,i)=>slides.push({sec:3,t:"word",i,mix:shuffle(w[0]),shown:false}));
+slides.push({sec:4,t:"clock"});
+slides.push({sec:5,t:"next"});
+const SECS=["Início","Verso","Perguntas","Palavras","Relógio","Próxima lição"];
+const state={};let cur=0;
+const stage=document.getElementById("stage");
+
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function tiles(arr,cls=""){return `<div class="tiles ${cls}">${arr.map(c=>`<span class="tile">${c}</span>`).join("")}</div>`}
+
+function render(){
+  const s=slides[cur];let h="";
+  if(s.t==="cover"){
+    h=`<div class="slide"><span class="eyebrow">Escola Sabatina · Juvenis</span><h1>Lição 4: O prisioneiro de Deus</h1>
+    <p class="lead">Paulo chega a Jerusalém, é acusado, quase morto pela multidão e salvo pelo comandante romano. Revise com 10 perguntas e depois descubra as palavras embaralhadas.</p>
+    <div class="cover-list"><span class="chip">Atos 21</span><span class="chip">Atos 22</span><span class="chip">10 perguntas</span><span class="chip">10 palavras</span></div>
+    <div class="roll"><span class="eyebrow">Quem veio hoje? Toque no nome de quem faltou</span>
+    <div class="cover-list">${KIDS.map((k,i)=>`<button class="kid ${absent.has(k)?"":"on"}" data-on="toggleKid(${i})">${esc(k)}</button>`).join("")}</div>
+    <form class="row" data-submit="addKid"><input id="visitor" placeholder="Nome de um visitante" autocomplete="off"><button class="btn small" type="submit">Adicionar</button></form>
+    <span class="count">${present().length} presentes no sorteio</span></div>
+    <div class="row"><button class="btn fill" data-on="go(1)">Começar</button></div></div>`;
+  }else if(s.t==="verse"){
+    h=`<div class="slide"><span class="eyebrow">Verso para decorar · Atos 20:24</span>
+    <p class="mem">“${VW.map((w,i)=>hidden.has(i)?`<span class="gap" style="width:${w.length}ch" data-on="peek(${i})">${esc(w)}</span>`:esc(w)).join(" ")}”</p>
+    <div class="row"><button class="btn fill" data-on="hideMore()" ${hidden.size>=VW.length?"disabled":""}>${hidden.size?"Esconder mais palavras":"Esconder palavras"}</button>${hidden.size?`<button class="btn" data-on="showAll()">Mostrar tudo</button>`:""}<span class="count">${hidden.size?`${hidden.size} de ${VW.length} escondidas · toque num espaço para espiar`:"Leiam juntos e depois escondam palavras"}</span></div>
+    <div class="box"><span class="eyebrow">Mensagem central</span><p class="msg">Servimos ao próximo quando contamos o que Jesus significa para nós.</p></div></div>`;
+  }else if(s.t==="clock"){
+    let hrs="";for(let hh=1;hh<=12;hh++){const a=(hh%12)*30*Math.PI/180,x=50+38*Math.sin(a),y=50-38*Math.cos(a);hrs+=`<span class="hour ${clk.pos===hh%12?"at":""}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><small>${hh}</small>${CLOCK.words[hh]}</span>`}
+    const done=clk.step>=CLOCK.ops.length;
+    h=`<div class="slide"><span class="eyebrow">Ainda há tempo · desafio da revista</span><h2>O relógio da missão</h2>
+    <div class="clockwrap"><div class="clock"><div class="hand" style="transform:rotate(${clk.deg}deg)"></div><div class="hub"></div>${hrs}</div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <p class="lead">Comece em <b>Fale</b>, no 12. Some as horas no sentido horário (+) ou subtraia no anti-horário (−). Cada parada revela a próxima palavra.</p>
+      <div class="ops"><span class="op done">Fale</span>${CLOCK.ops.map((o,i)=>`<span class="op ${i<clk.step?"done":i===clk.step?"now":""}">${o>0?"+":"−"}${Math.abs(o)}h</span>`).join("")}</div>
+      <p class="quote">${esc(clk.phrase.join(" "))}${done?".":"…"}</p>
+      <div class="row">${done?"":`<button class="btn fill" data-on="clockStep()">Girar o ponteiro</button>`}<button class="btn" data-on="clockReset()">Recomeçar</button></div>
+    </div></div></div>`;
+  }else if(s.t==="q"){
+    const q=QUESTIONS[s.i],st=state[cur];
+    if(q.fill){
+      const show=!!st;
+      h=`<div class="slide"><span class="eyebrow">Pergunta ${s.i+1} de 10</span><h2>${q.q}</h2><span class="ref">${q.ref}</span>${whoUI()}
+      <p class="quote">“Então, caí por terra, ouvindo uma voz que me dizia: Saulo, <span class="blank">${show?"Saulo":"&nbsp;"}</span>, por que me persegues? […] Eu sou <span class="blank">${show?"Jesus":"&nbsp;"}</span>, o Nazareno, a quem tu persegues.”</p>
+      <div class="row"><button class="btn fill" data-on="reveal()" ${show?"disabled":""}>Mostrar resposta</button></div>${verseUI(s.i)}</div>`;
+    }else{
+      h=`<div class="slide"><span class="eyebrow">Pergunta ${s.i+1} de 10</span><h2>${q.q}</h2><span class="ref">${q.ref}</span>${whoUI()}
+      <div class="opts">${q.o.map((o,k)=>{let c="";if(st!==undefined){if(k===q.a)c="ok";else if(k===st)c="bad"}return `<button class="opt ${c}" data-on="pick(${k})"><b>${L[k]}</b><span>${esc(o)}</span></button>`}).join("")}</div>
+      <div class="row"><span class="feedback ${st===undefined?"":st===q.a?"ok":"bad"}">${st===undefined?"":st===q.a?"Isso mesmo!":st===-1?"Resposta: alternativa "+L[q.a]:"Quase! A certa é a "+L[q.a]+"."}</span></div>
+      ${st===undefined?`<div class="row"><button class="btn" data-on="pick(-1)">Mostrar resposta</button></div>`:""}${verseUI(s.i)}</div>`;
+    }
+  }else if(s.t==="gameIntro"){
+    h=`<div class="slide"><span class="eyebrow">Desafio</span><h1>Palavras embaralhadas</h1>
+    <p class="lead">As 10 palavras do caça-palavras estão com as letras fora de ordem. Leia a dica, tente montar a palavra e toque em “Revelar”.</p>
+    ${tiles(shuffle("PAULO"))}
+    <div class="row"><button class="btn fill" data-on="nextSlide()">Jogar</button></div></div>`;
+  }else if(s.t==="word"){
+    const w=WORDS[s.i];
+    h=`<div class="slide"><span class="eyebrow">Palavra ${s.i+1} de 10 · ${w[0].length} letras</span>${whoUI()}
+    ${tiles(s.mix)}
+    <p class="hint"><strong>Dica:</strong> ${w[1]}</p>
+    ${s.shown?tiles([...w[0]],"answer"):""}
+    <div class="row">${s.shown?"":`<button class="btn fill" data-on="revealWord()">Revelar</button><button class="btn" data-on="remix()">Embaralhar de novo</button>`}</div></div>`;
+  }else{
+    h=`<div class="slide"><span class="eyebrow">Para a próxima semana</span><h1>Lição 5: Guerra no Céu</h1>
+    <div class="next-grid">
+      <div class="box wide"><span class="eyebrow">Verso para memorizar</span>
+      <p class="quote" style="padding:0;background:none">“O Senhor! O Senhor Deus compassivo e bondoso, […] que guarda a misericórdia em mil gerações, que perdoa a maldade, a transgressão e o pecado, ainda que não inocente o culpado.”</p><span class="ref">Êxodo 34:6 e 7</span></div>
+      <div class="box"><span class="eyebrow">Referências</span><ul><li>Isaías 14:12-16</li><li>Apocalipse 12:7-9</li><li>Ezequiel 28:11-19</li><li>O Grande Conflito 412-421 [492-504]</li></ul></div>
+      <div class="box"><span class="eyebrow">Mensagem central</span><p style="font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.25">A graça de Deus desmascara as mentiras de Satanás.</p></div>
+    </div></div>`;
+  }
+  stage.innerHTML=h;stage.scrollTop=0;
+  document.getElementById("bar").style.width=((cur)/(slides.length-1)*100)+"%";
+  document.getElementById("count").textContent=`${cur+1} / ${slides.length}`;
+  document.getElementById("prev").disabled=cur===0;
+  document.getElementById("next").disabled=cur===slides.length-1;
+  document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("on",i===s.sec));
+}
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));render()}
+function pick(k){if(state[cur]!==undefined)return;state[cur]=k;render()}
+function reveal(){state[cur]=true;render()}
+function revealWord(){slides[cur].shown=true;render()}
+function remix(){const s=slides[cur];s.mix=shuffle(WORDS[s.i][0]);render()}
+
+document.getElementById("tabs").innerHTML=SECS.map((n,i)=>`<button data-on="go(${slides.findIndex(s=>s.sec===i)})">${n}</button>`).join("");
+document.addEventListener("click",e=>{const el=e.target.closest("[data-on]");if(!el||el.disabled)return;
+  const m=el.getAttribute("data-on").match(/^(\w+)\((.*)\)$/);if(!m||typeof window[m[1]]!=="function")return;
+  window[m[1]](...(m[2]?JSON.parse("["+m[2]+"]"):[]))});
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-submit]");if(f&&typeof window[f.dataset.submit]==="function")window[f.dataset.submit](e)});
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
+let sx=null;stage.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));sx=null});
+render();
+</script>

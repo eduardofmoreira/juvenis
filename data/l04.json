@@ -1,0 +1,86 @@
+{
+  "n": 4,
+  "date": "24 de outubro",
+  "title": "O prisioneiro de Deus",
+  "subtitle": "A prisão de Paulo em Jerusalém e a coragem para testemunhar de Jesus",
+  "refs": "Atos 21:17-22:29",
+  "study": "Os Embaixadores, p. 186-194",
+  "verse": {"text": "Mas minha vida não vale coisa alguma para mim, a menos que eu a use para completar minha carreira e a missão que me foi confiada pelo Senhor Jesus: dar testemunho das boas-novas da graça de Deus", "ref": "Atos 20:24"},
+  "msg": "Servimos ao próximo quando lhe contamos o que Jesus significa para nós.",
+  "summary": "Em Jerusalém, Paulo contou a Tiago e aos irmãos tudo o que Deus vinha fazendo entre os gentios. Pouco depois, no templo, alguns judeus o acusaram falsamente, e uma multidão furiosa o arrastou para fora para matá-lo, até que soldados romanos chegaram e o prenderam. Com permissão do comandante, Paulo falou ao povo na língua deles e contou como encontrou Jesus no caminho de Damasco, mas, ao mencionar sua missão aos gentios, a multidão se revoltou de novo. Quando iam açoitá-lo, Paulo revelou que era cidadão romano de nascimento e escapou do castigo, continuando firme como testemunha de Jesus.",
+  "days": [
+    {"d": "Sábado", "t": "Comece a atividade da semana \"Ainda há tempo\" e estude Os Embaixadores, p. 186-194."},
+    {"d": "Domingo", "t": "Leia a história e escreva no seu Diário de Estudo a prisão de Paulo como se fosse um repórter. Decore o verso e peça coragem para testemunhar."},
+    {"d": "Segunda", "t": "Leia Atos 21:37-40. Por que Paulo pediu permissão para falar e usou grego com o comandante e aramaico com o povo? Descubra \"Louve a Deus\" em outros idiomas."},
+    {"d": "Terça", "t": "Leia Atos 22:1-5 e Filipenses 3:20. Crie um passaporte da sua cidadania celestial e ore pelo seu país e pelos governantes."},
+    {"d": "Quarta", "t": "Leia Atos 22:6-12. Escreva seu testemunho: onde nasceu, sua escola, sua igreja, como aceitou Jesus e o que Ele significa para você."},
+    {"d": "Quinta", "t": "Leia Atos 22:13-22. O que deixou a multidão tão furiosa? Como Paulo servia a Deus ali? Ore por coragem diante da reação dos outros."},
+    {"d": "Sexta", "t": "Com a família, compare Atos 9:1-18 e 22:1-10 e leia 1 Coríntios 9:19-23. Compartilhem seus testemunhos e agradeçam a Deus."}
+  ],
+  "weekly": {"title": "Ainda há tempo", "how": "Num relógio com palavras no lugar das horas, comece em \"Fale\" e some (sentido horário) ou subtraia (anti-horário) as horas indicadas para encontrar cada palavra seguinte e formar uma frase.", "answer": "Fale sobre Jesus aos outros enquanto há tempo."},
+  "questions": [
+    {"q": "Quem Paulo e seus companheiros visitaram logo depois de chegar a Jerusalém?", "o": ["O sumo sacerdote", "Tiago e os presbíteros", "O governador romano"], "a": 1, "r": "Atos 21:18"},
+    {"q": "Onde Paulo estava quando foi reconhecido e agarrado pelos judeus?", "o": ["No templo", "Na casa de Mnasom", "No mercado"], "a": 0, "r": "Atos 21:27"},
+    {"q": "Que acusação falsa fizeram contra Paulo?", "o": ["Que tinha roubado o tesouro do templo", "Que queria ser rei", "Que tinha levado gregos para dentro do templo"], "a": 2, "r": "Atos 21:28-29"},
+    {"q": "Por que os soldados carregaram Paulo nas escadas?", "o": ["Porque ele estava doente", "Por causa da violência da multidão", "Porque ele se recusou a andar"], "a": 1, "r": "Atos 21:35"},
+    {"q": "Em que língua Paulo falou com o comandante romano?", "o": ["Latim", "Aramaico", "Grego"], "a": 2, "r": "Atos 21:37"},
+    {"q": "Com quem o comandante confundiu Paulo?", "o": ["Um egípcio que liderou 4.000 rebeldes", "Um ladrão de Jericó", "Um espião de Roma"], "a": 0, "r": "Atos 21:38"},
+    {"q": "Em que língua Paulo falou ao povo, fazendo todos ficarem em silêncio? (a Almeida diz \"hebraico\")", "o": ["Grego", "Aramaico", "Egípcio"], "a": 1, "r": "Atos 21:40; 22:2"},
+    {"q": "Aos pés de qual mestre Paulo foi educado em Jerusalém?", "o": ["Gamaliel", "Nicodemos", "Caifás"], "a": 0, "r": "Atos 22:3"},
+    {"q": "Em que momento a multidão voltou a gritar contra Paulo?", "o": ["Quando ele falou de Damasco", "Quando disse que nasceu em Tarso", "Quando contou que Deus o enviou aos gentios"], "a": 2, "r": "Atos 22:21-22"},
+    {"q": "O que livrou Paulo de ser açoitado?", "o": ["Uma carta de Tiago", "Ser cidadão romano de nascimento", "Um terremoto"], "a": 1, "r": "Atos 22:25-29"}
+  ],
+  "tf": [
+    {"t": "Paulo contou a Tiago e aos presbíteros o que Deus tinha feito entre os gentios.", "a": true, "x": "", "r": "Atos 21:19"},
+    {"t": "Foram judeus da Ásia que agitaram a multidão contra Paulo no templo.", "a": true, "x": "", "r": "Atos 21:27"},
+    {"t": "O comandante mandou prender Paulo com duas correntes.", "a": true, "x": "", "r": "Atos 21:33"},
+    {"t": "Paulo disse ao comandante que era natural de Damasco.", "a": false, "x": "Ele disse que era judeu de Tarso, na Cilícia.", "r": "Atos 21:39"},
+    {"t": "No caminho de Damasco, Paulo viu uma grande luz ao meio-dia.", "a": true, "x": "", "r": "Atos 22:6"},
+    {"t": "Foi Pedro quem disse a Paulo: \"Irmão Saulo, recupere a visão\".", "a": false, "x": "Foi Ananias, um homem piedoso de Damasco.", "r": "Atos 22:12-13"},
+    {"t": "Quando ouviu sobre os gentios, a multidão se acalmou e aceitou a mensagem.", "a": false, "x": "Eles gritaram, jogaram as capas e pó para o alto pedindo sua morte.", "r": "Atos 22:22-23"},
+    {"t": "O comandante tinha comprado sua cidadania romana, mas Paulo era romano de nascimento.", "a": true, "x": "", "r": "Atos 22:28"}
+  ],
+  "who": {
+    "names": ["Paulo", "Judeus da Ásia", "Multidão", "Comandante", "Jesus", "Ananias", "Centurião"],
+    "items": [
+      {"t": "Homens de Israel, ajudem-nos! Este é o homem que ensina contra o povo e o templo!", "a": "Judeus da Ásia", "r": "Atos 21:28"},
+      {"t": "Você não é o egípcio que levou 4.000 homens para o deserto?", "a": "Comandante", "r": "Atos 21:38"},
+      {"t": "Saulo, Saulo, por que você me persegue?", "a": "Jesus", "r": "Atos 22:7"},
+      {"t": "Irmão Saulo, recupere a visão!", "a": "Ananias", "r": "Atos 22:13"},
+      {"t": "Tirem esse homem da terra! Ele não merece viver!", "a": "Multidão", "r": "Atos 22:22"},
+      {"t": "É permitido açoitar um cidadão romano sem ter sido condenado?", "a": "Paulo", "r": "Atos 22:25"},
+      {"t": "O que você vai fazer? Este homem é romano!", "a": "Centurião", "r": "Atos 22:26"},
+      {"t": "Eu comprei esta cidadania por muito dinheiro.", "a": "Comandante", "r": "Atos 22:28"}
+    ]
+  },
+  "words": [
+    ["TEMPLO", "Lugar onde Paulo foi agarrado"],
+    ["TUMULTO", "Confusão que chamou os soldados"],
+    ["ESCADAS", "Onde os soldados carregaram Paulo"],
+    ["GREGO", "Língua usada com o comandante"],
+    ["ARAMAICO", "Língua usada para falar ao povo"],
+    ["TARSO", "Cidade natal de Paulo, na Cilícia"],
+    ["GAMALIEL", "Mestre que ensinou Paulo"],
+    ["DAMASCO", "Cidade a caminho da qual Paulo viu Jesus"],
+    ["ANANIAS", "Homem que devolveu a visão a Paulo"],
+    ["CIDADANIA", "Paulo tinha a romana de nascimento"]
+  ],
+  "order": [
+    {"t": "Do templo ao quartel", "r": "Atos 21:27-40", "e": ["Judeus da Ásia agitam a multidão", "Paulo é arrastado para fora do templo", "Soldados o carregam nas escadas", "Paulo pede para falar ao povo"]},
+    {"t": "O testemunho e a cidadania", "r": "Atos 22:1-29", "e": ["Paulo fala em aramaico e todos se calam", "Conta sua conversão a caminho de Damasco", "A multidão grita ao ouvir sobre os gentios", "Paulo revela ser cidadão romano"]}
+  ],
+  "report": [
+    {"t": "Transmita ao vivo o tumulto no templo e a chegada dos soldados romanos.", "r": "Atos 21:27-36"},
+    {"t": "Conte a conversa surpreendente entre Paulo e o comandante.", "r": "Atos 21:37-40"},
+    {"t": "Resuma o testemunho que Paulo deu à multidão em Jerusalém.", "r": "Atos 22:1-21"},
+    {"t": "Explique como a cidadania romana salvou Paulo dos açoites.", "r": "Atos 22:24-29"}
+  ],
+  "testimony": "O que Jesus significa para você e para quem você gostaria de contar isso nesta semana?",
+  "theme": {
+    "help": "Soldados",
+    "helpText": "Os soldados carregaram Paulo nas escadas e o livraram da multidão!",
+    "trouble": "Tumulto!",
+    "troubleText": "A multidão furiosa arrastou Paulo para fora do templo!"
+  },
+  "color": "#FF7A2F"
+}

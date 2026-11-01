@@ -1,0 +1,38 @@
+<?php
+/*
+ * A plataforma. O HTML/CSS/JS vem pronto do build (dist/plataforma.servidor.html,
+ * já convertido para o Chromium 47 da TV). Aqui só trocamos <!--BOOT--> pelos
+ * dados do banco: lições do trimestre ativo e a turma de hoje.
+ */
+require __DIR__ . '/../app/bootstrap.php';
+
+$usuario = exigirLogin('entrar.php');
+
+$template = RAIZ . '/dist/plataforma.servidor.html';
+if (!is_file($template)) {
+    http_response_code(500);
+    exit('Falta dist/plataforma.servidor.html. Rode "python3 build.py" e envie a pasta dist/ para o servidor.');
+}
+
+$dados = dadosDasLicoes();
+if (!$dados) {
+    http_response_code(500);
+    exit('Nenhuma lição no banco. Rode "php banco/instalar.php" para importar as lições de data/.');
+}
+
+$boot = [
+    'data'   => $dados,
+    'roster' => turmaDoDia(hoje()),
+    'api'    => 'api.php',
+    'csrf'   => csrfToken(),
+    'admin'  => 'admin/',
+    'sair'   => 'sair.php',
+    'user'   => $usuario['nome'],
+];
+// JSON_HEX_TAG troca < e > por < e >: nenhum texto consegue fechar o <script>.
+$json = json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+
+header('Content-Type: text/html; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
+echo str_replace('<!--BOOT-->', '<script>window.BOOT=' . $json . ';</script>', file_get_contents($template));

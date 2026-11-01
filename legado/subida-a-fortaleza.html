@@ -1,0 +1,493 @@
+<title>Subida à Fortaleza</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* Layout: noite em Jerusalém. Escadaria de pedra da fortaleza no topo, roleta + placar abaixo, desafios em painel sobreposto. Visual único escuro, de propósito. */
+:root{
+  --night:#141c2e; --night2:#0d1322; --panel:#1e2942; --line:#2f3d5e;
+  --fg:#f3efe6; --muted:#a6afc6; --stone:#d8b27a; --stone2:#b58a52;
+  --torch:#ffb347; --ok:#6fe39a; --bad:#ff6b5b;
+  --display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --body:"Nunito",ui-sans-serif,system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{min-height:100%}
+body{background:radial-gradient(120% 60% at 50% 0%,#22304f 0%,var(--night) 55%,var(--night2) 100%) fixed,var(--night);color:var(--fg);font-family:var(--body);font-size:16px}
+#app{max-width:1150px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:.01em;text-wrap:balance;line-height:1.05}
+h1{font-size:clamp(2.8rem,9vw,5.5rem);color:var(--torch);text-shadow:0 4px 0 #7a3f12}
+h2{font-size:clamp(1.6rem,4.5vw,2.6rem)}
+.eyebrow{font-weight:900;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--torch)}
+.lead{font-size:clamp(1.05rem,2.3vw,1.25rem);line-height:1.5;color:var(--muted);max-width:60ch;margin:0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:900 1rem var(--body);border-radius:14px;padding:12px 20px;cursor:pointer;border:0;background:var(--torch);color:#2a1606;box-shadow:0 5px 0 #a8621b;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8621b}
+.btn.big{font-size:1.25rem;padding:16px 28px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.alt{background:var(--panel);color:var(--fg);box-shadow:0 5px 0 var(--night2);border:2px solid var(--line)}
+.ghost{font:800 .85rem var(--body);background:transparent;color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.panel{background:var(--panel);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* Setup */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rules div{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.rules b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--stone)}
+.rules span{color:var(--muted);line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.kid{font:800 1.05rem var(--body);border-radius:999px;padding:8px 16px;cursor:pointer;border:2px solid var(--line);background:transparent;color:var(--muted);text-decoration:line-through}
+.kid.on{background:var(--c);border-color:var(--c);color:#1a1206;text-decoration:none}
+input{font:700 1rem var(--body);color:var(--fg);background:var(--night2);border:2px solid var(--line);border-radius:999px;padding:9px 16px;min-width:0;flex:1 1 180px;max-width:300px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:900 1rem var(--body);min-width:3em;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.seg button.on{background:var(--stone);color:#2a1606;border-color:var(--stone)}
+
+/* Board */
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:1.5rem;color:var(--torch)}
+.stairs-wrap{overflow-x:auto;padding-bottom:4px}
+.stairs{display:grid;grid-template-columns:repeat(var(--n),minmax(34px,1fr));align-items:end;gap:3px;min-height:230px;min-width:calc(var(--n) * 37px)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.step{width:100%;background:linear-gradient(var(--stone) 0 8px,var(--stone2) 8px);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;color:#4a2f12;font-weight:900;font-size:.8rem;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.step.goal{background:linear-gradient(var(--torch) 0 8px,#c9792a 8px);color:#2a1606}
+.flag{font-family:var(--display);color:var(--torch);font-size:.85rem;text-align:center;line-height:1}
+.tok{width:30px;height:30px;border-radius:50%;background:var(--c);color:#1a1206;display:grid;place-items:center;font:900 .72rem var(--body);box-shadow:0 2px 0 rgba(0,0,0,.35);flex:none}
+.tok.now{outline:3px solid var(--fg);outline-offset:2px;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.play{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.turn{align-items:center;text-align:center}
+.who{font-family:var(--display);font-size:clamp(2rem,6vw,3rem);color:var(--c);line-height:1}
+.wheel-wrap{position:relative;width:min(300px,78vw);aspect-ratio:1;max-width:100%}
+.wheel-wrap svg{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--fg);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.score ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.score li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:var(--night2);border-radius:12px;padding:8px 12px}
+.score .nm{font-weight:900;min-width:0;overflow-wrap:anywhere}
+.score .sub{font-size:.8rem;color:var(--muted);font-weight:700}
+.score .pos{font-family:var(--display);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;background:var(--stone);color:#2a1606;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(5,8,16,.78);z-index:20;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.modal[hidden]{display:none}
+.sheet{background:var(--panel);border-radius:22px;width:100%;max-width:760px;max-height:100%;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box;border:2px solid var(--line);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--display);font-size:1.3rem;color:#1a1206;background:var(--c);padding:4px 14px;border-radius:10px}
+.pts{font-weight:900;color:var(--torch)}
+.timer{height:10px;background:var(--night2);border-radius:10px;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear}
+.timer i.low{background:var(--bad)}
+.prompt{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;line-height:1.35;margin:0}
+.quote{font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;line-height:1.45;margin:0;padding:14px 18px;border-left:5px solid var(--torch);background:var(--night2);border-radius:10px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{font:800 clamp(1rem,2.4vw,1.2rem)/1.3 var(--body);text-align:left;color:var(--fg);background:var(--night2);border:3px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.opts.two .opt{text-align:center;font-family:var(--display);font-weight:400;font-size:1.6rem}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--night2))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--night2))}
+.opt .n{display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--torch);color:#1a1206;margin-right:10px;font-weight:900}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{width:clamp(38px,9vw,56px);aspect-ratio:1;max-width:100%;border-radius:10px;border:0;background:var(--fg);color:#1a1206;font:400 clamp(1.3rem,4vw,2rem) var(--display);cursor:pointer;box-shadow:0 4px 0 var(--stone2)}
+.tile:disabled{opacity:.15;cursor:default}
+.slot{width:clamp(38px,9vw,56px);aspect-ratio:1;max-width:100%;border-radius:10px;border:3px dashed var(--line);background:transparent;color:var(--torch);font:400 clamp(1.3rem,4vw,2rem) var(--display);cursor:pointer}
+.slot.filled{border-style:solid;border-color:var(--torch)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.res{border-radius:14px;padding:14px 16px;font-weight:800;font-size:1.15rem;line-height:1.4}
+.res.ok{background:color-mix(in srgb,var(--ok) 20%,var(--panel));border:2px solid var(--ok)}
+.res.bad{background:color-mix(in srgb,var(--bad) 18%,var(--panel));border:2px solid var(--bad)}
+.res.info{background:var(--night2);border:2px solid var(--stone)}
+.res small{display:block;font-weight:700;color:var(--muted);margin-top:4px;font-size:.9rem}
+.win{text-align:center;align-items:center}
+.podium{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.op{font-weight:900;padding:4px 10px;border-radius:8px;background:var(--night2);color:var(--muted);font-variant-numeric:tabular-nums}
+.op.done{color:var(--ok)}.op.now{background:var(--torch);color:#1a1206}
+.clock{position:relative;width:min(380px,86vw);aspect-ratio:1;max-width:100%;margin:0 auto;border-radius:50%;background:var(--night2);border:4px solid var(--stone);box-sizing:border-box}
+.hour{position:absolute;transform:translate(-50%,-50%);font:800 clamp(.78rem,2.5vw,1rem)/1.1 var(--body);background:var(--panel);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:4px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;z-index:1}
+.hour small{font-size:.68em;color:var(--muted)}
+.hour.at{background:var(--torch);color:#1a1206;border-color:var(--torch)}.hour.at small{color:#1a1206}
+.hour.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 30%,var(--panel))}
+.hand{position:absolute;left:calc(50% - 3px);bottom:50%;width:6px;height:26%;background:var(--torch);border-radius:6px;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.hub{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--torch)}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.chip{display:inline-block;font-weight:900;font-size:.9rem;padding:5px 12px;border-radius:999px;background:var(--c);color:#1a1206}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
+@media (max-width:820px){.play{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.rules{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.tok.now,.sheet,.shake{animation:none}}
+</style>
+
+<div id="app"></div>
+<div id="modal" class="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ---------- Conteúdo: Atos 21:17 – 22:29 ---------- */
+const QS=[
+ {q:"O que fez Paulo ao chegar em Jerusalém?",r:"Atos 21:18-19",o:["Encontrou-se com Tiago e os presbíteros e contou o que Deus fizera entre os gentios","Foi direto para a sinagoga pregar","Escondeu-se na casa de um amigo"],a:0},
+ {q:"O que os judeus queriam fazer com Paulo?",r:"Atos 21:31",o:["Matar Paulo","Dar uma lição em Paulo","Abençoar Paulo e ensiná-lo"],a:0},
+ {q:"Por que os soldados precisaram carregar Paulo?",r:"Atos 21:35",o:["Por causa da violência da multidão","Porque Paulo estava muito machucado","Porque Paulo era aleijado"],a:0},
+ {q:"Quem o comandante achou que Paulo era?",r:"Atos 21:38",o:["O egípcio que levou quatro mil sicários ao deserto","Um espião romano","O sumo sacerdote disfarçado"],a:0},
+ {q:"De onde Paulo era natural?",r:"Atos 21:39",o:["Tarso, da Cilícia","Jerusalém","Damasco"],a:0},
+ {q:"Em que língua Paulo falou ao povo?",r:"Atos 21:40",o:["Aramaico, a língua do povo (a Almeida chama de “hebraico”)","Latim","Egípcio"],a:0},
+ {q:"Em que língua Paulo falou com o comandante?",r:"Atos 21:37",o:["Grego","Aramaico","Latim"],a:0},
+ {q:"Segundo a mensagem central, como servimos ao próximo?",r:"Mensagem central da lição",o:["Contando o que Jesus significa para nós","Discutindo sobre a lei","Ficando calados para evitar problemas"],a:0},
+ {q:"Aos pés de qual mestre Paulo foi instruído?",r:"Atos 22:3",o:["Gamaliel","Caifás","Barnabé"],a:0},
+ {q:"O que Paulo fazia antes de conhecer Jesus?",r:"Atos 22:4-5",o:["Prendia homens e mulheres e os metia em cárceres","Ensinava a lei aos gentios","Fazia tendas em Tarso"],a:0},
+ {q:"O que aconteceu perto de Damasco, ao meio-dia?",r:"Atos 22:6",o:["Uma grande luz do céu brilhou ao redor de Saulo","Houve um terremoto","Um anjo apareceu em sonho"],a:0},
+ {q:"Quem devolveu a vista a Saulo?",r:"Atos 22:12-13",o:["Ananias","Pedro","Tiago"],a:0},
+ {q:"Para onde Jesus enviou Paulo?",r:"Atos 22:21",o:["Para longe, aos gentios","Para ficar em Jerusalém","Para sua família em Tarso"],a:0},
+ {q:"Por que Paulo escapou de ser açoitado?",r:"Atos 22:25-28",o:["Porque era cidadão romano","Porque era parente do rei","Porque pagou uma multa"],a:0}
+];
+const WHO_NAMES=["Paulo","Jesus","O comandante","O centurião","Ananias","Os judeus da Ásia","A multidão"];
+const WHO=[
+ {t:"Israelitas, socorro! Este é o homem que por toda parte ensina contra o povo, contra a lei e contra este lugar.",a:"Os judeus da Ásia",r:"Atos 21:27-28"},
+ {t:"Não és tu, porventura, o egípcio que conduziu ao deserto quatro mil sicários?",a:"O comandante",r:"Atos 21:38"},
+ {t:"Eu sou judeu, natural de Tarso… rogo-te que me permitas falar ao povo.",a:"Paulo",r:"Atos 21:39"},
+ {t:"Saulo, Saulo, por que me persegues?",a:"Jesus",r:"Atos 22:7"},
+ {t:"Que farei, Senhor?",a:"Paulo",r:"Atos 22:10"},
+ {t:"Saulo, irmão, recebe novamente a vista.",a:"Ananias",r:"Atos 22:13"},
+ {t:"Vai, porque eu te enviarei para longe, aos gentios.",a:"Jesus",r:"Atos 22:21"},
+ {t:"Tira tal homem da terra, porque não convém que ele viva!",a:"A multidão",r:"Atos 22:22"},
+ {t:"Que estás para fazer? Porque este homem é cidadão romano.",a:"O centurião",r:"Atos 22:26"},
+ {t:"A mim me custou grande soma de dinheiro este título de cidadão.",a:"O comandante",r:"Atos 22:28"},
+ {t:"Pois eu o tenho por direito de nascimento.",a:"Paulo",r:"Atos 22:28"}
+];
+const TF=[
+ {t:"Tiago e os presbíteros receberam Paulo em Jerusalém.",a:true,r:"Atos 21:18"},
+ {t:"Trófimo, que estava com Paulo, era de Corinto.",a:false,x:"Ele era efésio, de Éfeso.",r:"Atos 21:29"},
+ {t:"Paulo nasceu em Jerusalém.",a:false,x:"Ele nasceu em Tarso, da Cilícia.",r:"Atos 22:3"},
+ {t:"Paulo falou ao povo em aramaico, a língua deles.",a:true,x:"Na Almeida aparece como “língua hebraica”.",r:"Atos 21:40"},
+ {t:"Paulo falou com o comandante em latim.",a:false,x:"Ele falou em grego.",r:"Atos 21:37"},
+ {t:"Quando Paulo falou na língua deles, a multidão fez ainda mais silêncio.",a:true,r:"Atos 22:2"},
+ {t:"Os companheiros de Saulo viram a luz, mas não entenderam a voz.",a:true,r:"Atos 22:9"},
+ {t:"Saulo ficou cego por causa do brilho da luz.",a:true,r:"Atos 22:11"},
+ {t:"Paulo comprou a cidadania romana com muito dinheiro.",a:false,x:"Foi o comandante que comprou. Paulo era romano de nascimento.",r:"Atos 22:28"},
+ {t:"Paulo foi açoitado pelos soldados romanos.",a:false,x:"Ele escapou porque era cidadão romano.",r:"Atos 22:25-29"},
+ {t:"A multidão ouviu Paulo até ele falar que seria enviado aos gentios.",a:true,r:"Atos 22:21-22"},
+ {t:"O comandante ficou com medo quando soube que Paulo era romano.",a:true,r:"Atos 22:29"}
+];
+const WORDS=[
+ ["COMANDANTE","Chefe dos soldados que tirou Paulo da multidão."],
+ ["JERUSALÉM","Cidade onde Paulo chegou e encontrou Tiago."],
+ ["MINISTÉRIO","Por meio dele, Deus agiu entre os gentios."],
+ ["ACUSAÇÃO","O que os judeus da Ásia levantaram contra Paulo."],
+ ["SOLDADOS","Carregaram Paulo nas escadas."],
+ ["MULTIDÃO","Estava tão violenta que queria matar Paulo."],
+ ["CÁRCERES","Onde Saulo metia homens e mulheres."],
+ ["CRISTÃOS","Antes de conhecer Jesus, Saulo os perseguia."],
+ ["PAULO","Judeu de Tarso, cidadão romano."],
+ ["JESUS","O Nazareno que falou com Saulo."],
+ ["DAMASCO","Cidade para onde Saulo ia quando viu a luz."],
+ ["ANANIAS","Devolveu a vista a Saulo."],
+ ["TARSO","Cidade natal de Paulo."],
+ ["GENTIOS","Povo para quem Jesus enviou Paulo."]
+];
+const ORDER=[
+ {t:"A confusão no templo",r:"Atos 21:17-40",e:["Paulo chega a Jerusalém e visita Tiago","Judeus da Ásia acusam Paulo no templo","Os soldados carregam Paulo nas escadas","Paulo fala ao povo em aramaico"]},
+ {t:"O testemunho de Paulo",r:"Atos 22:4-21",e:["Saulo prende cristãos","Uma luz do céu brilha perto de Damasco","Ananias devolve a vista a Saulo","Jesus envia Paulo aos gentios"]},
+ {t:"Quase açoitado",r:"Atos 22:22-29",e:["A multidão grita contra Paulo","O comandante manda açoitar Paulo","Paulo diz que é cidadão romano","O comandante fica com medo"]}
+];
+const VERSE={r:"Atos 20:24",parts:["Mas minha vida","não vale coisa alguma para mim,","a menos que eu a use","para completar minha carreira","e a missão que me foi confiada","pelo Senhor Jesus:","dar testemunho das boas-novas","da graça de Deus."]};
+const MSG="Servimos ao próximo quando contamos o que Jesus significa para nós.";
+const CLOCK={words:{12:"Fale",1:"medo",2:"Jesus",3:"há",4:"outros",5:"sobre",6:"aos",7:"amanhã",8:"depois",9:"enquanto",10:"calado",11:"tempo"},ops:[5,-3,4,-2,5,6,-4],phrase:"Fale sobre Jesus aos outros enquanto há tempo"};
+const PRAISE=[
+ {l:"inglês",a:"Praise God"},
+ {l:"espanhol",a:"Alaben a Dios"},
+ {l:"francês",a:"Louez Dieu"},
+ {l:"italiano",a:"Lodate Dio"},
+ {l:"alemão",a:"Lobet Gott"},
+ {l:"hebraico",a:"Aleluia",x:"Aleluia quer dizer “louvai ao Senhor”: hallelu é louvai, Yah é o Senhor."}
+];
+const REPORT=[
+ {t:"Você é repórter no templo. Conte o que os judeus da Ásia gritaram e o que a multidão fez com Paulo.",r:"Atos 21:27-31"},
+ {t:"Ao vivo das escadas da fortaleza: conte como os soldados salvaram Paulo.",r:"Atos 21:32-36"},
+ {t:"Entrevista exclusiva: conte o que o comandante achou que Paulo era e o que Paulo respondeu.",r:"Atos 21:37-40"},
+ {t:"Reportagem especial: conte o que aconteceu com Saulo no caminho de Damasco.",r:"Atos 22:6-11"},
+ {t:"Plantão urgente: conte como Paulo escapou de ser chicoteado.",r:"Atos 22:24-29"},
+ {t:"Seu testemunho: conte em 30 segundos o que Jesus significa para você.",r:"Mensagem central da lição",free:true}
+];
+const SECTORS=[
+ {k:"q",label:"Pergunta",pts:1,col:"#ffb347",time:25},
+ {k:"who",label:"Quem disse?",pts:2,col:"#5fc8ef",time:25},
+ {k:"tf",label:"V ou F",pts:1,col:"#d8b27a",time:15},
+ {k:"word",label:"Palavra",pts:2,col:"#8de07a",time:45},
+ {k:"verse",label:"Verso",pts:3,col:"#ffd75e",time:60},
+ {k:"carry",label:"Soldados",pts:2,col:"#7d9cff",time:0},
+ {k:"q",label:"Pergunta",pts:1,col:"#ffb347",time:25},
+ {k:"order",label:"Ordem",pts:3,col:"#c99bff",time:45},
+ {k:"praise",label:"Louve",pts:1,col:"#ff8fb1",time:20},
+ {k:"clock",label:"Relógio",pts:3,col:"#4fe0c2",time:75},
+ {k:"report",label:"Repórter",pts:2,col:"#ff9466",time:30},
+ {k:"riot",label:"Tumulto!",pts:0,col:"#ff6b5b",time:0}
+];
+const A=360/SECTORS.length;
+const COLORS=["#ffb347","#5fc8ef","#ff8fb1","#8de07a","#c99bff","#ffd75e","#4fe0c2","#ff9466","#b8e0ff","#e0a6ff"];
+const START=["Isaac","Samuel França","Dylan","Samuel Augusto","Lara","Daphne"];
+
+/* ---------- Estado ---------- */
+const KEY="fortaleza-licao4";
+let S;
+function fresh(){return{phase:"setup",roster:START.map(n=>({name:n,on:true})),goal:6,players:[],turn:0,rot:0,used:{},sound:true}}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.roster)S=fresh();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const app=document.getElementById("app"),modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{const c=[...a];for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
+const ini=n=>{const p=n.trim().split(/\s+/);return(p.length>1?p[0][0]+p[1][0]:n.slice(0,2)).toUpperCase()};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function pick(kind,arr){S.used[kind]=S.used[kind]||[];if(S.used[kind].length>=arr.length)S.used[kind]=[];const free=arr.map((_,i)=>i).filter(i=>!S.used[kind].includes(i));const i=free[Math.floor(Math.random()*free.length)];S.used[kind].push(i);return arr[i]}
+
+/* ---------- Som ---------- */
+let AC;
+function tone(f,d,type="sine",v=.08,when=0){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sGood=()=>{tone(523,.15,"triangle");tone(659,.15,"triangle",.08,.12);tone(784,.35,"triangle",.09,.24)};
+const sBad=()=>{tone(220,.2,"sawtooth",.05);tone(150,.4,"sawtooth",.05,.18)};
+const sTick=()=>tone(1100,.04,"square",.025);
+
+/* ---------- Tela inicial ---------- */
+function renderSetup(){
+  const on=S.roster.filter(r=>r.on).length;
+  app.innerHTML=`
+  <span class="eyebrow">Escola Sabatina · Juvenis · Lição 4 · O prisioneiro de Deus</span>
+  <h1>Subida à<br>Fortaleza</h1>
+  <p class="lead">Em Atos 21:35, os soldados carregaram Paulo pelas escadas da fortaleza romana para salvá-lo da multidão. Agora é a vez de vocês subirem essa escada. Quem chegar primeiro ao topo vence.</p>
+  <div class="rules">
+    <div><b>Gire a roleta</b><span>Ela escolhe o desafio da sua vez.</span></div>
+    <div><b>Acertou, sobe</b><span>De 1 a 3 degraus, conforme o desafio.</span></div>
+    <div><b>Errou, desce 1</b><span>A multidão empurra você escada abaixo.</span></div>
+    <div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div>
+  </div>
+  <div class="panel"><span class="eyebrow">Verso para decorar · ${VERSE.r}</span>
+    <p class="quote" style="font-size:clamp(1.05rem,2.6vw,1.35rem)">“${VERSE.parts.join(" ")}”</p>
+    <p style="margin:0;font-weight:800;line-height:1.4">Mensagem central: <span class="muted">${MSG}</span></p></div>
+  <div class="panel"><span class="eyebrow">Desafios da roleta</span>
+    <div class="chips">${SECTORS.filter((s,i,a)=>a.findIndex(x=>x.k===s.k)===i).map(s=>`<span class="chip" style="--c:${s.col}">${s.label}${s.pts?" +"+s.pts:""}</span>`).join("")}</div></div>
+  <div class="panel"><span class="eyebrow">Quem vai jogar? Toque em quem faltou</span>
+    <div class="chips">${S.roster.map((r,i)=>`<button class="kid ${r.on?"on":""}" style="--c:${COLORS[i%COLORS.length]}" data-on="toggleKid(${i})">${esc(r.name)}</button>`).join("")}</div>
+    <form class="row" data-submit="addKid"><input id="visitor" placeholder="Nome de um visitante" autocomplete="off"><button class="btn alt" type="submit">Adicionar</button></form>
+  </div>
+  <div class="panel"><span class="eyebrow">Altura da escada</span>
+    <div class="seg">${[4,6,8,10].map(g=>`<button class="${S.goal===g?"on":""}" data-on="setGoal(${g})">${g}</button>`).join("")}</div>
+    <span class="muted">Com 6 jogadores, 6 degraus dá cerca de 25 a 30 minutos de jogo.</span>
+  </div>
+  <div class="row">${S.live&&S.players.length?`<button class="btn big" data-on="resume()">Voltar para a partida</button>`:""}<button class="btn big ${S.live?"alt":""}" data-on="start()" ${on<1?"disabled":""}>${S.live?"Começar nova partida":"Começar a subida"}</button><span class="muted">${on} jogador${on===1?"":"es"}</span></div>`;
+}
+function toggleKid(i){S.roster[i].on=!S.roster[i].on;save();renderSetup()}
+function addKid(e){e.preventDefault();const v=document.getElementById("visitor").value.trim();if(v&&!S.roster.some(r=>r.name===v))S.roster.push({name:v,on:true});save();renderSetup()}
+function setGoal(g){S.goal=g;save();renderSetup()}
+function start(){
+  S.players=shuffle(S.roster.map((r,i)=>({...r,color:COLORS[i%COLORS.length]})).filter(r=>r.on)).map(r=>({name:r.name,color:r.color,pos:0,shield:true,hits:0}));
+  S.turn=0;S.used={};S.live=true;S.phase="board";save();render();
+}
+
+/* ---------- Tabuleiro ---------- */
+function wheelSVG(){
+  const R=96,c=100;let g="";
+  SECTORS.forEach((s,i)=>{
+    const a0=i*A*Math.PI/180,a1=(i+1)*A*Math.PI/180;
+    const x0=c+R*Math.sin(a0),y0=c-R*Math.cos(a0),x1=c+R*Math.sin(a1),y1=c-R*Math.cos(a1);
+    g+=`<path d="M${c} ${c} L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${s.col}" stroke="#141c2e" stroke-width="2"/>`;
+    g+=`<g transform="rotate(${i*A+A/2} ${c} ${c})"><text x="${c}" y="10" transform="rotate(90 ${c} 10)" dominant-baseline="middle" fill="#1a1206" font-family="Nunito,sans-serif" font-weight="900" font-size="9">${s.label}${s.pts?" +"+s.pts:""}</text></g>`;
+  });
+  return `<svg viewBox="0 0 200 200" aria-label="Roleta de desafios"><g id="wheel" style="transform-origin:100px 100px;transform:rotate(${S.rot}deg)">${g}</g><circle cx="100" cy="100" r="16" fill="#141c2e" stroke="#f3efe6" stroke-width="3"/></svg>`;
+}
+function renderBoard(){
+  const P=S.players,cur=P[S.turn],n=S.goal+1;
+  let cols="";
+  for(let i=0;i<n;i++){
+    const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);
+    const h=22+i*(150/S.goal);
+    cols+=`<div class="col">${i===S.goal?`<div class="flag">Topo</div>`:""}${here.map(o=>`<div class="tok ${o.k===S.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${ini(o.p.name)}</div>`).join("")}<div class="step ${i===S.goal?"goal":""}" style="height:${h}px">${i===0?"Chão":i}</div></div>`;
+  }
+  const rank=[...P].sort((a,b)=>b.pos-a.pos||b.hits-a.hits);
+  app.innerHTML=`
+  <header class="top"><div class="brand">Subida à Fortaleza</div>
+    <div class="row"><button class="ghost" data-on="toSetup()">← Início</button><button class="ghost" data-on="toggleSound()">Som ${S.sound?"ligado":"desligado"}</button><button class="ghost" id="endb" data-on="askEnd()">Encerrar jogo</button></div></header>
+  <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
+  <section class="play">
+    <div class="panel turn">
+      <span class="eyebrow">Vez de</span>
+      <div class="who" style="--c:${cur.color}">${esc(cur.name)}</div>
+      <div class="wheel-wrap"><div class="pointer"></div>${wheelSVG()}</div>
+      <button class="btn big" id="spin" data-on="spin()">Girar a roleta</button>
+      <div class="legend"><span style="--c:#7d9cff"><i></i>Soldados: sobe 2 sem responder</span><span style="--c:#ff6b5b"><i></i>Tumulto: você empurra alguém</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>
+    </div>
+    <div class="panel score"><span class="eyebrow">Placar · meta ${S.goal} degraus</span>
+      <ol>${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${ini(p.name)}</div><div><div class="nm">${esc(p.name)}${p.shield?`<span class="badge">Passaporte</span>`:""}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol>
+    </div>
+  </section>`;
+}
+let spinning=false;
+function spin(){
+  if(spinning)return;spinning=true;document.getElementById("spin").disabled=true;
+  const i=Math.floor(Math.random()*SECTORS.length);
+  const target=(360-(i*A+A/2)+360)%360,curr=((S.rot%360)+360)%360;
+  S.rot+=360*5+((target-curr+360)%360)+(Math.random()*(A-10)-(A-10)/2);
+  const w=document.getElementById("wheel"),dur=RM?400:3400;
+  w.style.transition=`transform ${dur}ms cubic-bezier(.15,.7,.15,1)`;
+  requestAnimationFrame(()=>{w.style.transform=`rotate(${S.rot}deg)`});
+  if(!RM){let t=0,gap=50;const tick=()=>{sTick();t+=gap;gap*=1.12;if(t<dur-200)setTimeout(tick,gap)};tick()}
+  setTimeout(()=>{spinning=false;save();openChallenge(SECTORS[i])},dur+250);
+}
+function toggleSound(){S.sound=!S.sound;save();renderBoard()}
+let endArm=false;
+function askEnd(){const b=document.getElementById("endb");if(!endArm){endArm=true;b.textContent="Toque de novo para encerrar";b.style.color="var(--bad)";setTimeout(()=>{endArm=false;if(b.isConnected){b.textContent="Encerrar jogo";b.style.color=""}},3000);return}endArm=false;S.live=false;S.phase="win";save();render()}
+function resume(){S.phase="board";save();render()}
+
+/* ---------- Desafios ---------- */
+let C=null,timerId=null;
+function head(sec){const p=S.players[S.turn];return `<div class="mhead"><span class="tag" style="--c:${sec.col}">${sec.label}</span><span class="pts">${sec.pts&&sec.time?`vale +${sec.pts} degrau${sec.pts>1?"s":""}`:""}</span></div><div class="who" style="--c:${p.color};font-size:1.6rem">${esc(p.name)}</div>${sec.time?`<div class="timer"><i id="tbar"></i></div>`:""}`}
+function openChallenge(sec){
+  C={sec,done:false};modal.hidden=false;
+  const k=sec.k;let body="";
+  if(k==="q"){const it=pick("q",QS);const ord=shuffle(it.o.map((t,i)=>({t,i})));C.ans=ord.findIndex(o=>o.i===it.a);C.ref=it.r;
+    body=`<p class="prompt">${esc(it.q)}</p><div class="opts">${ord.map((o,i)=>`<button class="opt" data-on="choose(${i})">${esc(o.t)}</button>`).join("")}</div>`}
+  else if(k==="who"){const it=pick("who",WHO);const clash={"Os judeus da Ásia":"A multidão","A multidão":"Os judeus da Ásia"};
+    const pool=shuffle(WHO_NAMES.filter(n=>n!==it.a&&n!==clash[it.a])).slice(0,3);const ord=shuffle([it.a,...pool]);C.ans=ord.indexOf(it.a);C.ref=it.r;
+    body=`<p class="muted" style="margin:0;font-weight:800">Quem disse esta frase?</p><p class="quote">“${esc(it.t)}”</p><div class="opts">${ord.map((o,i)=>`<button class="opt" data-on="choose(${i})">${esc(o)}</button>`).join("")}</div>`}
+  else if(k==="tf"){const it=pick("tf",TF);C.ans=it.a?0:1;C.ref=it.r;C.extra=it.x;
+    body=`<p class="prompt">${esc(it.t)}</p><div class="opts two"><button class="opt" data-on="choose(0)">Verdadeiro</button><button class="opt" data-on="choose(1)">Falso</button></div>`}
+  else if(k==="word"){const it=pick("word",WORDS);C.word=it[0];let m;do{m=shuffle([...it[0]])}while(m.join("")===it[0]);C.mix=m;C.built=[];C.ref="Monte a palavra";C.hint=it[1];
+    body=`<p class="prompt"><span class="muted">Dica:</span> ${esc(it[1])}</p><div id="wordzone"></div>`}
+  else if(k==="order"){const it=pick("order",ORDER);C.ev=it.e;C.mix=shuffle(it.e.map((t,i)=>i));C.sel=[];C.ref=it.r;
+    body=`<p class="prompt">${esc(it.t)}: toque nos fatos na ordem em que aconteceram.</p><div class="opts" id="orderzone"></div>`}
+  else if(k==="verse"){C.mix=shuffle(VERSE.parts.map((_,i)=>i));C.got=0;C.ref=VERSE.r;
+    body=`<p class="prompt">Monte o verso para decorar: toque nos pedaços na ordem certa.</p><div id="versezone" style="display:flex;flex-direction:column;gap:12px"></div>`}
+  else if(k==="clock"){C.step=0;C.pos=0;C.phrase=["Fale"];C.ref="Desafio “Ainda há tempo” da revista";
+    body=`<p class="prompt">Comece em <b>Fale</b>, no 12. Some (+) ou subtraia (−) as horas, na ordem, e toque na palavra onde o ponteiro para.</p><div id="clockzone" style="display:flex;flex-direction:column;gap:14px"></div>`}
+  else if(k==="praise"){const it=pick("praise",PRAISE);const others=shuffle(PRAISE.filter(x=>x!==it)).slice(0,3).map(x=>x.a);const ord=shuffle([it.a,...others]);C.ans=ord.indexOf(it.a);C.ref="Atividade de segunda-feira da lição";C.extra=it.x||"";
+    body=`<p class="prompt">Como se diz “Louve a Deus” em <b>${it.l}</b>?</p><p class="muted" style="margin:0;font-weight:700">Escolha e leia a resposta em voz alta!</p><div class="opts">${ord.map((o,i)=>`<button class="opt" data-on="choose(${i})">${esc(o)}</button>`).join("")}</div>`}
+  else if(k==="report"){const it=pick("report",REPORT);C.ref=it.r;C.free=!!it.free;
+    body=`<p class="muted" style="margin:0;font-weight:800">Missão repórter: fale por até 30 segundos</p><p class="quote">${esc(it.t)}</p><div id="vote"><div class="row"><button class="btn" data-on="showVote()">Terminei</button></div></div>`}
+  else if(k==="carry"){const p=S.players[S.turn];const before=p.pos;p.pos=Math.min(S.goal,p.pos+2);sGood();
+    body=`<div class="res ok">Os soldados carregam ${esc(p.name)} escada acima! Sobe ${p.pos-before} degrau${p.pos-before===1?"":"s"} sem responder.<small>Atos 21:35</small></div>${contBtn()}`;save()}
+  else if(k==="riot"){const p=S.players[S.turn];const others=S.players.map((o,i)=>({o,i})).filter(x=>x.i!==S.turn&&x.o.pos>0);sBad();
+    body=`<div class="res info">Tumulto no templo! ${esc(p.name)}, escolha quem a multidão vai empurrar 1 degrau abaixo.<small>Atos 21:30</small></div>
+    ${others.length?`<div class="opts">${others.map(x=>`<button class="opt" data-on="push(${x.i})"><span class="tok" style="--c:${x.o.color};display:inline-grid;vertical-align:middle;margin-right:10px">${ini(x.o.name)}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>`:`<p class="muted">Ninguém está acima do chão. O tumulto passou sem estragos.</p>${contBtn()}`}`}
+  sheet.innerHTML=head(sec)+body+`<div id="result"></div>`;
+  if(k==="word")drawWord();if(k==="order")drawOrder();if(k==="verse")drawVerse();if(k==="clock")drawClock();
+  if(sec.time)startTimer(sec.time);
+  sheet.scrollTop=0;
+}
+function contBtn(){return `<div class="row"><button class="btn big" data-on="nextTurn()">Continuar</button></div>`}
+function startTimer(sec){
+  const bar=document.getElementById("tbar"),t0=Date.now(),ms=sec*1000;let lastS=-1;
+  clearInterval(timerId);
+  timerId=setInterval(()=>{const left=ms-(Date.now()-t0);const pct=Math.max(0,left/ms*100);bar.style.width=pct+"%";bar.classList.toggle("low",left<5000);
+    const s=Math.ceil(left/1000);if(left<5000&&s!==lastS&&s>0){lastS=s;sTick()}
+    if(left<=0){clearInterval(timerId);timeout()}},100);
+}
+function stopTimer(){clearInterval(timerId)}
+function timeout(){if(C.done)return;if(C.sec.k==="report"){showVote();return}lockAll();resolve(false,"O tempo acabou!")}
+function lockAll(){sheet.querySelectorAll(".opt,.tile,.slot,.hour").forEach(b=>b.disabled=true)}
+function choose(i){if(C.done)return;stopTimer();const bs=sheet.querySelectorAll(".opts .opt");bs.forEach(b=>b.disabled=true);bs[C.ans].classList.add("ok");if(i!==C.ans)bs[i].classList.add("bad");resolve(i===C.ans)}
+/* Palavra */
+function drawWord(){
+  const z=document.getElementById("wordzone");
+  z.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px"><div class="tiles">${C.word.split("").map((_,i)=>`<button class="slot ${C.built[i]!==undefined?"filled":""}" data-on="unplace(${i})" ${C.done?"disabled":""}>${C.built[i]!==undefined?C.mix[C.built[i]]:""}</button>`).join("")}</div>
+  <div class="tiles">${C.mix.map((ch,i)=>`<button class="tile" data-on="place(${i})" ${C.built.includes(i)||C.done?"disabled":""}>${ch}</button>`).join("")}</div>
+  ${C.done?"":`<div class="row" style="justify-content:center"><button class="btn alt" data-on="giveUp()">Desistir</button></div>`}</div>`;
+}
+function place(i){if(C.done||C.built.includes(i))return;C.built.push(i);sTick();
+  if(C.built.length===C.word.length){const w=C.built.map(j=>C.mix[j]).join("");
+    if(w===C.word){C.done=true;stopTimer();drawWord();resolve(true)}
+    else{drawWord();const z=document.querySelector("#wordzone .tiles");z.classList.add("shake");tone(200,.15,"square",.04);setTimeout(()=>{C.built=[];drawWord()},450);return}}
+  drawWord()}
+function unplace(i){if(C.done||C.built[i]===undefined)return;C.built.splice(i,1);drawWord()}
+function giveUp(){if(C.done)return;stopTimer();resolve(false)}
+/* Ordem */
+function drawOrder(){
+  const z=document.getElementById("orderzone");
+  z.innerHTML=C.mix.map(idx=>{const n=C.sel.indexOf(idx);let cls="";if(C.done){cls=C.sel.indexOf(idx)===idx?"ok":"bad"}
+    return `<button class="opt ${cls}" data-on="tapEv(${idx})" ${C.done?"disabled":""}>${n>=0?`<span class="n">${n+1}</span>`:`<span class="n" style="background:var(--line);color:var(--muted)">?</span>`}${esc(C.ev[idx])}</button>`}).join("");
+}
+function tapEv(idx){if(C.done)return;const n=C.sel.indexOf(idx);if(n>=0)C.sel.splice(n,1);else C.sel.push(idx);sTick();
+  if(C.sel.length===C.ev.length){C.done=true;stopTimer();drawOrder();const ok=C.sel.every((v,i)=>v===i);
+    resolve(ok,null,ok?"":"Ordem certa: "+C.ev.map((t,i)=>(i+1)+". "+t).join(" · "));return}
+  drawOrder()}
+/* Verso */
+function drawVerse(){
+  const z=document.getElementById("versezone");
+  z.innerHTML=`<div class="quote">${C.got?esc(VERSE.parts.slice(0,C.got).join(" ")):`<span class="muted">Toque no primeiro pedaço…</span>`} <span class="muted" style="font-size:.75em">${VERSE.r}</span></div>
+  <div class="opts vgrid">${C.mix.filter(i=>i>=C.got).map(i=>`<button class="opt" data-part="${i}" data-on="tapPart(${i})" ${C.done?"disabled":""}>${esc(VERSE.parts[i])}</button>`).join("")}</div>`}
+function tapPart(i){if(C.done)return;
+  if(i===C.got){C.got++;sTick();if(C.got===VERSE.parts.length){C.done=true;stopTimer();drawVerse();resolve(true,null,"Agora leiam o verso juntos em voz alta!");return}drawVerse()}
+  else{const b=document.querySelector(`#versezone [data-part="${i}"]`);if(b){b.classList.add("bad","shake");tone(200,.15,"square",.04);setTimeout(()=>b.classList.remove("bad","shake"),400)}}}
+/* Relógio */
+function drawClock(){
+  const z=document.getElementById("clockzone");
+  const ops=`<div class="ops"><span class="op done">Fale</span>${CLOCK.ops.map((o,i)=>`<span class="op ${i<C.step?"done":i===C.step&&!C.done?"now":""}">${o>0?"+":"−"}${Math.abs(o)}h</span>`).join("")}</div>`;
+  let hrs="";for(let h=1;h<=12;h++){const a=(h%12)*30*Math.PI/180,x=50+38*Math.sin(a),y=50-38*Math.cos(a);
+    hrs+=`<button class="hour ${C.pos===h%12?"at":""}" data-hour="${h}" data-on="tapHour(${h})" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%" ${C.done?"disabled":""}><small>${h}</small>${CLOCK.words[h]}</button>`}
+  z.innerHTML=`${ops}<div class="clock"><div class="hand" style="transform:rotate(${C.posDeg||0}deg)"></div><div class="hub"></div>${hrs}</div><div class="quote" style="font-size:1.25rem">${esc(C.phrase.join(" "))}…</div>`}
+function tapHour(h){if(C.done)return;const op=CLOCK.ops[C.step],t=((C.pos+op)%12+12)%12;
+  if(h%12===t){C.pos=t;C.posDeg=(C.posDeg||0)+op*30;C.phrase.push(CLOCK.words[h]);C.step++;sTick();
+    if(C.step===CLOCK.ops.length){C.done=true;stopTimer();drawClock();resolve(true,null,"Frase: "+CLOCK.phrase+".");return}drawClock()}
+  else{const b=document.querySelector(`#clockzone [data-hour="${h}"]`);if(b){b.classList.add("bad");tone(200,.15,"square",.04);setTimeout(()=>b.classList.remove("bad"),400)}}}
+/* Repórter */
+function showVote(){if(C.done||C.voting)return;C.voting=true;stopTimer();
+  document.getElementById("vote").innerHTML=C.free?`<div class="row"><button class="btn big" data-on="vote(1)">Contou! Sobe ${C.sec.pts}</button></div>`:`<p class="prompt" style="font-size:1.15rem">Turma, a reportagem contou a história certa?</p><div class="row"><button class="btn big" data-on="vote(1)">Aprovado</button><button class="btn alt" data-on="vote(0)">Faltou coisa</button></div>`}
+function vote(v){if(C.done)return;document.getElementById("vote").innerHTML="";resolve(!!v)}
+/* Resultado */
+function resolve(ok,why,note){
+  C.done=true;lockAll();const p=S.players[S.turn],pts=C.sec.pts,r=document.getElementById("result");
+  if(C.sec.k==="word")drawWord();
+  const extra=[C.extra,note,C.sec.k==="word"&&!ok?"A palavra era "+C.word+".":"",C.sec.k==="verse"&&!ok?"O verso: "+VERSE.parts.join(" "):"",C.sec.k==="clock"&&!ok?"A frase era: "+CLOCK.phrase+".":""].filter(Boolean).join(" ");
+  const small=`<small>${esc(extra?extra+" ":"")}${C.sec.k!=="word"?esc(C.ref):""}</small>`;
+  if(ok){const b=p.pos;p.pos=Math.min(S.goal,p.pos+pts);p.hits++;sGood();burst(40);
+    r.innerHTML=`<div class="res ok">Acertou! ${esc(p.name)} sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"}.${small}</div>${contBtn()}`}
+  else{sBad();const lead=why?why+" ":"Errou! ";
+    if(p.pos===0)r.innerHTML=`<div class="res bad">${lead}Como ${esc(p.name)} ainda está no chão, não tem para onde descer.${small}</div>${contBtn()}`;
+    else if(p.shield)r.innerHTML=`<div class="res bad">${lead}A multidão vai empurrar ${esc(p.name)} 1 degrau abaixo.${small}</div><div class="row"><button class="btn big" data-on="useShield()">“Sou cidadão do céu!” (usar passaporte)</button><button class="btn alt" data-on="fall()">Descer 1 degrau</button></div>`;
+    else{p.pos--;r.innerHTML=`<div class="res bad">${lead}A multidão empurrou ${esc(p.name)} 1 degrau abaixo.${small}</div>${contBtn()}`}}
+  save();r.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+}
+function useShield(){const p=S.players[S.turn];p.shield=false;sGood();document.getElementById("result").innerHTML=`<div class="res info">${esc(p.name)} usou o passaporte do céu e ficou no mesmo degrau. Paulo usou a cidadania romana; nós temos cidadania no céu.<small>Atos 22:25-29 · Filipenses 3:20</small></div>${contBtn()}`;save()}
+function fall(){const p=S.players[S.turn];p.pos--;document.getElementById("result").innerHTML=`<div class="res bad">${esc(p.name)} desceu 1 degrau e guardou o passaporte para depois.</div>${contBtn()}`;save()}
+function push(i){const o=S.players[i];o.pos=Math.max(0,o.pos-1);sBad();sheet.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  document.getElementById("result").innerHTML=`<div class="res bad">A multidão empurrou ${esc(o.name)} para o degrau ${o.pos}.</div>${contBtn()}`;save()}
+function nextTurn(){stopTimer();modal.hidden=true;C=null;
+  if(S.players.some(p=>p.pos>=S.goal)){S.live=false;S.phase="win";save();render();return}
+  S.turn=(S.turn+1)%S.players.length;save();render();window.scrollTo({top:0,behavior:RM?"auto":"smooth"})}
+
+/* ---------- Fim ---------- */
+function renderWin(){
+  const rank=[...S.players].sort((a,b)=>b.pos-a.pos||b.hits-a.hits),w=rank[0],top=w&&w.pos>=S.goal;
+  app.innerHTML=`<div class="panel win">
+    <span class="eyebrow">${top?"Chegou ao topo da fortaleza":"Fim de jogo"}</span>
+    <h1 style="color:${w?w.color:"var(--torch)"}">${w?esc(w.name):"—"}</h1>
+    <p class="lead">${top?"Venceu a subida! Assim como Paulo foi levado em segurança pelas escadas, Deus cuida dos seus mesmo no meio do tumulto. Agora, como Paulo, conte a alguém o que Jesus significa para você.":"Quem estava mais alto na escada quando o jogo terminou."}</p>
+    <div class="podium score"><ol>${rank.map((p,i)=>`<li><div class="tok" style="--c:${p.color}">${i+1}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
+    <div class="row" style="justify-content:center"><button class="btn big" data-on="start()">Jogar de novo</button><button class="btn alt" data-on="toSetup()">Mudar jogadores</button></div>
+  </div>`;
+  if(top){sGood();burst(160)}
+}
+function toSetup(){S.phase="setup";save();render()}
+
+/* ---------- Confete ---------- */
+const fx=document.getElementById("fx"),ctx=fx.getContext("2d");let parts=[],raf=null;
+function burst(n){if(RM)return;fx.width=innerWidth;fx.height=innerHeight;
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*9,vy:-Math.random()*10-3,s:6+Math.random()*6,r:Math.random()*6,c:COLORS[i%COLORS.length],life:120+Math.random()*60});
+  if(!raf)loop()}
+function loop(){ctx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life-->0&&p.y<fx.height+20);
+  parts.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=.15;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):(ctx.clearRect(0,0,fx.width,fx.height),null)}
+
+document.addEventListener("click",e=>{const el=e.target.closest("[data-on]");if(!el||el.disabled)return;
+  const m=el.getAttribute("data-on").match(/^(\w+)\((.*)\)$/);if(!m||typeof window[m[1]]!=="function")return;
+  window[m[1]](...(m[2]?JSON.parse("["+m[2]+"]"):[]))});
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-submit]");if(f&&typeof window[f.dataset.submit]==="function")window[f.dataset.submit](e)});
+function render(){if(S.phase==="setup")renderSetup();else if(S.phase==="win")renderWin();else renderBoard()}
+render();
+</script>

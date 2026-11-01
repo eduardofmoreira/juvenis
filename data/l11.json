@@ -1,0 +1,84 @@
+{
+  "n": 11,
+  "date": "12 de dezembro",
+  "title": "Boas-novas em Belém",
+  "subtitle": "O nascimento de Jesus foi a maior notícia publicada no Oriente e no mundo todo",
+  "refs": "Lucas 2:1-20",
+  "study": "O Libertador, p. 23-26",
+  "verse": {"text": "Os pastores voltaram, glorificando e louvando a Deus por tudo que tinham visto e ouvido. Tudo aconteceu como o anjo lhes havia anunciado.", "ref": "Lucas 2:20"},
+  "msg": "O nascimento de Jesus continua sendo a boa-nova de grande alegria.",
+  "summary": "Por causa de um censo mandado por César Augusto, José e Maria fizeram uma longa viagem de Nazaré até Belém, a cidade de Davi. Lá, todos os lugares estavam cheios, e eles acabaram passando a noite num estábulo, onde Jesus nasceu e foi deitado numa manjedoura. Nos campos, um anjo deu aos pastores a melhor notícia do mundo, e um coro de anjos encheu o céu de louvor. Os pastores correram para ver o Bebê, adoraram e depois saíram contando a todos o que tinham visto e ouvido.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Adoramos a Deus com alegria\". Estude O Libertador, p. 23-26. Reavivados: Salmo 127."},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Peça a Deus para descobrir algo novo nessa história tão conhecida. Reavivados: Salmo 128."},
+    {"d": "Segunda", "t": "Leia Lucas 2:1-7. Será que Maria e José imaginavam onde o Bebê nasceria? Cante seu hino de Natal favorito e escreva uma oração de louvor. Salmo 129."},
+    {"d": "Terça", "t": "Leia Lucas 2:8-14. Por que essa notícia é alegria para todos? Monte um cenário do nascimento com o que tiver em casa. Salmo 130."},
+    {"d": "Quarta", "t": "Leia Lucas 2:15, 16. Lembre uma notícia boa que você não via a hora de conferir e anote no diário. Convide alguém para o culto de sexta. Salmo 131."},
+    {"d": "Quinta", "t": "Leia Lucas 2:17-20, Isaías 40:9 e 52:7. Contorne seu pé no papel e escreva o verso dentro, com seu nome no lugar de \"pastores\". Salmo 132."},
+    {"d": "Sexta", "t": "Leia Lucas 2:1-20. Mostre ao seu convidado o cenário que você montou e louve a Deus pelas boas-novas. Reavivados: Salmo 133."}
+  ],
+  "weekly": {"title": "Adoramos a Deus com alegria", "how": "Resolva uma cruzadinha de três palavras (começando com G, P e D) e use as respostas para completar as lacunas de Colossenses 1:10-12.", "answer": "dando graças ao Pai"},
+  "questions": [
+    {"q": "Quem mandou fazer o recenseamento em todo o império?", "o": ["O rei Herodes", "César Augusto", "Pôncio Pilatos"], "a": 1, "r": "Lucas 2:1"},
+    {"q": "Por que José precisou ir justamente para Belém?", "o": ["Porque era descendente de Davi", "Porque tinha uma marcenaria lá", "Porque Maria tinha nascido lá"], "a": 0, "r": "Lucas 2:4"},
+    {"q": "Onde Maria deitou o bebê Jesus depois de enrolá-Lo em panos?", "o": ["Num cesto de vime", "Num berço de madeira", "Numa manjedoura"], "a": 2, "r": "Lucas 2:7"},
+    {"q": "O que os pastores estavam fazendo quando o anjo apareceu?", "o": ["Vigiando os rebanhos durante a noite", "Dormindo no templo", "Viajando para o censo"], "a": 0, "r": "Lucas 2:8"},
+    {"q": "Qual foi a primeira coisa que o anjo disse aos pastores?", "o": ["\"Vamos a Belém!\"", "\"Não tenham medo\"", "\"Hosana nas alturas\""], "a": 1, "r": "Lucas 2:10"},
+    {"q": "Qual sinal ajudaria os pastores a reconhecer o Salvador?", "o": ["Uma estrela parada sobre a casa", "Uma criança envolta em panos, deitada numa manjedoura", "Um anjo esperando na porta"], "a": 1, "r": "Lucas 2:12"},
+    {"q": "O que a multidão de anjos cantou?", "o": ["\"Glória a Deus nas maiores alturas, e paz na terra\"", "\"Hosana ao Filho de Davi\"", "\"Santo, santo, santo é o Senhor\""], "a": 0, "r": "Lucas 2:14"},
+    {"q": "Como os pastores foram até Belém?", "o": ["Só no dia seguinte", "Levando todas as ovelhas", "Depressa"], "a": 2, "r": "Lucas 2:16"},
+    {"q": "O que Maria fazia com tudo o que estava acontecendo?", "o": ["Contava para toda a cidade", "Guardava e pensava nessas coisas no coração", "Escrevia tudo num pergaminho"], "a": 1, "r": "Lucas 2:19"},
+    {"q": "Como os pastores voltaram para os campos?", "o": ["Com medo e calados", "Tristes por deixar o Bebê", "Glorificando e louvando a Deus"], "a": 2, "r": "Lucas 2:20"}
+  ],
+  "tf": [
+    {"t": "O censo foi ordenado por César Augusto.", "a": true, "x": "", "r": "Lucas 2:1"},
+    {"t": "José e Maria já moravam em Belém antes do censo.", "a": false, "x": "Eles moravam em Nazaré, na Galileia, e viajaram até Belém.", "r": "Lucas 2:4"},
+    {"t": "Não havia lugar para eles na hospedaria.", "a": true, "x": "", "r": "Lucas 2:7"},
+    {"t": "O anjo apareceu para os sacerdotes no templo.", "a": false, "x": "O anjo apareceu para pastores que estavam no campo.", "r": "Lucas 2:8, 9"},
+    {"t": "Os pastores ficaram com muito medo quando a glória do Senhor brilhou.", "a": true, "x": "", "r": "Lucas 2:9"},
+    {"t": "O anjo disse que a boa notícia era só para os pastores.", "a": false, "x": "A notícia era de grande alegria para todo o povo.", "r": "Lucas 2:10"},
+    {"t": "Depois de ver Jesus, os pastores contaram a outros o que o anjo tinha dito.", "a": true, "x": "", "r": "Lucas 2:17"},
+    {"t": "Belém é chamada de cidade de Davi.", "a": true, "x": "", "r": "Lucas 2:4, 11"}
+  ],
+  "who": {
+    "names": ["Anjo", "Multidão de anjos", "Pastores", "Dono da pousada", "Isaías", "José"],
+    "items": [
+      {"t": "Não tenham medo! Trago uma notícia de grande alegria para todo o povo.", "a": "Anjo", "r": "Lucas 2:10"},
+      {"t": "Vocês vão encontrar uma criança envolta em panos, deitada numa manjedoura.", "a": "Anjo", "r": "Lucas 2:12"},
+      {"t": "Glória a Deus nas maiores alturas, e paz na terra!", "a": "Multidão de anjos", "r": "Lucas 2:14"},
+      {"t": "Vamos a Belém ver o que aconteceu!", "a": "Pastores", "r": "Lucas 2:15"},
+      {"t": "Não tenho quarto vazio, mas vocês podem ficar na estrebaria.", "a": "Dono da pousada", "r": "Lucas 2:7 (história da lição)"},
+      {"t": "Como são belos sobre os montes os pés do que anuncia as boas-novas!", "a": "Isaías", "r": "Isaías 52:7"}
+    ]
+  },
+  "words": [
+    ["CENSO", "Contagem do povo ordenada pelo imperador"],
+    ["BELÉM", "Cidade de Davi onde Jesus nasceu"],
+    ["MANJEDOURA", "Cocho dos animais que virou berço"],
+    ["PASTORES", "Primeiros a ouvir a notícia no campo"],
+    ["ANJO", "Mensageiro que disse: não tenham medo"],
+    ["ESTREBARIA", "Lugar dos animais onde o casal dormiu"],
+    ["DAVI", "Rei de quem José descendia"],
+    ["AUGUSTO", "Nome do César que mandou o censo"],
+    ["GLÓRIA", "Primeira palavra do cântico dos anjos"],
+    ["SALVADOR", "Quem o anjo anunciou que tinha nascido"]
+  ],
+  "order": [
+    {"t": "A viagem até a manjedoura", "r": "Lucas 2:1-7", "e": ["César Augusto ordena um censo", "José e Maria viajam para Belém", "Não há lugar na hospedaria", "Jesus nasce e é posto na manjedoura"]},
+    {"t": "Os pastores e os anjos", "r": "Lucas 2:8-20", "e": ["Um anjo aparece aos pastores", "Muitos anjos louvam a Deus", "Os pastores correm até Belém", "Os pastores espalham a boa notícia"]}
+  ],
+  "report": [
+    {"t": "Você é repórter na estrada: conte como foi a viagem de José e Maria até Belém.", "r": "Lucas 2:1-5"},
+    {"t": "Repórter na cidade lotada: conte onde o casal conseguiu ficar e como Jesus nasceu.", "r": "Lucas 2:6, 7"},
+    {"t": "Repórter no campo: narre ao vivo a aparição do anjo e do coro celestial aos pastores.", "r": "Lucas 2:8-14"},
+    {"t": "Repórter de plantão: conte o que os pastores fizeram depois que os anjos foram embora.", "r": "Lucas 2:15-20"}
+  ],
+  "testimony": "Quando foi a última vez que você contou para alguém, com alegria, uma boa notícia sobre Jesus? Como foi?",
+  "theme": {
+    "help": "Anjos",
+    "helpText": "Os anjos anunciaram a boa-nova e encheram o céu de luz e louvor!",
+    "trouble": "Sem lugar!",
+    "troubleText": "Todas as pousadas de Belém estavam lotadas e não havia lugar para o casal."
+  },
+  "color": "#FFC83D"
+}

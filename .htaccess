@@ -1,0 +1,6 @@
+# Em produção, aponte o DocumentRoot do site para a pasta publico/.
+# No WAMP (projeto inteiro dentro de www/), este arquivo manda tudo para publico/.
+Options -Indexes
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !/publico/
+RewriteRule ^(.*)$ publico/$1 [L]

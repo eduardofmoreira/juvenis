@@ -1,0 +1,93 @@
+-- Banco da Plataforma Juvenis (MySQL 5.7+ ou MariaDB 10.2+)
+-- Normalmente você não roda este arquivo na mão: use  php banco/instalar.php
+
+SET NAMES utf8mb4;
+
+-- Professores e auxiliares que entram na plataforma e na área administrativa
+CREATE TABLE IF NOT EXISTS usuarios (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome        VARCHAR(100) NOT NULL,
+  email       VARCHAR(150) NOT NULL,
+  senha_hash  VARCHAR(255) NOT NULL,
+  criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_usuarios_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- "Manter conectado neste aparelho" (a TV fica logada sem digitar a senha toda semana)
+CREATE TABLE IF NOT EXISTS acessos_lembrados (
+  id              INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  usuario_id      INT UNSIGNED NOT NULL,
+  seletor         CHAR(24) NOT NULL,
+  validador_hash  CHAR(64) NOT NULL,
+  expira_em       DATETIME NOT NULL,
+  criado_em       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_acessos_seletor (seletor),
+  KEY idx_acessos_usuario (usuario_id),
+  CONSTRAINT fk_acessos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Trimestre da revista (antigo data/capa.json)
+CREATE TABLE IF NOT EXISTS trimestres (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ano         SMALLINT UNSIGNED NOT NULL,
+  periodo     VARCHAR(40) NOT NULL,
+  titulo      VARCHAR(150) NOT NULL,
+  introducao  TEXT NOT NULL,
+  ativo       TINYINT(1) NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_trimestres_ano_periodo (ano, periodo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Lições (antigo data/lNN.json). O conteúdo completo da lição (perguntas, palavras,
+-- desafios do jogo etc.) fica em "conteudo", no formato descrito em data/SCHEMA.md.
+CREATE TABLE IF NOT EXISTS licoes (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  trimestre_id  INT UNSIGNED NOT NULL,
+  numero        TINYINT UNSIGNED NOT NULL,
+  data_texto    VARCHAR(40) NOT NULL,
+  titulo        VARCHAR(150) NOT NULL,
+  conteudo      LONGTEXT NOT NULL,
+  atualizado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_licoes_trimestre_numero (trimestre_id, numero),
+  CONSTRAINT fk_licoes_trimestre FOREIGN KEY (trimestre_id) REFERENCES trimestres (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Cadastro dos adolescentes e pré-adolescentes
+CREATE TABLE IF NOT EXISTS juvenis (
+  id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nome             VARCHAR(80) NOT NULL,
+  data_nascimento  DATE NULL,
+  foto             VARCHAR(64) NULL,          -- nome do arquivo em armazenamento/fotos
+  ativo            TINYINT(1) NOT NULL DEFAULT 1,
+  criado_em        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  atualizado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_juvenis_nome (nome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Chamada do dia. Sem linha para o juvenil = presente (a turma começa toda marcada,
+-- e a professora toca em quem faltou, como antes).
+CREATE TABLE IF NOT EXISTS presencas (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  data        DATE NOT NULL,
+  juvenil_id  INT UNSIGNED NOT NULL,
+  presente    TINYINT(1) NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_presencas_data_juvenil (data, juvenil_id),
+  KEY idx_presencas_juvenil (juvenil_id),
+  CONSTRAINT fk_presencas_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Visitantes adicionados na hora, valem só para o dia
+CREATE TABLE IF NOT EXISTS visitantes (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  data       DATE NOT NULL,
+  nome       VARCHAR(80) NOT NULL,
+  presente   TINYINT(1) NOT NULL DEFAULT 1,
+  criado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_visitantes_data_nome (data, nome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

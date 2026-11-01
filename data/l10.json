@@ -1,0 +1,85 @@
+{
+  "n": 10,
+  "date": "5 de dezembro",
+  "title": "A hora da verdade",
+  "subtitle": "A decepção de José ao descobrir que Maria, sua querida noiva, estava grávida",
+  "refs": "Mateus 1:18-25",
+  "study": "O Libertador, p. 11-15",
+  "verse": {"text": "Faze-me ouvir do Teu amor a cada manhã, pois confio em Ti. Mostra-me por onde devo andar, pois me entrego a Ti.", "ref": "Salmo 143:8"},
+  "msg": "Adoramos a Deus quando confiamos em Seu plano para nossa vida.",
+  "summary": "José, um carpinteiro, estava ansioso para se casar com Maria depois de ela passar três meses longe, na casa da prima. Quando Maria contou na marcenaria que estava grávida por obra de Deus, o mundo de José desabou, e ele decidiu terminar o noivado em segredo, sem expor a noiva. Naquela noite, porém, um anjo apareceu em sonho e explicou que o bebê vinha do Espírito Santo e se chamaria Jesus, o Salvador. José acordou transformado, confiou no plano de Deus e correu para contar a novidade a Maria.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade 'Eu confiarei Nele' e estude O Libertador, p. 11-15. Reavivados: Salmo 120."},
+    {"d": "Domingo", "t": "Leia a história 'A hora da verdade', imagine como José se sentiu após o sonho e comece a decorar Salmo 143:8. Salmo 121."},
+    {"d": "Segunda", "t": "Leia Mateus 1:18, 19 e Deuteronômio 22:21. Liste os motivos de José para deixar Maria e pense por que ele não a expôs. Salmo 122."},
+    {"d": "Terça", "t": "Leia Lucas 1:26-38 e compare o que o anjo disse a Maria e a José. Como isso ajudou os dois a confiar? Salmo 123."},
+    {"d": "Quarta", "t": "Leia Mateus 1:24 e Lucas 1:38. O que Maria e José fizeram depois de ouvir o anjo? Peça disposição para seguir o plano de Deus. Salmo 124."},
+    {"d": "Quinta", "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje. Salmo 125."},
+    {"d": "Sexta", "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula. Salmo 126."}
+  ],
+  "weekly": {"title": "Eu confiarei Nele", "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.", "answer": "O Senhor é bom e conhece os que Nele se refugiam."},
+  "questions": [
+    {"q": "Qual era a profissão de José na história?", "o": ["Pescador", "Pastor de ovelhas", "Carpinteiro"], "a": 2, "r": "Mateus 13:55"},
+    {"q": "Quanto tempo Maria ficou fora visitando a prima?", "o": ["Três meses", "Uma semana", "Seis meses"], "a": 0, "r": "Lucas 1:56"},
+    {"q": "Que tipo de homem a Bíblia diz que José era?", "o": ["Rico e famoso", "Justo", "Sacerdote do templo"], "a": 1, "r": "Mateus 1:19"},
+    {"q": "O que José decidiu fazer ao saber da gravidez?", "o": ["Contar tudo para as autoridades", "Mudar-se com Maria para o Egito", "Desfazer o noivado em segredo"], "a": 2, "r": "Mateus 1:19"},
+    {"q": "Como o anjo falou com José?", "o": ["Por meio de um sonho", "No templo, durante o culto", "Por uma carta de Maria"], "a": 0, "r": "Mateus 1:20"},
+    {"q": "Segundo o anjo, quem concebeu a criança que Maria esperava?", "o": ["Um anjo do céu", "O Espírito Santo", "Ninguém sabia"], "a": 1, "r": "Mateus 1:20"},
+    {"q": "Por que o bebê deveria se chamar Jesus?", "o": ["Porque salvaria o povo de seus pecados", "Porque era o nome do avô", "Porque seria rei de Roma"], "a": 0, "r": "Mateus 1:21"},
+    {"q": "O que significa o nome Emanuel?", "o": ["Príncipe da paz", "Deus conosco", "Filho de Davi"], "a": 1, "r": "Mateus 1:23"},
+    {"q": "O que José fez quando acordou do sonho?", "o": ["Foi embora da cidade", "Pediu outro sinal", "Fez o que o anjo mandou e recebeu Maria"], "a": 2, "r": "Mateus 1:24"},
+    {"q": "Qual profeta anunciou que a virgem daria à luz um filho?", "o": ["Isaías", "Jonas", "Elias"], "a": 0, "r": "Isaías 7:14"}
+  ],
+  "tf": [
+    {"t": "Maria contou a novidade a José na marcenaria onde ele trabalhava.", "a": true, "x": "", "r": "Mateus 1:18"},
+    {"t": "José ficou feliz e entendeu tudo na mesma hora.", "a": false, "x": "Ele ficou confuso e achou que seus planos estavam arruinados.", "r": "Mateus 1:19"},
+    {"t": "José não queria expor Maria à vergonha pública.", "a": true, "x": "", "r": "Mateus 1:19"},
+    {"t": "O anjo disse a José: 'Não tenha medo de receber Maria como esposa'.", "a": true, "x": "", "r": "Mateus 1:20"},
+    {"t": "O anjo chamou José de 'filho de Abraão'.", "a": false, "x": "O anjo o chamou de 'filho de Davi'.", "r": "Mateus 1:20"},
+    {"t": "Quem deveria dar o nome ao bebê era José.", "a": true, "x": "", "r": "Mateus 1:21"},
+    {"t": "Emanuel quer dizer 'Deus é forte'.", "a": false, "x": "Emanuel quer dizer 'Deus conosco'.", "r": "Mateus 1:23"},
+    {"t": "José obedeceu ao anjo e recebeu Maria como esposa.", "a": true, "x": "", "r": "Mateus 1:24"}
+  ],
+  "who": {
+    "names": ["José", "Maria", "Anjo", "Isaías", "Davi", "Isabel"],
+    "items": [
+      {"t": "José, é melhor você se sentar.", "a": "Maria", "r": "Mateus 1:18"},
+      {"t": "Qual é o problema, Maria?", "a": "José", "r": "Mateus 1:18"},
+      {"t": "O anjo disse que meu bebê será chamado Filho de Deus.", "a": "Maria", "r": "Lucas 1:35"},
+      {"t": "Não tenha medo de receber Maria como sua esposa.", "a": "Anjo", "r": "Mateus 1:20"},
+      {"t": "Ele salvará o Seu povo dos seus pecados.", "a": "Anjo", "r": "Mateus 1:21"},
+      {"t": "A virgem ficará grávida e o chamará Emanuel.", "a": "Isaías", "r": "Isaías 7:14"},
+      {"t": "Mostra-me por onde devo andar, pois me entrego a Ti.", "a": "Davi", "r": "Salmo 143:8"}
+    ]
+  },
+  "words": [
+    ["JOSÉ", "Noivo de Maria"],
+    ["MARCENARIA", "Lugar onde José trabalhava"],
+    ["NOIVADO", "O que José pensou em desfazer em segredo"],
+    ["SONHO", "Como o anjo falou com José"],
+    ["JUSTO", "Como a Bíblia descreve José"],
+    ["EMANUEL", "Nome que significa 'Deus conosco'"],
+    ["JESUS", "Nome do bebê, que salvaria o povo"],
+    ["PECADOS", "Jesus salvaria o povo dos seus..."],
+    ["CONFIANÇA", "O que Deus pede de nós em Seu plano"],
+    ["REFÚGIO", "Deus conhece os que Nele buscam..."]
+  ],
+  "order": [
+    {"t": "A notícia difícil", "r": "Mateus 1:18, 19", "e": ["Maria volta da casa de Isabel", "Maria pede que José se sente", "Maria conta que está grávida", "José decide desfazer o noivado"]},
+    {"t": "O sonho de José", "r": "Mateus 1:20-24", "e": ["Um anjo aparece a José em sonho", "O anjo explica sobre o Espírito Santo", "José acorda e entende tudo", "José recebe Maria como esposa"]}
+  ],
+  "report": [
+    {"t": "Repórter: conte como José se sentiu ao ver Maria voltando pela rua.", "r": "Mateus 1:18"},
+    {"t": "Repórter: narre a conversa difícil entre Maria e José na marcenaria.", "r": "Mateus 1:18, 19"},
+    {"t": "Repórter: descreva o sonho de José e a mensagem do anjo.", "r": "Mateus 1:20-23"},
+    {"t": "Repórter: conte o que José fez quando acordou do sonho.", "r": "Mateus 1:24"}
+  ],
+  "testimony": "Conte uma situação em que foi difícil, mas você escolheu confiar no plano de Deus.",
+  "theme": {
+    "help": "Sonho",
+    "helpText": "Um anjo aparece no sonho e explica tudo: confie no plano de Deus!",
+    "trouble": "Decepção!",
+    "troubleText": "Todos os planos parecem arruinados e a vontade é fugir para longe."
+  },
+  "color": "#3EC1FF"
+}

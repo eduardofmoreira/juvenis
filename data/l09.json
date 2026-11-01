@@ -1,0 +1,85 @@
+{
+  "n": 9,
+  "date": "28 de novembro",
+  "title": "Maria, a virgem",
+  "subtitle": "A história da jovem que se tornou a mãe de Jesus",
+  "refs": "Lucas 1:26-56",
+  "study": "O Libertador, p. 50, 51",
+  "verse": {"text": "Maria disse: 'Sou serva do Senhor. Que aconteça comigo tudo que foi dito a meu respeito'", "ref": "Lucas 1:38"},
+  "msg": "Adoramos a Deus porque Ele nos escolheu como Seus filhos.",
+  "summary": "Maria, uma jovem noiva de Nazaré, estava cuidando da casa quando recebeu uma visita totalmente inesperada: um anjo enviado por Deus. Ele contou que ela seria a mãe de Jesus, o Filho do Altíssimo, e que até sua prima Isabel, já idosa, estava esperando um bebê, porque para Deus nada é impossível. Mesmo assustada, Maria aceitou o plano de Deus e foi correndo visitar Isabel, que a recebeu cheia de alegria. Ali, Maria explodiu em louvor com um cântico de gratidão a Deus.",
+  "days": [
+    {"d": "Sábado", "t": "Faça a atividade 'Ele nos amou primeiro' e estude O Libertador, p. 50, 51. Reavivados: Salmo 113."},
+    {"d": "Domingo", "t": "Leia a história 'Maria, a virgem', comece a decorar Lucas 1:38 e peça a Deus para sentir que você também foi escolhido para algo especial. Salmo 114."},
+    {"d": "Segunda", "t": "Leia Lucas 1:26-34. Descubra onde mais a Bíblia fala do reino eterno dos versos 31-33 e pense: dá para ter dúvidas e ainda adorar a Deus? Salmo 115."},
+    {"d": "Terça", "t": "Leia Lucas 1:35-45. Por que o anjo citou Isabel? Ache na Bíblia duas vezes em que Deus fez o impossível e conte para alguém. Salmo 116."},
+    {"d": "Quarta", "t": "Leia Lucas 1:39-45. Veja como Isabel recebeu Maria, compare as missões das duas e pense: para que Deus escolheu você? Salmo 117."},
+    {"d": "Quinta", "t": "Leia Lucas 1:46-55, o cântico de Maria (Magnificat). Com ajuda de um adulto, procure e escute o hino Magnificat. Salmo 118."},
+    {"d": "Sexta", "t": "No culto, leia Lucas 1:26-56 com a família, crie uma música com o cântico de Maria e reconsagrem juntos a vida a Deus. Salmo 119."}
+  ],
+  "weekly": {"title": "Ele nos amou primeiro", "how": "Encontre no caça-palavras o verso de 1 João 4:19 (ARA); cada palavra começa logo depois da última letra da anterior, formando uma linha contínua.", "answer": "Nós amamos porque Ele nos amou primeiro."},
+  "questions": [
+    {"q": "Em que cidade Maria morava quando o anjo a visitou?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 1, "r": "Lucas 1:26"},
+    {"q": "Qual era o nome do anjo enviado a Maria?", "o": ["Gabriel", "Miguel", "Rafael"], "a": 0, "r": "Lucas 1:26"},
+    {"q": "Com quem Maria estava noiva?", "o": ["Zacarias", "Simeão", "José"], "a": 2, "r": "Lucas 1:27"},
+    {"q": "Como Maria reagiu quando o anjo apareceu?", "o": ["Ficou com medo e assustada", "Saiu correndo para chamar José", "Pediu um sinal do céu"], "a": 0, "r": "Lucas 1:29"},
+    {"q": "Que nome o anjo disse que Maria deveria dar ao bebê?", "o": ["Emanuel", "João", "Jesus"], "a": 2, "r": "Lucas 1:31"},
+    {"q": "De quem seria o trono que Deus daria ao Filho de Maria?", "o": ["De Davi", "De Salomão", "De Moisés"], "a": 0, "r": "Lucas 1:32"},
+    {"q": "Há quantos meses Isabel estava grávida quando o anjo falou com Maria?", "o": ["Três", "Seis", "Nove"], "a": 1, "r": "Lucas 1:36"},
+    {"q": "O que aconteceu com o bebê de Isabel quando Maria chegou?", "o": ["Ele nasceu na mesma hora", "Ele pulou de alegria na barriga", "Ele ficou quietinho"], "a": 1, "r": "Lucas 1:41, 44"},
+    {"q": "Como é chamado em latim o cântico de Maria?", "o": ["Aleluia", "Hosana", "Magnificat"], "a": 2, "r": "Lucas 1:46-55"},
+    {"q": "Quanto tempo Maria ficou com Isabel?", "o": ["Cerca de três meses", "Uma semana", "Um ano inteiro"], "a": 0, "r": "Lucas 1:56"}
+  ],
+  "tf": [
+    {"t": "O anjo disse a Maria que Deus estava muito contente com ela.", "a": true, "x": "", "r": "Lucas 1:28, 30"},
+    {"t": "Maria já estava casada com José quando o anjo apareceu.", "a": false, "x": "Ela ainda era noiva e virgem.", "r": "Lucas 1:27, 34"},
+    {"t": "O anjo disse que o reinado do Filho de Maria nunca acabaria.", "a": true, "x": "", "r": "Lucas 1:33"},
+    {"t": "O anjo explicou que o bebê seria concebido pelo poder do Espírito Santo.", "a": true, "x": "", "r": "Lucas 1:35"},
+    {"t": "Maria recusou o plano de Deus porque achou impossível.", "a": false, "x": "Mesmo assustada, ela respondeu: 'Sou serva do Senhor'.", "r": "Lucas 1:38"},
+    {"t": "Isabel morava numa cidade da região montanhosa de Judá.", "a": true, "x": "", "r": "Lucas 1:39"},
+    {"t": "Isabel era esposa do sacerdote Simeão.", "a": false, "x": "Isabel era esposa de Zacarias.", "r": "Lucas 1:40"},
+    {"t": "Isabel disse que Maria foi abençoada por ter acreditado.", "a": true, "x": "", "r": "Lucas 1:45"}
+  ],
+  "who": {
+    "names": ["Maria", "Gabriel", "Isabel", "José", "Zacarias"],
+    "items": [
+      {"t": "Não tenha medo, Maria!", "a": "Gabriel", "r": "Lucas 1:30"},
+      {"t": "Como isso vai acontecer, se eu sou virgem?", "a": "Maria", "r": "Lucas 1:34"},
+      {"t": "Para Deus nada é impossível.", "a": "Gabriel", "r": "Lucas 1:37"},
+      {"t": "Sou serva do Senhor.", "a": "Maria", "r": "Lucas 1:38"},
+      {"t": "Você é bendita entre as mulheres!", "a": "Isabel", "r": "Lucas 1:42"},
+      {"t": "Meu bebê pulou de alegria quando ouvi sua voz.", "a": "Isabel", "r": "Lucas 1:44"},
+      {"t": "Minha alma engrandece o Senhor.", "a": "Maria", "r": "Lucas 1:46"}
+    ]
+  },
+  "words": [
+    ["NAZARÉ", "Cidade da Galileia onde Maria morava"],
+    ["GABRIEL", "Anjo enviado por Deus a Maria"],
+    ["ISABEL", "Prima de Maria que também esperava um bebê"],
+    ["SERVA", "Como Maria se chamou diante do Senhor"],
+    ["ALTÍSSIMO", "Jesus seria chamado Filho do..."],
+    ["DAVI", "Rei cujo trono Jesus receberia"],
+    ["VIRGEM", "Maria ainda era... quando o anjo veio"],
+    ["JUDÁ", "Região montanhosa onde Isabel morava"],
+    ["MAGNIFICAT", "Nome em latim do cântico de Maria"],
+    ["IMPOSSÍVEL", "Para Deus nada é..."]
+  ],
+  "order": [
+    {"t": "A visita do anjo", "r": "Lucas 1:26-38", "e": ["O anjo Gabriel aparece a Maria", "Maria fica assustada com a saudação", "O anjo anuncia o nascimento de Jesus", "Maria aceita: 'Sou serva do Senhor'"]},
+    {"t": "Maria visita Isabel", "r": "Lucas 1:39-56", "e": ["Maria viaja até a região de Judá", "O bebê de Isabel pula de alegria", "Maria canta louvores a Deus", "Maria volta para casa após três meses"]}
+  ],
+  "report": [
+    {"t": "Repórter: conte como foi o momento em que o anjo apareceu na casa de Maria.", "r": "Lucas 1:26-30"},
+    {"t": "Repórter: explique a notícia que o anjo trouxe sobre o bebê Jesus.", "r": "Lucas 1:31-35"},
+    {"t": "Repórter: narre a chegada de Maria à casa de Isabel e a reação do bebê.", "r": "Lucas 1:39-45"},
+    {"t": "Repórter: conte o que Maria cantou para louvar a Deus.", "r": "Lucas 1:46-55"}
+  ],
+  "testimony": "Para qual missão especial você acha que Deus escolheu você?",
+  "theme": {
+    "help": "Anjo",
+    "helpText": "O anjo traz uma notícia incrível: nada é impossível para Deus!",
+    "trouble": "Medo!",
+    "troubleText": "O susto toma conta e você treme de medo como Maria."
+  },
+  "color": "#FF6FB5"
+}
