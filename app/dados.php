@@ -48,7 +48,7 @@ function dadosDasLicoes()
 function turmaDoDia($data, $prefixoFoto = '')
 {
     $st = db()->prepare(
-        'SELECT j.id, j.nome, j.foto, j.avatar, j.mostrar, COALESCE(p.presente, 1) AS presente
+        'SELECT j.id, j.nome, j.foto, j.avatar, j.mostrar, j.equipados, COALESCE(p.presente, 1) AS presente
            FROM juvenis j
            LEFT JOIN presencas p ON p.juvenil_id = j.id AND p.data = ?
           WHERE j.ativo = 1
@@ -83,14 +83,26 @@ function turmaDoDia($data, $prefixoFoto = '')
  * O que aparece na plataforma: o avatar ou a foto, conforme o campo "mostrar".
  * Se só um dos dois existir, usa o que houver. $base é o caminho até publico/.
  */
-function imagemDoJuvenil(array $j, $base = '')
+function imagemDoJuvenil(array $j, $base = '', $soAvatar = false)
 {
-    $foto = !empty($j['foto']) ? $base . 'foto.php?f=' . rawurlencode($j['foto']) : null;
-    $avatar = !empty($j['avatar']) && avatarLer($j['avatar']) ? $base . 'avatar.php?a=' . rawurlencode($j['avatar']) : null;
+    $foto = !empty($j['foto']) && !$soAvatar ? $base . 'foto.php?f=' . rawurlencode($j['foto']) : null;
+    $codigo = codigoDoAvatar($j);
+    $avatar = $codigo ? $base . 'avatar.php?a=' . rawurlencode($codigo) : null;
     if (isset($j['mostrar']) && $j['mostrar'] === 'foto') {
         return $foto ?: $avatar;
     }
     return $avatar ?: $foto;
+}
+
+/** Código do avatar do juvenil com os itens da loja vestidos, ou null. */
+function codigoDoAvatar(array $j)
+{
+    $base = !empty($j['avatar']) ? avatarBase($j['avatar']) : null;
+    if (!$base) {
+        return null;
+    }
+    $itens = lojaLerItens(isset($j['equipados']) ? $j['equipados'] : '');
+    return $itens ? $base . '.' . implode('-', $itens) : $base;
 }
 
 /** Idade em anos completos na data de hoje, ou null. */

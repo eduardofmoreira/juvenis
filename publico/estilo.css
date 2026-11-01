@@ -80,3 +80,66 @@ fieldset.avatar-editor legend{font-weight:900;padding:0 8px}
 .amostras input:checked+span{box-shadow:0 0 0 3px #ffb347}
 .amostras input:focus+span{box-shadow:0 0 0 3px #f3efe6}
 select{font:inherit;color:#f3efe6;background:#0d1322;border:2px solid #2f3d5e;border-radius:12px;padding:9px 12px;min-width:200px}
+
+/* Pontos do sábado (professor) */
+.regras summary{cursor:pointer;font-weight:900}
+.regras ul{margin:10px 0 0;padding-left:20px}
+.lista.pontos li{align-items:flex-start}
+.marcas{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px}
+.marcas>*{margin:0 6px 6px 0}
+.marcas select{min-width:0}
+.tog{display:inline-block;margin:0 6px 6px 0;cursor:pointer;font-weight:800}
+.tog input{position:absolute;opacity:0;width:1px;height:1px}
+.tog span{display:block;border:2px solid #2f3d5e;border-radius:999px;padding:7px 14px}
+.tog input:checked+span{background:#6fe39a;border-color:#6fe39a;color:#0d1322}
+.tog input:checked+span:before{content:"✓ "}
+.tog input:focus+span{outline:3px solid #ffb347;outline-offset:1px}
+.barra-xp{height:16px;background:#0d1322;border:2px solid #2f3d5e;border-radius:999px;overflow:hidden;margin:8px 0}
+.barra-xp i{display:block;height:100%;background:#ffb347;background:-webkit-linear-gradient(left,#ffb347,#6fe39a);background:linear-gradient(90deg,#ffb347,#6fe39a);border-radius:999px}
+.codigo-novo .codigo{display:inline-block;font:900 30px/1.2 ui-monospace,Consolas,monospace;letter-spacing:3px;background:#0d1322;color:#ffb347;border-radius:10px;padding:4px 14px;margin:6px 0}
+.codigo-novo p{font-weight:600;margin:8px 0 0}
+
+/* Área do juvenil */
+.campo-codigo{font:900 26px ui-monospace,Consolas,monospace !important;letter-spacing:4px;text-transform:uppercase;text-align:center}
+.cartao-eu{display:flex;flex-wrap:wrap;align-items:center}
+.cartao-eu>*{margin:6px 16px 6px 0}
+.cartao-eu .info{-webkit-flex:1 1 220px;flex:1 1 220px;min-width:0}
+.cartao-eu h1{margin-bottom:4px}
+.cartao-eu .nivel{font-weight:900;font-size:20px;color:#6fe39a;margin:0}
+.talentos{text-align:center;background:#0d1322;border:2px solid #ffb347;border-radius:18px;padding:12px 18px}
+.talentos strong{display:block;font:400 40px/1 "Lilita One","Arial Black",sans-serif;color:#ffb347}
+.talentos span{display:block;font-weight:800;margin-bottom:6px}
+.talentos .btn{margin:6px 0 0}
+.ranking{list-style:none;margin:0;padding:0}
+.ranking li{display:flex;align-items:center;border-top:2px solid #2f3d5e;padding:8px 6px}
+.ranking li:first-child{border-top:0}
+.ranking li.eu{background:#2a2414;border-radius:14px;border-top-color:transparent}
+.ranking .pos{width:40px;font-weight:900;font-size:18px;color:#ffb347;-webkit-flex:0 0 auto;flex:0 0 auto}
+.ranking .avatar{width:44px;height:44px;font-size:16px;margin-right:10px}
+.ranking .nome{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;font-weight:900}
+.ranking .nome small{display:block;font-weight:700;color:#a6afc6}
+.ranking .pts{font-weight:900;white-space:nowrap;margin-left:8px}
+.pecas,.selos,.historico,.regras-xp{list-style:none;margin:0;padding:0}
+.pecas,.selos{display:flex;flex-wrap:wrap}
+.pecas li,.selos li{-webkit-flex:1 1 200px;flex:1 1 200px;border:2px dashed #2f3d5e;border-radius:14px;padding:10px 12px;margin:0 8px 8px 0;color:#a6afc6}
+.pecas li.tem,.selos li.tem{border:2px solid #ffb347;color:#f3efe6;background:#2a2414}
+.pecas strong,.selos strong{display:block}
+.pecas span,.selos span{display:block;font-size:14px}
+.selos li.tem strong:before{content:"★ ";color:#ffb347}
+.historico li{border-top:2px solid #2f3d5e;padding:8px 0}
+.historico li:first-child{border-top:0}
+.historico span{display:block;font-size:14px;color:#a6afc6}
+.regras-xp li{padding:4px 0}
+.regras-xp b{display:inline-block;min-width:44px;color:#6fe39a}
+.loja{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.loja li{width:150px;margin:0 10px 12px 0;text-align:center;background:#0d1322;border:2px solid #2f3d5e;border-radius:16px;padding:10px 8px}
+.loja li.tem{border-color:#6fe39a}
+.loja li.vestido{border-color:#ffb347;box-shadow:0 0 0 2px #ffb347}
+.loja img{display:block;width:96px;height:96px;border-radius:50%;margin:0 auto 6px}
+.loja strong{display:block;font-size:15px;line-height:1.2}
+.loja small{display:block;color:#a6afc6;font-size:12px}
+.loja .preco{display:block;font-weight:800;font-size:14px;margin:6px 0 2px;color:#6fe39a}
+.loja .preco.bloqueado{color:#a6afc6}
+.loja form{margin:0}
+.loja button{margin:4px 0 0}
+@media (max-width:420px){.loja li{width:46%;width:calc(50% - 10px)}}

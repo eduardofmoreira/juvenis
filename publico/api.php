@@ -6,6 +6,7 @@
  *   ?acao=presenca           tipo=juvenil|visitante, id, presente=0|1
  *   ?acao=visitante          nome            -> {id, nome}
  *   ?acao=visitante_remover  id
+ *   ?acao=acerto             id   (acerto no jogo: vale XP, ver app/xp.php)
  */
 require __DIR__ . '/../app/bootstrap.php';
 
@@ -71,6 +72,17 @@ try {
 
         case 'visitante_remover':
             db()->prepare('DELETE FROM visitantes WHERE id = ? AND data = ?')->execute([$id, $dia]);
+            responderJson(['ok' => true]);
+            break;
+
+        case 'acerto':
+            // Acerto no jogo: vale XP para juvenis cadastrados (visitantes não pontuam)
+            $st = db()->prepare('SELECT 1 FROM juvenis WHERE id = ? AND ativo = 1');
+            $st->execute([$id]);
+            if (!$st->fetchColumn()) {
+                responderJson(['ok' => false, 'erro' => 'Juvenil não encontrado.'], 404);
+            }
+            xpAcerto($id);
             responderJson(['ok' => true]);
             break;
 

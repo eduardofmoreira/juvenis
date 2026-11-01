@@ -61,11 +61,24 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 ## Servidor (`publico/`, `app/`, `banco/`)
 
-- **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `ativo`), `presencas` (sem linha = presente) e `visitantes` (por dia).
+- **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `equipados`, `codigo_hash`, `ativo`), `presencas` (sem linha = presente), `visitantes` (por dia), `aulas` (sábados registrados), `pontuacao` (o que cada juvenil fez em cada dia), `compras` (itens da loja) e `metas` (meta de XP da turma por mês).
 - `php banco/instalar.php` cria as tabelas e importa ou atualiza o `data/`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário).
 - `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
 - As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.
 - **Avatares** (`app/avatar.php`): ilustração em SVG montada a partir de um código `genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo`, validado por `avatarLer()`. O `publico/avatar.php?a=` desenha o SVG (público, com cache longo). `imagemDoJuvenil()` decide entre avatar e foto. As roupas são sempre de manga e gola fechada: **mantenha assim ao criar opções novas** (é um software de igreja).
+- **XP e loja** (`app/xp.php`, `app/loja.php`):
+  - O XP **não fica gravado**. `xpCalcular()` recalcula tudo a partir de `pontuacao` + `presencas` + `aulas`. A presença só conta em dia que está em `aulas`, ou seja, dia que o professor salvou em `admin/pontos.php`.
+  - Os valores ficam em `XP_PONTOS`, com limite de `XP_LIMITE_SABADO` por dia. Os níveis estão em `XP_NIVEIS` e os selos em `XP_SELOS`.
+  - Talentos = XP − soma de `compras.preco`. O ranking da TV usa o XP do trimestre do calendário.
+  - O catálogo fica em `LOJA_ITENS`. Itens com `versos` são a Armadura de Deus: são liberados pelo número de versos recitados e não são comprados.
+  - Os itens vestidos ficam em `juvenis.equipados` e entram no código do avatar como 10ª parte (`...fundo.bone_azul-cinto`). Use `codigoDoAvatar($j)`.
+  - O `avatar` do cadastro guarda só as 9 partes, via `avatarBase()`.
+  - Item novo: acrescente-o em `LOJA_ITENS` e desenhe-o em `lojaSvgItem()`. Sempre recatado.
+- **Área do juvenil** (`publico/eu/`):
+  - O juvenil entra com um código de 8 letras gerado no cadastro (`gerarCodigoJuvenil()`). O banco guarda só o sha256 do código.
+  - O cookie `juvenis_eu` mantém o celular conectado. Gerar outro código desconecta todos os aparelhos.
+  - Na área do juvenil só aparecem avatares, nunca fotos (`imagemDoJuvenil($j, $base, true)`).
+- No JS, a ação `api("acerto",{id})` é chamada em `resolve()` quando um juvenil cadastrado acerta. O botão "Ranking" (`renderRanking()`, `data-view="ranking"`) usa `BOOT.xp` = `{ranking[], meta}`.
 - No JS, `photoOf(nome)` devolve a imagem do juvenil (avatar ou foto) e `tokIn(nome)` preenche as fichas do jogo (`.tok`), com as iniciais quando não há imagem.
 - O CSS do login e do admin (`publico/estilo.css`) não usa grid, `gap` nem variáveis, para abrir no navegador da TV.
 
@@ -78,13 +91,20 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47 |
 | `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
 | `test_repetition.py` | conta repetições em 30 rodadas. "help" e "trouble" se repetem de propósito, porque são eventos |
-| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV e permissões. Só roda com `JUVENIS_URL` definida |
+| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Só roda com `JUVENIS_URL` definida |
 
 As capturas de tela ficam em `tests/out/`.
 
 ## Situação atual e pendências
 
 - [ ] **Servidor PHP + MySQL:** funciona no WAMP local. Falta publicar no servidor de produção (DocumentRoot em `publico/`, HTTPS) e criar os logins reais.
+- [ ] **XP/loja:**
+  - Testar com a turma.
+  - Conferir na TV real o layout do ranking no modo legado. No servidor ele não passa pela simulação do Chromium 47.
+  - Ideias para depois:
+    - QR code para o código de acesso;
+    - itens temáticos de cada trimestre;
+    - o juvenil editar o próprio avatar básico no celular.
 - [ ] Relatório de presença por juvenil e aniversariantes no admin (os dados já estão em `presencas` e `juvenis`).
 - [ ] Editar as lições pelo admin. Hoje elas são corrigidas no `data/` e importadas com `banco/instalar.php`.
 - [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.

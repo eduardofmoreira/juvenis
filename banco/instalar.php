@@ -46,6 +46,11 @@ if (!$pdo->query("SHOW COLUMNS FROM juvenis LIKE 'avatar'")->fetch()) {
     $pdo->exec("ALTER TABLE juvenis ADD avatar VARCHAR(80) NULL AFTER foto, ADD mostrar VARCHAR(10) NOT NULL DEFAULT 'avatar' AFTER avatar");
     echo "Colunas juvenis.avatar e juvenis.mostrar criadas.\n";
 }
+// XP, loja e acesso dos juvenis (01/11/2026)
+if (!$pdo->query("SHOW COLUMNS FROM juvenis LIKE 'equipados'")->fetch()) {
+    $pdo->exec('ALTER TABLE juvenis ADD equipados VARCHAR(255) NULL AFTER mostrar, ADD codigo_hash CHAR(64) NULL AFTER equipados, ADD UNIQUE KEY uk_juvenis_codigo (codigo_hash)');
+    echo "Colunas juvenis.equipados e juvenis.codigo_hash criadas.\n";
+}
 echo "Tabelas criadas ou já existentes.\n";
 
 // 3. Lições

@@ -309,6 +309,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 [data-tv] .seg button{font-size:1.2rem;padding:.4rem .9rem}
 [data-tv] .score.podium li{padding:.6rem 1rem}
 
+/* Ranking de XP (só no servidor) */
+.metabar{height:14px;border-radius:999px;background:var(--night2);overflow:hidden}
+.metabar i{display:block;height:100%;border-radius:999px;background:var(--torch)}
+.rkmeta strong{font-family:var(--display);font-size:1.4rem;font-weight:400}
+.rank .rk{color:var(--torch);margin-right:.3em}
+.rank .pos small{font-size:.5em;margin-left:.15em}
+[data-tv][data-view="ranking"] #app{height:100vh;overflow:hidden}
+[data-tv] .rkmeta{flex:none;padding:1.2vh 1.4vw;gap:1vh}
+[data-tv] .rkmeta strong{font-size:1.6rem}
+[data-tv] .metabar{height:1.1rem}
+[data-tv] .rank{flex:1;min-height:0;padding:1.2vh 1.4vw}
+[data-tv] .rank ol.tri{grid-template-columns:1fr 1fr 1fr}
+
 /* ---------- Navegadores antigos (TV Samsung 2018 = Chromium 56): sem grid, sem gap no flex, sem aspect-ratio ---------- */
 .legacy *{gap:0!important;row-gap:0!important;column-gap:0!important}
 .legacy .qside{display:block}
@@ -364,6 +377,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .legacy[data-tv] .tvrow>*,.legacy[data-tv] .tabs>*{margin-bottom:0}
 .legacy[data-tv] .tvhead>*+*{margin-top:1.2vh}
 .legacy[data-tv] .score ol>*+*{margin-top:.35rem}
+.legacy[data-tv] .rank ol.tri>li,.legacy[data-tv] .rank ol.tri>li:nth-child(2n){width:calc(33.3% - .25rem);margin:0 .35rem .35rem 0}
+.legacy[data-tv] .rank ol.tri>li:nth-child(3n){margin-right:0}
+.legacy[data-tv][data-view="ranking"] #app{display:flex;flex-direction:column}
+.legacy[data-tv] .rank{flex:1 1 0}
 .legacy[data-tv] .slide>*+*{margin-top:1.6vh}
 .legacy[data-tv] #tab>*+*{margin-top:1.5vh}
 .legacy button:focus{outline:3px solid var(--fg);outline-offset:2px}
@@ -474,6 +491,14 @@ function addKid(e){e.preventDefault();const v=document.getElementById("visitor")
 const fsOK=()=>!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
 function tvButtons(){return `<button class="ghost" ${act("toggleTV")}>${S.tv?"Sair do modo TV":"Modo TV"}</button>${S.tv&&fsOK()?`<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement?"Sair da tela cheia":"Tela cheia"}</button>`:""}`}
 function srvButtons(){return BOOT&&!S.tv?`${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro dos juvenis</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
+function rankButton(){return BOOT&&BOOT.xp?`<button class="ghost" ${act("openRanking")}>Ranking</button>`:""}
+function openRanking(){V.page="ranking";render();window.scrollTo(0,0)}
+/* Ranking do trimestre e meta da turma (dados de BOOT.xp, calculados em app/xp.php) */
+function renderRanking(){const X=BOOT.xp,m=X.meta,R=X.ranking,pct=m.goal?Math.min(100,Math.round(m.now*100/m.goal)):0;
+  app.innerHTML=`<header class="tvrow"><div class="row" style="min-width:0;flex-wrap:nowrap"><button class="ghost" ${act("goHome")}>← Lições</button><h1 class="tvq">Ranking do trimestre</h1></div><div class="row">${tvButtons()}</div></header>
+  <section class="panel rkmeta"><span class="eyebrow">Meta da turma em ${esc(m.month)}${m.prize?" · Prêmio: "+esc(m.prize):""}</span><strong>${m.now} de ${m.goal} XP${m.now>=m.goal?" · Meta batida!":""}</strong><div class="metabar"><i style="width:${pct}%"></i></div></section>
+  <section class="panel score rank">${R.length?`<ol class="${R.length>14?"many huge tri":R.length>6?"many":""}">${R.map((r,i)=>`<li><div class="tok" style="--c:${COLORS[i%COLORS.length]}">${r.photo?`<img class="tokpic" src="${esc(r.photo)}" alt="">`:esc(ini(r.name))}</div><div><div class="nm"><span class="rk">${i+1}º</span>${esc(r.name)}</div><div class="sub">Nível ${r.level} · ${esc(r.levelName)}</div></div><div class="pos">${r.xp}<small>XP</small></div></li>`).join("")}</ol>`:`<p class="muted">Nenhum juvenil cadastrado.</p>`}
+  <p class="foot">Os pontos do sábado são registrados pelo professor. Cada juvenil vê os seus no celular.</p></section>`}
 function toggleTV(){S.tv=!S.tv;save();render();window.scrollTo(0,0)}
 function toggleFS(){try{const pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
 document.addEventListener("fullscreenchange",()=>{if(modal.hidden)render()});
@@ -489,11 +514,11 @@ function tvCard(l,label){return `<section class="tvcard" style="--lc:${l.color}"
 function renderHome(){
   const cn=currentN(),c=byN(cn);app.style.setProperty("--lc",c.color);
   if(S.tv){const nx=byN(cn+1);
-    app.innerHTML=`<header class="tvrow"><div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${esc(DATA.capa.quarter)}</h1></div><div class="row">${tvButtons()}</div></header>
+    app.innerHTML=`<header class="tvrow"><div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${esc(DATA.capa.quarter)}</h1></div><div class="row">${rankButton()}${tvButtons()}</div></header>
     <div class="tvpair ${nx?"":"one"}">${tvCard(c,"Esta semana")}${nx?tvCard(nx,"Próxima semana"):""}</div>`;
     return}
   app.innerHTML=`
-  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${tvButtons()}</div></div>
+  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
     <h1>${esc(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></header>
   <section class="week" style="--lc:${c.color}">
     <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(c.date)}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>
@@ -745,6 +770,7 @@ function resolve(ok,why,note){
   if(C.sec.k==="word")drawWord();
   const extra=[C.extra,note,C.sec.k==="word"&&!ok?"A palavra era "+C.word+".":"",C.sec.k==="verse"&&!ok?(C.vmode==="msg"?"A mensagem: "+byN(G().n).msg:"O verso: "+byN(G().n).verse.text):""].filter(Boolean).join(" ");
   const small=`<small>${esc(extra?extra+" ":"")}${esc(C.ref||"")}</small>`;
+  if(ok&&BOOT){const kid=S.roster.find(x=>x.name===p.name&&!x.visitor&&x.id);if(kid)api("acerto",{id:kid.id})}/* acerto vale XP no servidor */
   if(ok){const b=p.pos;p.pos=Math.min(g.goal,p.pos+pts);p.hits++;sGood();burst(40);r.innerHTML=`<div class="res ok">Acertou! ${esc(p.name)} sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"}.${small}</div>${contBtn()}`}
   else{sBad();const lead=why?why+" ":"Errou! ";
     if(p.pos===0)r.innerHTML=`<div class="res bad">${lead}Como ${esc(p.name)} ainda está no chão, não tem para onde descer.${small}</div>${contBtn()}`;
@@ -782,8 +808,8 @@ document.addEventListener("keydown",ev=>{const e={key:ev.key&&ev.key!=="Unidenti
   if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();slideGo(1)}if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();slideGo(-1)}});
 let sx=null;app.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 app.addEventListener("touchend",e=>{if(sx===null||V.tab!=="apres"||V.page!=="lesson")return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70&&e.target.closest(".deck"))slideGo(d<0?1:-1)});
-function render(){const r=document.documentElement;r.toggleAttribute("data-tv",!!S.tv);r.dataset.view=V.page==="lesson"?V.tab:"home";
-  if(V.page==="lesson"&&byN(V.n))renderLesson();else renderHome()}
+function render(){const r=document.documentElement;r.toggleAttribute("data-tv",!!S.tv);const rk=V.page==="ranking"&&!!(BOOT&&BOOT.xp);r.dataset.view=V.page==="lesson"?V.tab:rk?"ranking":"home";
+  if(V.page==="lesson"&&byN(V.n))renderLesson();else if(rk)renderRanking();else renderHome()}
 const hm=(location.hash||"").match(/^#l(\d{1,2})$/);if(hm&&byN(+hm[1])){V.page="lesson";V.n=+hm[1]}
 render();
 </script>

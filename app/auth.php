@@ -135,3 +135,111 @@ function voltaSegura($volta, $padrao)
     }
     return $volta;
 }
+
+/* ---------- Acesso dos juvenis (área "eu/") ----------
+ * Sem senha: o professor gera um código de 8 letras no cadastro do juvenil
+ * (fica guardado só o sha256). O código vale até o professor gerar outro.
+ * O cookie juvenis_eu guarda o código para o celular não pedir de novo.
+ */
+
+const COOKIE_JUVENIL = 'juvenis_eu';
+const CODIGO_LETRAS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sem O/0, I/1, L
+
+function codigoNormalizar($codigo)
+{
+    return strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string) $codigo));
+}
+
+/** Gera um código novo para o juvenil (o antigo deixa de valer). Devolve "ABCD-EF23". */
+function gerarCodigoJuvenil($juvenilId)
+{
+    $n = strlen(CODIGO_LETRAS);
+    do {
+        $c = '';
+        for ($i = 0; $i < 8; $i++) {
+            $c .= CODIGO_LETRAS[random_int(0, $n - 1)];
+        }
+        $st = db()->prepare('SELECT 1 FROM juvenis WHERE codigo_hash = ?');
+        $st->execute([hash('sha256', $c)]);
+    } while ($st->fetchColumn());
+    db()->prepare('UPDATE juvenis SET codigo_hash = ? WHERE id = ?')->execute([hash('sha256', $c), $juvenilId]);
+    // A loja veste o avatar: quem ainda não tem um ganha um sorteado
+    db()->prepare('UPDATE juvenis SET avatar = ? WHERE id = ? AND (avatar IS NULL OR avatar = \'\')')->execute([avatarSortear(), $juvenilId]);
+    return substr($c, 0, 4) . '-' . substr($c, 4);
+}
+
+function juvenilPeloCodigo($codigo)
+{
+    $c = codigoNormalizar($codigo);
+    if (strlen($c) !== 8) {
+        return null;
+    }
+    $st = db()->prepare('SELECT id, nome FROM juvenis WHERE codigo_hash = ? AND ativo = 1');
+    $st->execute([hash('sha256', $c)]);
+    return $st->fetch() ?: null;
+}
+
+/** Juvenil logado na área "eu/" ({id, nome}) ou null. */
+function juvenilLogado()
+{
+    iniciarSessao();
+    if (!empty($_SESSION['juvenil_id'])) {
+        $st = db()->prepare('SELECT id, nome, codigo_hash FROM juvenis WHERE id = ? AND ativo = 1');
+        $st->execute([$_SESSION['juvenil_id']]);
+        $j = $st->fetch();
+        // Código trocado pelo professor = sai de todos os aparelhos
+        if ($j && hash_equals((string) $j['codigo_hash'], (string) (isset($_SESSION['juvenil_codigo']) ? $_SESSION['juvenil_codigo'] : ''))) {
+            return ['id' => (int) $j['id'], 'nome' => $j['nome']];
+        }
+        unset($_SESSION['juvenil_id'], $_SESSION['juvenil_codigo']);
+    }
+    if (!empty($_COOKIE[COOKIE_JUVENIL])) {
+        $j = juvenilPeloCodigo($_COOKIE[COOKIE_JUVENIL]);
+        if ($j) {
+            session_regenerate_id(true);
+            $_SESSION['juvenil_id'] = (int) $j['id'];
+            $_SESSION['juvenil_codigo'] = hash('sha256', codigoNormalizar($_COOKIE[COOKIE_JUVENIL]));
+            return ['id' => (int) $j['id'], 'nome' => $j['nome']];
+        }
+        gravarCookie(COOKIE_JUVENIL, '', time() - 3600);
+    }
+    return null;
+}
+
+function exigirJuvenil($urlEntrar)
+{
+    $j = juvenilLogado();
+    if (!$j) {
+        redirecionar($urlEntrar);
+    }
+    return $j;
+}
+
+/** Entra com o código. Devolve o juvenil ou null (com espera crescente depois de 5 erros). */
+function entrarJuvenil($codigo)
+{
+    iniciarSessao();
+    $erros = isset($_SESSION['erros_codigo']) ? (int) $_SESSION['erros_codigo'] : 0;
+    if ($erros >= 5) {
+        sleep(min(5, $erros - 4));
+    }
+    $j = juvenilPeloCodigo($codigo);
+    if (!$j) {
+        $_SESSION['erros_codigo'] = $erros + 1;
+        return null;
+    }
+    session_regenerate_id(true);
+    unset($_SESSION['erros_codigo']);
+    $c = codigoNormalizar($codigo);
+    $_SESSION['juvenil_id'] = (int) $j['id'];
+    $_SESSION['juvenil_codigo'] = hash('sha256', $c);
+    gravarCookie(COOKIE_JUVENIL, $c, time() + 180 * 86400);
+    return ['id' => (int) $j['id'], 'nome' => $j['nome']];
+}
+
+function sairJuvenil()
+{
+    iniciarSessao();
+    unset($_SESSION['juvenil_id'], $_SESSION['juvenil_codigo']);
+    gravarCookie(COOKIE_JUVENIL, '', time() - 3600);
+}

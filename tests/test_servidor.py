@@ -50,6 +50,123 @@ async def excluir(pg, nome):
     await pg.wait_for_load_state()
 
 
+async def xp_e_loja(b, pg):
+    hoje = await pg.evaluate('(() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0") })()')
+    bruno = await pg.evaluate('S.roster.find(r => r.name === "Teste Bruno").id')
+    # 2 acertos no jogo (o JS chama esta API no resolve() quando o juvenil acerta)
+    for _ in range(2):
+        await pg.evaluate('id => new Promise(ok => api("acerto", {id: id}, ok))', bruno)
+
+    # professor registra o sábado
+    await pg.goto(URL + 'admin/pontos.php?data=' + hoje)
+    li = pg.locator('ul.pontos li', has_text='Teste Bruno')
+    check('2 acertos no jogo' in await li.inner_text(), 'pontos mostra os acertos do jogo')
+    for chip in ('Bíblia', 'Verso', 'Desafio'):
+        await li.locator('label.tog', has_text=chip).click()
+    await li.locator('select[name$="[dias]"]').select_option('7')
+    await li.locator('select[name$="[visitantes]"]').select_option('1')
+    await pg.click('button:has-text("Salvar pontos")')
+    await pg.wait_for_load_state()
+    # 10 presença + 5 Bíblia + 35 estudo + 20 semana completa + 20 verso + 15 desafio + 15 visitante + 4 acertos
+    check('+124 neste dia' in await pg.locator('ul.pontos li', has_text='Teste Bruno').inner_text(), 'XP do dia calculado (124)')
+    meta_antiga = [await pg.input_value('#alvo'), await pg.input_value('#premio')]
+    await pg.fill('#alvo', '300')
+    await pg.fill('#premio', 'Teste pizza da turma')
+    await pg.click('button:has-text("Salvar meta")')
+    await pg.wait_for_load_state()
+    check('Prêmio: Teste pizza da turma' in await pg.content(), 'meta da turma salva')
+    await pg.screenshot(path='tests/out/srv_pontos.png', full_page=True)
+
+    # código de acesso
+    await pg.goto(URL + 'admin/')
+    await pg.locator('li', has_text='Teste Bruno').locator('a:has-text("Editar")').click()
+    check('Nível 2 · Aprendiz' in await pg.locator('#acesso').inner_text(), 'cadastro mostra nível e XP')
+    await pg.click('button:has-text("Gerar código de acesso")')
+    codigo = (await pg.locator('.codigo-novo .codigo').inner_text()).strip()
+    check(re.match(r'^[A-Z2-9]{4}-[A-Z2-9]{4}$', codigo) is not None, f'código gerado ({codigo})')
+    await pg.reload()
+    check(await pg.locator('.codigo-novo').count() == 0, 'código aparece uma vez só')
+
+    # celular do juvenil
+    cel = await b.new_context(viewport={'width': 400, 'height': 850})
+    kp = await cel.new_page()
+    kerrs = []
+    kp.on('pageerror', lambda e: kerrs.append(str(e)))
+    await kp.goto(URL + 'eu/')
+    check('entrar.php' in kp.url, 'área do juvenil pede o código')
+    await kp.fill('#codigo', 'AAAA-AAAA')
+    await kp.click('button:has-text("Entrar")')
+    check(await kp.locator('.aviso.erro').count() == 1, 'código errado é recusado')
+    await kp.fill('#codigo', codigo.lower().replace('-', ' '))
+    await kp.click('button:has-text("Entrar")')
+    await kp.wait_for_load_state()
+    txt = await kp.inner_text('body')
+    check('Olá, Teste!' in txt and 'Nível 2 · Aprendiz' in txt, 'juvenil entra e vê o nível')
+    check(await kp.locator('.talentos strong').first.inner_text() == '124', 'talentos = XP ganho')
+    check(await kp.locator('.ranking li.eu').count() == 1, 'ranking destaca o próprio juvenil')
+    check(await kp.locator('.pecas li.tem').count() == 1, '1 verso libera 1 peça da armadura')
+    check(await kp.locator('.selos li.tem', has_text='Semana completa').count() == 1, 'selo de semana completa')
+    over = await kp.evaluate('document.documentElement.scrollWidth - innerWidth')
+    check(over <= 0, f'painel cabe no celular ({over})')
+    await kp.screenshot(path='tests/out/srv_eu_painel.png', full_page=True)
+
+    await kp.goto(URL + 'eu/loja.php')
+    await kp.locator('#bone_azul button:has-text("Comprar")').click()
+    await kp.wait_for_load_state()
+    check('Você comprou: Boné azul' in await kp.inner_text('.aviso'), 'compra na loja')
+    check(await kp.locator('.talentos strong').inner_text() == '64', 'talentos descontados (124 - 60)')
+    check('bone_azul' in await kp.locator('.cartao-eu img').get_attribute('src'), 'item comprado já aparece no avatar')
+    check(await kp.locator('#chapeu button').count() == 0 and 'faltam 56' in await kp.locator('#chapeu').inner_text(), 'item caro fica bloqueado')
+    # o servidor também recusa (sem depender do botão)
+    csrf = await kp.locator('input[name=csrf]').first.get_attribute('value')
+    async with kp.expect_navigation():
+        await kp.evaluate('''([csrf]) => { const f = document.createElement("form"); f.method = "post"; f.action = "loja.php";
+            for (const [k, v] of [["csrf", csrf], ["acao", "comprar"], ["item", "chapeu"]]) { const i = document.createElement("input"); i.name = k; i.value = v; f.appendChild(i) }
+            document.body.appendChild(f); f.submit() }''', [csrf])
+    check('Faltam talentos' in await kp.inner_text('.aviso'), 'servidor recusa compra sem talentos')
+    await kp.locator('#cinto button:has-text("Vestir")').click()
+    await kp.wait_for_load_state()
+    src = await kp.locator('.cartao-eu img').get_attribute('src')
+    check('bone_azul' in src and 'cinto' in src, f'veste peça da armadura ({src})')
+    check(await kp.locator('#couraca button').count() == 0, 'peça não liberada não pode ser vestida')
+    await kp.screenshot(path='tests/out/srv_eu_loja.png', full_page=True)
+
+    # ranking na plataforma (Modo TV)
+    await pg.goto(URL)
+    r = await pg.evaluate('BOOT.xp.ranking.find(r => r.name === "Teste Bruno")')
+    check(r and r['xp'] == 124 and 'cinto' in r['photo'], f'BOOT.xp traz o ranking com o avatar vestido ({r})')
+    check(await pg.evaluate('S.roster.find(r => r.name === "Teste Bruno").photo.indexOf("bone_azul") > 0'), 'chamada e jogo usam o avatar com os itens')
+    for w, h in ((1920, 1080), (960, 540)):
+        await pg.set_viewport_size({'width': w, 'height': h})
+        await pg.evaluate('S.tv = true; save(); openRanking()')
+        await pg.wait_for_timeout(300)
+        over = await pg.evaluate('(() => { const a = document.getElementById("app"), o = document.querySelector(".rank ol"); return [a.scrollHeight - a.clientHeight, o ? o.scrollHeight - o.clientHeight : 0, document.documentElement.scrollWidth - innerWidth] })()')
+        check(max(over) <= 2, f'ranking no Modo TV {w}x{h} sem rolagem {over}')
+        await pg.screenshot(path=f'tests/out/srv_tv_ranking_{w}.png')
+    await pg.evaluate('S.tv = false; save(); goHome()')
+    await pg.set_viewport_size({'width': 1280, 'height': 900})
+
+    # gerar outro código desconecta o celular
+    await pg.goto(URL + 'admin/')
+    await pg.locator('li', has_text='Teste Bruno').locator('a:has-text("Editar")').click()
+    await pg.click('button:has-text("Gerar outro código")')
+    await kp.goto(URL + 'eu/')
+    check('entrar.php' in kp.url, 'código novo desconecta o aparelho antigo')
+    check(not kerrs, f'sem erros de JS no celular {kerrs}')
+    await cel.close()
+
+    # limpeza: meta antiga e registro do dia
+    await pg.goto(URL + 'admin/pontos.php?data=' + hoje)
+    await pg.fill('#alvo', meta_antiga[0])
+    await pg.fill('#premio', meta_antiga[1])
+    await pg.click('button:has-text("Salvar meta")')
+    await pg.wait_for_load_state()
+    pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
+    await pg.click('button:has-text("Apagar o registro deste dia")')
+    await pg.wait_for_load_state()
+    check(await pg.locator('text=Ainda não registrado').count() == 1, 'apaga o registro do dia')
+
+
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -167,6 +284,10 @@ async def main():
         await pg.evaluate('S.tv = false; S.roster.forEach(r => { r.on = true }); save(); goHome()')
         await pg.set_viewport_size({'width': 1280, 'height': 900})
         await pg.reload()
+
+        # 4b. XP, loja e área do juvenil
+        await xp_e_loja(b, pg)
+        await pg.goto(URL)
 
         # 5. remover visitante e limpar
         await pg.click('button:has-text("Remover visitantes")')

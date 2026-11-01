@@ -6,8 +6,13 @@
  *   genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo
  *   ex.: f.3.trancas.0.redondo.moletom.4.nenhum.2
  *
+ * Uma 10ª parte opcional traz os itens da loja vestidos (ver app/loja.php):
+ *   f.3.trancas.0.redondo.moletom.4.nenhum.2.bone_azul-cachecol
+ *
  * As roupas são sempre de manga e gola fechada (é um software de igreja).
  */
+
+require_once __DIR__ . '/loja.php';
 
 const AVATAR_PELES = [
     '#FFE3D1', '#F7CDA8', '#EBB28B', '#D69A6C', '#BC7B4A', '#9A5D35', '#764329', '#52301E',
@@ -57,6 +62,10 @@ function avatarLer($codigo)
         return null;
     }
     $p = explode('.', trim($codigo));
+    $itens = [];
+    if (count($p) === 10) {
+        $itens = lojaLerItens(array_pop($p));
+    }
     if (count($p) !== 9) {
         return null;
     }
@@ -76,12 +85,25 @@ function avatarLer($codigo)
     return [
         'genero' => $g, 'pele' => (int) $pele, 'cabelo' => $cabelo, 'corCabelo' => (int) $cc,
         'olhos' => $olhos, 'roupa' => $roupa, 'corRoupa' => (int) $rc, 'acessorio' => $acess, 'fundo' => (int) $fundo,
+        'itens' => $itens,
     ];
 }
 
-function avatarCodigo(array $a)
+/** Código do avatar. Com $comItens, acrescenta os itens da loja vestidos. */
+function avatarCodigo(array $a, $comItens = false)
 {
-    return implode('.', [$a['genero'], $a['pele'], $a['cabelo'], $a['corCabelo'], $a['olhos'], $a['roupa'], $a['corRoupa'], $a['acessorio'], $a['fundo']]);
+    $c = implode('.', [$a['genero'], $a['pele'], $a['cabelo'], $a['corCabelo'], $a['olhos'], $a['roupa'], $a['corRoupa'], $a['acessorio'], $a['fundo']]);
+    if ($comItens && !empty($a['itens'])) {
+        $c .= '.' . implode('-', $a['itens']);
+    }
+    return $c;
+}
+
+/** Só a parte do cadastro (sem os itens da loja), ou null se o código for inválido. */
+function avatarBase($codigo)
+{
+    $a = avatarLer($codigo);
+    return $a ? avatarCodigo($a) : null;
 }
 
 /** Avatar aleatório coerente com o gênero ('m' ou 'f'). */
@@ -167,7 +189,13 @@ function avatarSvg(array $a)
     // Enquadramento fechado no rosto (lê bem até no tamanho da ficha do jogo, ~40 px)
     $s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 22 164 164" width="200" height="200">';
     $s .= '<defs><clipPath id="c"><circle cx="100" cy="104" r="82"/></clipPath></defs><g clip-path="url(#c)">';
-    $s .= '<rect width="200" height="200" fill="' . $fundo . '"/>';
+    $itens = isset($a['itens']) ? $a['itens'] : [];
+    $partes = [];
+    foreach ($itens as $id) {
+        $partes[LOJA_ITENS[$id]['parte']] = true;
+    }
+    $fundoItem = lojaDesenhar($itens, 'fundo');
+    $s .= $fundoItem !== '' ? $fundoItem : '<rect width="200" height="200" fill="' . $fundo . '"/>';
 
     // 1. cabelo de trás
     $s .= avatarCabeloTras($a['cabelo'], $cabelo, $cabeloEscuro);
@@ -181,9 +209,11 @@ function avatarSvg(array $a)
     $s .= '<path d="M84 122 Q100 138 116 122 L116 134 Q100 146 84 134 Z" fill="' . $peleSombra . '"/>';
     $s .= '<path d="' . $corpo . '" fill="' . $roupa . '"/>';
     $s .= avatarRoupa($a['roupa'], $roupa, $roupaEscura, $roupaClara);
+    $s .= lojaDesenhar($itens, 'peito');
 
     // cabelo que cai na frente dos ombros
     $s .= avatarCabeloOmbros($a['cabelo'], $cabelo, $cabeloEscuro);
+    $s .= lojaDesenhar($itens, 'pescoco');
 
     // 3. cabeça
     $s .= '<ellipse cx="62" cy="96" rx="7.5" ry="9.5" fill="' . $pele . '"/><ellipse cx="138" cy="96" rx="7.5" ry="9.5" fill="' . $pele . '"/>';
@@ -200,10 +230,17 @@ function avatarSvg(array $a)
     // 5. cabelo da frente
     $s .= avatarCabeloFrente($a['cabelo'], $cabelo, $cabeloEscuro, $cabeloBrilho);
 
-    // 6. acessório
-    $s .= avatarAcessorio($a['acessorio'], $roupa, $roupaEscura);
+    // 6. acessório do cadastro (um item da loja na mesma região tem a preferência)
+    $acessorio = $a['acessorio'];
+    if (($acessorio === 'oculos' && isset($partes['rosto'])) || (($acessorio === 'laco' || $acessorio === 'tiara') && isset($partes['cabeca']))) {
+        $acessorio = 'nenhum';
+    }
+    $s .= avatarAcessorio($acessorio, $roupa, $roupaEscura);
 
-    $s .= '</g></svg>';
+    // 7. itens da loja por cima
+    $s .= lojaDesenhar($itens, 'cabeca') . lojaDesenhar($itens, 'rosto') . lojaDesenhar($itens, 'frente');
+
+    $s .= '</g>' . lojaDesenhar($itens, 'moldura') . '</svg>';
     return $s;
 }
 

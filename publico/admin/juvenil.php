@@ -5,9 +5,9 @@ require __DIR__ . '/../../app/bootstrap.php';
 $usuario = exigirLogin('../entrar.php');
 
 $id = isset($_REQUEST['id']) ? (int) $_REQUEST['id'] : 0;
-$juvenil = ['id' => 0, 'nome' => '', 'data_nascimento' => '', 'foto' => null, 'avatar' => avatarSortear(), 'mostrar' => 'avatar', 'ativo' => 1];
+$juvenil = ['id' => 0, 'nome' => '', 'data_nascimento' => '', 'foto' => null, 'avatar' => avatarSortear(), 'mostrar' => 'avatar', 'equipados' => null, 'codigo_hash' => null, 'ativo' => 1];
 if ($id) {
-    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, ativo FROM juvenis WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, codigo_hash, ativo FROM juvenis WHERE id = ?');
     $st->execute([$id]);
     $juvenil = $st->fetch();
     if (!$juvenil) {
@@ -28,10 +28,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         apagarFoto($juvenil['foto']);
         avisar($juvenil['nome'] . ' foi excluído do cadastro.');
         redirecionar('./');
+    } elseif (isset($_POST['acao']) && $_POST['acao'] === 'codigo' && $id) {
+        // O código aparece uma única vez (no banco fica só o hash)
+        $_SESSION['codigo_novo'] = ['id' => $id, 'codigo' => gerarCodigoJuvenil($id)];
+        redirecionar('juvenil.php?id=' . $id . '#acesso');
     } else {
         $juvenil['nome'] = limparNome(isset($_POST['nome']) ? $_POST['nome'] : '');
         $juvenil['ativo'] = !empty($_POST['ativo']) ? 1 : 0;
-        $juvenil['avatar'] = isset($_POST['avatar']) && avatarLer($_POST['avatar']) ? $_POST['avatar'] : null;
+        $juvenil['avatar'] = isset($_POST['avatar']) ? avatarBase($_POST['avatar']) : null;
         $juvenil['mostrar'] = isset($_POST['mostrar']) && $_POST['mostrar'] === 'foto' ? 'foto' : 'avatar';
         $nascimentoDigitado = isset($_POST['data_nascimento']) ? trim($_POST['data_nascimento']) : '';
         $juvenil['data_nascimento'] = $nascimentoDigitado;
@@ -212,7 +216,40 @@ cabecalho($titulo, '../', $usuario);
   </div>
 </form>
 
-<?php if ($id): ?>
+<?php if ($id):
+    $xp = xpResumo($id);
+    $codigoNovo = isset($_SESSION['codigo_novo']) && $_SESSION['codigo_novo']['id'] === $id ? $_SESSION['codigo_novo']['codigo'] : null;
+    unset($_SESSION['codigo_novo']);
+    $caminho = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH);
+    $enderecoEu = (estaEmHttps() ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . preg_replace('#admin/[^/]*$#', '', $caminho) . 'eu/';
+    $vestidos = lojaLerItens($juvenil['equipados']);
+?>
+<section class="painel" id="acesso">
+  <h2>Pontos e loja</h2>
+  <p><strong>Nível <?= $xp['nivel'] ?> · <?= e($xp['nivel_nome']) ?></strong> · <?= $xp['xp'] ?> XP no total · <?= $xp['xp_trimestre'] ?> XP neste trimestre · <?= $xp['talentos'] ?> talentos para gastar</p>
+  <p class="muted"><?= $xp['versos'] ?> verso<?= $xp['versos'] === 1 ? '' : 's' ?> de memória · <?= $xp['semanas'] ?> semana<?= $xp['semanas'] === 1 ? '' : 's' ?> completa<?= $xp['semanas'] === 1 ? '' : 's' ?> de estudo<?= $vestidos ? ' · Vestindo: ' . e(implode(', ', array_map(function ($i) { return LOJA_ITENS[$i]['nome']; }, $vestidos))) : '' ?></p>
+  <?php if ($xp['selos']): ?>
+    <p><?php foreach ($xp['selos'] as $s): ?><span class="selo niver" title="<?= e(XP_SELOS[$s][1]) ?>"><?= e(XP_SELOS[$s][0]) ?></span> <?php endforeach; ?></p>
+  <?php endif; ?>
+
+  <h2>Acesso do juvenil pelo celular</h2>
+  <?php if ($codigoNovo): ?>
+    <div class="aviso ok codigo-novo">
+      Código de <?= e($juvenil['nome']) ?>: <span class="codigo"><?= e($codigoNovo) ?></span>
+      <p>Anote e entregue ao juvenil. Ele entra em <strong><?= e($enderecoEu) ?></strong> e digita o código. Por segurança, o código não aparece de novo: se ele perder, gere outro.</p>
+    </div>
+  <?php elseif ($juvenil['codigo_hash']): ?>
+    <p>O juvenil já tem um código. Gerar outro faz o antigo parar de funcionar (inclusive nos aparelhos em que ele já entrou).</p>
+  <?php else: ?>
+    <p>Com um código, o juvenil vê no celular o XP, o nível, os selos e compra itens para o avatar com os talentos.</p>
+  <?php endif; ?>
+  <form method="post" action="juvenil.php?id=<?= $id ?>">
+    <?= campoCsrf() ?>
+    <input type="hidden" name="acao" value="codigo">
+    <button type="submit" class="alt"><?= $juvenil['codigo_hash'] || $codigoNovo ? 'Gerar outro código' : 'Gerar código de acesso' ?></button>
+  </form>
+</section>
+
 <form method="post" action="juvenil.php?id=<?= $id ?>" onsubmit="return confirm('Excluir <?= e(addslashes($juvenil['nome'])) ?> do cadastro? A foto e as presenças também serão apagadas.');">
   <?= campoCsrf() ?>
   <input type="hidden" name="acao" value="excluir">

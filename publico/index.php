@@ -28,7 +28,26 @@ $boot = [
     'admin'  => 'admin/',
     'sair'   => 'sair.php',
     'user'   => $usuario['nome'],
+    'xp'     => painelXpTv(),
 ];
+
+/** Ranking do trimestre e meta do mês para a tela "Ranking" da plataforma. */
+function painelXpTv()
+{
+    $resumos = xpResumoTodos();
+    $meta = xpMeta($resumos);
+    $lista = [];
+    foreach (xpRanking($resumos) as $r) {
+        $lista[] = [
+            'id' => $r['id'], 'name' => $r['nome'], 'photo' => imagemDoJuvenil($r['juvenil']),
+            'xp' => $r['xp_trimestre'], 'level' => $r['nivel'], 'levelName' => $r['nivel_nome'],
+        ];
+    }
+    return [
+        'ranking' => $lista,
+        'meta' => ['month' => xpNomeMes($meta['mes']), 'goal' => $meta['alvo'], 'now' => $meta['atual'], 'prize' => $meta['premio']],
+    ];
+}
 // JSON_HEX_TAG troca < e > por < e >: nenhum texto consegue fechar o <script>.
 $json = json_encode($boot, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
 

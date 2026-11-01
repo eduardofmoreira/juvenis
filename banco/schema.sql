@@ -63,11 +63,14 @@ CREATE TABLE IF NOT EXISTS juvenis (
   foto             VARCHAR(64) NULL,          -- nome do arquivo em armazenamento/fotos
   avatar           VARCHAR(80) NULL,          -- código do avatar ilustrado (ver app/avatar.php)
   mostrar          VARCHAR(10) NOT NULL DEFAULT 'avatar', -- 'avatar' ou 'foto': o que aparece na plataforma
+  equipados        VARCHAR(255) NULL,         -- itens da loja vestidos, separados por hífen
+  codigo_hash      CHAR(64) NULL,             -- sha256 do código de acesso do juvenil (área "eu/")
   ativo            TINYINT(1) NOT NULL DEFAULT 1,
   criado_em        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_juvenis_nome (nome)
+  UNIQUE KEY uk_juvenis_nome (nome),
+  UNIQUE KEY uk_juvenis_codigo (codigo_hash)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Chamada do dia. Sem linha para o juvenil = presente (a turma começa toda marcada,
@@ -92,4 +95,47 @@ CREATE TABLE IF NOT EXISTS visitantes (
   criado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_visitantes_data_nome (data, nome)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sábados registrados pelo professor na tela "Pontos do sábado" (contam presença e sequência)
+CREATE TABLE IF NOT EXISTS aulas (
+  data           DATE NOT NULL,
+  registrado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (data)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- O que cada juvenil fez no sábado. O XP é calculado a partir daqui (ver app/xp.php)
+CREATE TABLE IF NOT EXISTS pontuacao (
+  juvenil_id     INT UNSIGNED NOT NULL,
+  data           DATE NOT NULL,
+  biblia         TINYINT(1) NOT NULL DEFAULT 0,
+  dias_estudo    TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  verso          TINYINT(1) NOT NULL DEFAULT 0,
+  desafio        TINYINT(1) NOT NULL DEFAULT 0,
+  visitantes     TINYINT UNSIGNED NOT NULL DEFAULT 0,
+  acertos        SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  atualizado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (juvenil_id, data),
+  KEY idx_pontuacao_data (data),
+  CONSTRAINT fk_pontuacao_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Itens da loja comprados com talentos (o catálogo fica em app/loja.php)
+CREATE TABLE IF NOT EXISTS compras (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  juvenil_id  INT UNSIGNED NOT NULL,
+  item        VARCHAR(40) NOT NULL,
+  preco       INT UNSIGNED NOT NULL,
+  criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_compras_juvenil_item (juvenil_id, item),
+  CONSTRAINT fk_compras_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Meta de XP da turma em cada mês (mes = AAAA-MM)
+CREATE TABLE IF NOT EXISTS metas (
+  mes     CHAR(7) NOT NULL,
+  alvo    INT UNSIGNED NOT NULL,
+  premio  VARCHAR(120) NOT NULL DEFAULT '',
+  PRIMARY KEY (mes)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -4,8 +4,16 @@
  * $base é o caminho até a pasta publico/ a partir da página ("" ou "../").
  */
 
-function cabecalho($titulo, $base = '', $usuario = null)
+function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 {
+    if ($menu === null && $usuario) {
+        $menu = [
+            [$base . './', 'Plataforma'],
+            [$base . 'admin/', 'Juvenis'],
+            [$base . 'admin/pontos.php', 'Pontos'],
+            [$base . 'sair.php', 'Sair (' . $usuario['nome'] . ')'],
+        ];
+    }
     ?><!doctype html>
 <html lang="pt-BR">
 <head>
@@ -18,12 +26,10 @@ function cabecalho($titulo, $base = '', $usuario = null)
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="<?= e($base) ?>./">Juvenis</a>
-  <?php if ($usuario): ?>
+  <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>">Juvenis</a>
+  <?php if ($menu): ?>
   <nav>
-    <a href="<?= e($base) ?>./">Plataforma</a>
-    <a href="<?= e($base) ?>admin/">Juvenis</a>
-    <a href="<?= e($base) ?>sair.php">Sair (<?= e($usuario['nome']) ?>)</a>
+    <?php foreach ($menu as $m): ?><a href="<?= e($m[0]) ?>"><?= e($m[1]) ?></a> <?php endforeach; ?>
   </nav>
   <?php endif; ?>
 </div></header>
@@ -61,4 +67,17 @@ function iniciais($nome)
         $ini .= mb_substr(end($partes), 0, 1);
     }
     return mb_strtoupper($ini);
+}
+
+/** Menu da área do juvenil (publico/eu/). */
+function menuJuvenil()
+{
+    return [['./', 'Meu painel'], ['loja.php', 'Loja'], ['sair.php', 'Sair']];
+}
+
+/** Barra de progresso (0 a 100). */
+function barraXp($atual, $total)
+{
+    $pct = $total > 0 ? max(0, min(100, round($atual * 100 / $total))) : 100;
+    return '<div class="barra-xp" role="progressbar" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100"><i style="width:' . $pct . '%"></i></div>';
 }

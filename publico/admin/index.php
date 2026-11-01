@@ -4,18 +4,19 @@ require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
 
-$juvenis = db()->query('SELECT id, nome, data_nascimento, foto, avatar, mostrar, ativo FROM juvenis ORDER BY ativo DESC, nome')->fetchAll();
+$juvenis = db()->query('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, ativo FROM juvenis ORDER BY ativo DESC, nome')->fetchAll();
 $ativos = 0;
 foreach ($juvenis as $j) {
     $ativos += (int) $j['ativo'];
 }
 $mesAtual = date('m');
+$resumos = xpResumoTodos();
 
 cabecalho('Juvenis', '../', $usuario);
 ?>
 <div class="barra">
   <h1>Juvenis</h1>
-  <a class="btn" href="juvenil.php">+ Cadastrar juvenil</a>
+  <div><a class="btn alt" href="pontos.php">Pontos do sábado</a><a class="btn" href="juvenil.php">+ Cadastrar juvenil</a></div>
 </div>
 <p class="muted"><?= $ativos ?> ativo<?= $ativos === 1 ? '' : 's' ?> na turma. Os ativos aparecem na chamada da plataforma, no sorteio e no jogo.</p>
 
@@ -45,6 +46,8 @@ cabecalho('Juvenis', '../', $usuario);
           <?php else: ?>
             Sem data de nascimento
           <?php endif; ?>
+          <?php $x = $resumos[(int) $j['id']]; ?>
+          · Nível <?= $x['nivel'] ?> · <?= $x['xp'] ?> XP · <?= $x['talentos'] ?> talentos
         </div>
       </div>
       <a class="btn alt pequeno" href="juvenil.php?id=<?= (int) $j['id'] ?>">Editar</a>

@@ -32,9 +32,10 @@ publico/                  raiz do site no servidor (DocumentRoot)
   api.php                 chamada do dia e visitantes (POST + token CSRF, chamado por XMLHttpRequest)
   entrar.php / sair.php   login dos professores ("manter conectado neste aparelho" para a TV)
   foto.php                entrega as fotos só para quem está logado
-  admin/                  cadastro dos juvenis: lista, cadastrar, editar, excluir, avatar
+  admin/                  cadastro dos juvenis (lista, editar, avatar, código de acesso) e pontos.php (pontos do sábado e meta da turma)
+  eu/                     área do juvenil no celular: entra com o código, vê XP/nível/selos/ranking e compra na loja
   avatar.php              desenha o avatar ilustrado (SVG) a partir do código salvo no cadastro
-app/                      PHP compartilhado: bootstrap (config, PDO, sessão), auth, dados, fotos, layout
+app/                      PHP compartilhado: bootstrap (config, PDO, sessão), auth, dados, fotos, avatar, loja, xp, layout
 banco/                    schema.sql, instalar.php (cria tabelas + importa data/), criar-usuario.php
 config/                   config.exemplo.php -> copie para config.php (fora do Git)
 armazenamento/fotos/      fotos dos juvenis, 480x480 JPEG (fora do Git e fora da web)
@@ -69,7 +70,24 @@ O que fica no banco e o que fica no aparelho:
 
 | No MySQL | No `localStorage` da TV/notebook |
 |---|---|
-| lições, juvenis (nome, nascimento, foto, avatar, ativo), chamada do dia, visitantes do dia, usuários | Modo TV, som, altura da escada e a partida do jogo em andamento |
+| lições, juvenis (nome, nascimento, foto, avatar, itens vestidos, ativo), chamada do dia, visitantes do dia, pontos do sábado, compras da loja, metas, usuários | Modo TV, som, altura da escada e a partida do jogo em andamento |
+
+### XP, talentos e loja
+
+O professor registra os sábados em **Pontos** (`admin/pontos.php`): presença, Bíblia, dias de estudo (0 a 7), verso de memória, desafio e visitantes. Os acertos no jogo entram sozinhos. O XP é recalculado a partir desses registros (`app/xp.php`), então corrigir um sábado corrige o XP.
+
+| Ação | XP |
+|---|---|
+| Presença / trouxe a Bíblia | 10 / 5 |
+| Estudou a lição em casa | 5 por dia, +20 se fez os 7 dias |
+| Verso de memória / desafio da semana | 20 / 15 |
+| Cada visitante que trouxe | 15 |
+| Acerto no jogo | 2 (até 10 acertos por dia) |
+| 4 sábados seguidos estudando | +30 |
+
+Limite: 150 XP por sábado. O **XP** só sobe e define o nível (Peregrino, Aprendiz, Discípulo...). Os **talentos** são o XP que ainda não foi gasto na loja (`app/loja.php`). A **Armadura de Deus** (Efésios 6) não se compra: cada verso recitado libera uma peça. O ranking da TV (botão "Ranking") mostra o XP do trimestre e a meta da turma no mês.
+
+Para o juvenil entrar no celular, gere o código no cadastro dele e entregue o código com o endereço `.../eu/`.
 
 Teste ponta a ponta do servidor: `JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=... JUVENIS_SENHA=... bash tests/run_all.sh`.
 
