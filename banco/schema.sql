@@ -61,6 +61,8 @@ CREATE TABLE IF NOT EXISTS juvenis (
   nome             VARCHAR(80) NOT NULL,
   data_nascimento  DATE NULL,
   foto             VARCHAR(64) NULL,          -- nome do arquivo em armazenamento/fotos
+  avatar           VARCHAR(80) NULL,          -- código do avatar ilustrado (ver app/avatar.php)
+  mostrar          VARCHAR(10) NOT NULL DEFAULT 'avatar', -- 'avatar' ou 'foto': o que aparece na plataforma
   ativo            TINYINT(1) NOT NULL DEFAULT 1,
   criado_em        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

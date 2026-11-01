@@ -123,6 +123,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .step.goal{background:linear-gradient(rgba(255,255,255,.25) 0,rgba(255,255,255,.25) 8px,rgba(0,0,0,.28) 8px),var(--lc);color:#1a1206}
 .flag{font-family:var(--display);color:var(--lc);font-size:.85rem;text-align:center;line-height:1}
 .tok{width:30px;height:30px;border-radius:50%;background:var(--c);color:#1a1206;display:flex;align-items:center;justify-content:center;font:900 .72rem var(--body);box-shadow:0 2px 0 rgba(0,0,0,.35);flex:none}
+.tokpic{display:block;width:100%;height:100%;box-sizing:border-box;border:2px solid transparent;border-radius:50%}
 .tok.now{outline:3px solid var(--fg);outline-offset:2px;animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .play{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
@@ -555,6 +556,8 @@ function tabSemana(L,z){const base=lDate(L),today=new Date();today.setHours(0,0,
 function deck(L){const s=[{k:"cover"}];L.questions.forEach((q,i)=>s.push({k:"q",i}));s.push({k:"wintro"});L.words.forEach((w,i)=>s.push({k:"w",i}));s.push({k:"weekly"},{k:"next"});return s}
 let bag=[],last=null;
 const photoOf=name=>{const r=S.roster.find(x=>x.name===name);return r&&r.photo||null};
+/* conteúdo da ficha do jogo: avatar/foto do cadastro (servidor) ou as iniciais */
+const tokIn=name=>{const ph=photoOf(name);return ph?`<img class="tokpic" src="${esc(ph)}" alt="">`:esc(ini(name))};
 function pickerUI(st){const nm=st.who[st.slide],ph=nm&&photoOf(nm);return `<div class="picker"><span class="eyebrow">Quem responde</span>${ph?`<img class="whoPic" src="${esc(ph)}" alt="">`:""}<strong id="whoName">${nm?esc(nm):"?"}</strong><button class="btn small lc" ${act("drawKid")}>${nm?"Sortear outro":"Sortear juvenil"}</button></div>`}
 function drawKid(){const P=present();if(!P.length)return;const st=t(V.n);
   if(!bag.length||bag.some(x=>!P.includes(x))){bag=shuffle(P);if(bag[bag.length-1]===last)bag.unshift(bag.pop())}
@@ -627,13 +630,13 @@ function wheelSVG(SEC,rot){const R=96,c=100,A=360/SEC.length;let g="";
   return `<svg viewBox="0 0 200 200" aria-label="Roleta de desafios"><g id="wheel" style="transform-origin:100px 100px;transform:rotate(${rot}deg)">${g}</g><circle cx="100" cy="100" r="16" fill="#141c2e" stroke="#f3efe6" stroke-width="3"/></svg>`}
 function gameBoard(L,z){const g=G(),P=g.players,cur=P[g.turn],n=g.goal+1;let cols="";
   for(let i=0;i<n;i++){const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);
-    cols+=`<div class="col">${i===g.goal?`<div class="flag">Topo</div>`:""}<div class="toks">${here.map(o=>`<div class="tok ${o.k===g.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${esc(ini(o.p.name))}</div>`).join("")}</div><div class="step ${i===g.goal?"goal":""}" style="height:${S.tv?`calc(2rem + ${(i/g.goal*11).toFixed(2)}vh)`:`${Math.round(22+i/g.goal*150)}px`}">${i===0?"Chão":i}</div></div>`}
+    cols+=`<div class="col">${i===g.goal?`<div class="flag">Topo</div>`:""}<div class="toks">${here.map(o=>`<div class="tok ${o.k===g.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i===g.goal?"goal":""}" style="height:${S.tv?`calc(2rem + ${(i/g.goal*11).toFixed(2)}vh)`:`${Math.round(22+i/g.goal*150)}px`}">${i===0?"Chão":i}</div></div>`}
   const rank=[...P].sort((a,b)=>b.pos-a.pos||b.hits-a.hits);
   const tools=`<div class="row gtools" style="justify-content:flex-end"><button class="ghost" ${act("toSetup")}>Jogadores e regras</button><button class="ghost" ${act("toggleSound")}>Som ${S.sound?"ligado":"desligado"}</button><button class="ghost" id="endb" ${act("askEnd")}>Encerrar jogo</button></div>`;
   z.innerHTML=`${S.tv?"":tools}
   <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur,L,g,tools)}
-    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length>10?"many huge":P.length>6?"many":""}">${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${esc(ini(p.name))}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}${p.shield?`<span class="badge">Passaporte</span>`:""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
+    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length>10?"many huge":P.length>6?"many":""}">${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}${p.shield?`<span class="badge">Passaporte</span>`:""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view="board";
   if(S.tv&&modal.hidden){const b=document.getElementById("spin");if(b)b.focus({preventScroll:true})}}
 function turnPanel(cur,L,g,tools){
@@ -700,7 +703,7 @@ function openChallenge(sec){
     body=`<div class="res ok">${esc(L.theme.helpText)} ${esc(p.name)} sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"} sem responder.</div>${contBtn()}`;save()}
   else if(k==="trouble"){const others=g.players.map((o,i)=>({o,i})).filter(x=>x.i!==g.turn&&x.o.pos>0);sBad();
     body=`<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)}, escolha quem vai descer 1 degrau.</div>
-    ${others.length?`<div class="opts">${others.map(x=>`<button class="opt" ${act("push",x.i)}><span class="tok" style="--c:${x.o.color}">${esc(ini(x.o.name))}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>`:`<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`}
+    ${others.length?`<div class="opts">${others.map(x=>`<button class="opt" ${act("push",x.i)}><span class="tok" style="--c:${x.o.color}">${tokIn(x.o.name)}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>`:`<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`}
   sheet.innerHTML=head(sec)+body+`<div id="result"></div>`;
   if(k==="word")drawWord();if(k==="order")drawOrder();if(k==="verse"&&C.vmode==="build")drawVerse();
   if(sec.time)startTimer(sec.time);sheet.scrollTop=0;

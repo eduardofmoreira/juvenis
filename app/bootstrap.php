@@ -21,6 +21,7 @@ mb_internal_encoding('UTF-8');
 require __DIR__ . '/auth.php';
 require __DIR__ . '/dados.php';
 require __DIR__ . '/fotos.php';
+require __DIR__ . '/avatar.php';
 require __DIR__ . '/layout.php';
 
 /** Lê um valor do config/config.php. */

@@ -41,6 +41,11 @@ if ($pdo->query("SHOW COLUMNS FROM usuarios LIKE 'email'")->fetch()) {
     $pdo->exec('ALTER TABLE usuarios CHANGE email login VARCHAR(150) NOT NULL');
     echo "Coluna usuarios.email renomeada para login.\n";
 }
+// Avatares (01/11/2026)
+if (!$pdo->query("SHOW COLUMNS FROM juvenis LIKE 'avatar'")->fetch()) {
+    $pdo->exec("ALTER TABLE juvenis ADD avatar VARCHAR(80) NULL AFTER foto, ADD mostrar VARCHAR(10) NOT NULL DEFAULT 'avatar' AFTER avatar");
+    echo "Colunas juvenis.avatar e juvenis.mostrar criadas.\n";
+}
 echo "Tabelas criadas ou já existentes.\n";
 
 // 3. Lições

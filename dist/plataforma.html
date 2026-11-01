@@ -123,6 +123,7 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 .step.goal{background:linear-gradient(rgba(255,255,255,.25) 0,rgba(255,255,255,.25) 8px,rgba(0,0,0,.28) 8px),#ffb347;background:linear-gradient(rgba(255,255,255,.25) 0,rgba(255,255,255,.25) 8px,rgba(0,0,0,.28) 8px),var(--lc);color:#1a1206}
 .flag{font-family:"Lilita One","Arial Black",system-ui,sans-serif;font-family:var(--display);color:#ffb347;color:var(--lc);font-size:.85rem;text-align:center;line-height:1}
 .tok{width:30px;height:30px;border-radius:50%;background:var(--c);color:#1a1206;display:flex;align-items:center;justify-content:center;font:900 .72rem "Nunito",ui-sans-serif,system-ui,sans-serif;font:900 .72rem var(--body);box-shadow:0 2px 0 rgba(0,0,0,.35);flex:none}
+.tokpic{display:block;width:100%;height:100%;box-sizing:border-box;border:2px solid transparent;border-radius:50%}
 .tok.now{outline:3px solid #f3efe6;outline:3px solid var(--fg);outline-offset:2px;animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .play{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
@@ -3509,6 +3510,11 @@ var photoOf = name => {
   var r = S.roster.find(x => x.name === name);
   return r && r.photo || null;
 };
+/* conteúdo da ficha do jogo: avatar/foto do cadastro (servidor) ou as iniciais */
+var tokIn = name => {
+  var ph = photoOf(name);
+  return ph ? `<img class="tokpic" src="${esc(ph)}" alt="">` : esc(ini(name));
+};
 function pickerUI(st) {
   var nm = st.who[st.slide],
     ph = nm && photoOf(nm);
@@ -3771,7 +3777,7 @@ function gameBoard(L, z) {
       p,
       k
     })).filter(o => o.p.pos === i);
-    cols += `<div class="col">${i === g.goal ? `<div class="flag">Topo</div>` : ""}<div class="toks">${here.map(o => `<div class="tok ${o.k === g.turn ? "now" : ""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${esc(ini(o.p.name))}</div>`).join("")}</div><div class="step ${i === g.goal ? "goal" : ""}" style="height:${S.tv ? `calc(2rem + ${(i / g.goal * 11).toFixed(2)}vh)` : `${Math.round(22 + i / g.goal * 150)}px`}">${i === 0 ? "Chão" : i}</div></div>`;
+    cols += `<div class="col">${i === g.goal ? `<div class="flag">Topo</div>` : ""}<div class="toks">${here.map(o => `<div class="tok ${o.k === g.turn ? "now" : ""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i === g.goal ? "goal" : ""}" style="height:${S.tv ? `calc(2rem + ${(i / g.goal * 11).toFixed(2)}vh)` : `${Math.round(22 + i / g.goal * 150)}px`}">${i === 0 ? "Chão" : i}</div></div>`;
   };
   for (var i = 0; i < n; i++) {
     _loop(i);
@@ -3781,7 +3787,7 @@ function gameBoard(L, z) {
   z.innerHTML = `${S.tv ? "" : tools}
   <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur, L, g, tools)}
-    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length > 10 ? "many huge" : P.length > 6 ? "many" : ""}">${rank.map(p => `<li><div class="tok" style="--c:${p.color}">${esc(ini(p.name))}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}${p.shield ? `<span class="badge">Passaporte</span>` : ""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
+    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length > 10 ? "many huge" : P.length > 6 ? "many" : ""}">${rank.map(p => `<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}${p.shield ? `<span class="badge">Passaporte</span>` : ""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view = "board";
   if (S.tv && modal.hidden) {
     var b = document.getElementById("spin");
@@ -4013,7 +4019,7 @@ function openChallenge(sec) {
     })).filter(x => x.i !== g.turn && x.o.pos > 0);
     sBad();
     body = `<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)}, escolha quem vai descer 1 degrau.</div>
-    ${_others.length ? `<div class="opts">${_others.map(x => `<button class="opt" ${act("push", x.i)}><span class="tok" style="--c:${x.o.color}">${esc(ini(x.o.name))}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>` : `<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`;
+    ${_others.length ? `<div class="opts">${_others.map(x => `<button class="opt" ${act("push", x.i)}><span class="tok" style="--c:${x.o.color}">${tokIn(x.o.name)}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>` : `<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`;
   }
   sheet.innerHTML = head(sec) + body + `<div id="result"></div>`;
   if (k === "word") drawWord();

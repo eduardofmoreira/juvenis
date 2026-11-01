@@ -32,7 +32,8 @@ publico/                  raiz do site no servidor (DocumentRoot)
   api.php                 chamada do dia e visitantes (POST + token CSRF, chamado por XMLHttpRequest)
   entrar.php / sair.php   login dos professores ("manter conectado neste aparelho" para a TV)
   foto.php                entrega as fotos só para quem está logado
-  admin/                  cadastro dos juvenis: lista, cadastrar, editar, excluir
+  admin/                  cadastro dos juvenis: lista, cadastrar, editar, excluir, avatar
+  avatar.php              desenha o avatar ilustrado (SVG) a partir do código salvo no cadastro
 app/                      PHP compartilhado: bootstrap (config, PDO, sessão), auth, dados, fotos, layout
 banco/                    schema.sql, instalar.php (cria tabelas + importa data/), criar-usuario.php
 config/                   config.exemplo.php -> copie para config.php (fora do Git)
@@ -68,7 +69,7 @@ O que fica no banco e o que fica no aparelho:
 
 | No MySQL | No `localStorage` da TV/notebook |
 |---|---|
-| lições, juvenis (nome, nascimento, foto, ativo), chamada do dia, visitantes do dia, usuários | Modo TV, som, altura da escada e a partida do jogo em andamento |
+| lições, juvenis (nome, nascimento, foto, avatar, ativo), chamada do dia, visitantes do dia, usuários | Modo TV, som, altura da escada e a partida do jogo em andamento |
 
 Teste ponta a ponta do servidor: `JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=... JUVENIS_SENHA=... bash tests/run_all.sh`.
 

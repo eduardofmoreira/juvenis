@@ -4,7 +4,7 @@ require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
 
-$juvenis = db()->query('SELECT id, nome, data_nascimento, foto, ativo FROM juvenis ORDER BY ativo DESC, nome')->fetchAll();
+$juvenis = db()->query('SELECT id, nome, data_nascimento, foto, avatar, mostrar, ativo FROM juvenis ORDER BY ativo DESC, nome')->fetchAll();
 $ativos = 0;
 foreach ($juvenis as $j) {
     $ativos += (int) $j['ativo'];
@@ -29,8 +29,8 @@ cabecalho('Juvenis', '../', $usuario);
       $niver = $j['data_nascimento'] && substr($j['data_nascimento'], 5, 2) === $mesAtual;
   ?>
     <li class="<?= $j['ativo'] ? '' : 'inativo' ?>">
-      <?php if ($j['foto']): ?>
-        <img class="avatar" src="../foto.php?f=<?= e(rawurlencode($j['foto'])) ?>" alt="">
+      <?php $imagem = imagemDoJuvenil($j, '../'); if ($imagem): ?>
+        <img class="avatar" src="<?= e($imagem) ?>" alt="">
       <?php else: ?>
         <span class="avatar"><?= e(iniciais($j['nome'])) ?></span>
       <?php endif; ?>
