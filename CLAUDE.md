@@ -48,6 +48,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - São as regras `[data-tv]` no CSS. Tudo é medido em `rem`, e o `html` tem `font-size: calc(100vh/45)`.
 - `[data-view="apres"|"board"]` trava a tela em `100vh`.
 - **Tudo cabe na janela**, seja a TV ou um navegador com abas e barra de endereço: `fitTV()` roda no fim do `render()`, quando o conteúdo do `#app` ou do `#sheet` muda (MutationObserver) e no `resize`. Se `tvOver()` detectar rolagem ou corte, a fonte-base do `<html>` diminui por busca binária até 60%.
+- **Relógio** (`clockHTML()`, `tvSide()`): embaixo de "Tela cheia" no início e no ranking, e ao lado da data nas lições. O `setInterval` troca só o texto do nó, para não disparar o `fitTV`.
 
 **Navegador antigo**
 - O JS detecta navegadores sem `aspect-ratio` e adiciona `class="legacy"` no `<html>`. O bloco `.legacy` do CSS refaz o layout com flex e margens.

@@ -196,6 +196,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .qgrid .opts{order:1}.qgrid .qrow{order:2}
 .tvhead{display:flex;flex-direction:column;gap:1.2vh}
 .tvrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.tvside{display:flex;flex-direction:column;align-items:flex-end}
+.tvside>.clock{margin-top:1vh}
+.clock{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;color:var(--fg);letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .tvhead .ttl{font-family:var(--display);font-weight:800;font-size:2rem;color:var(--lc);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- Modo TV: TV de 43" vista a 2–4 m. Tudo escala pela altura da tela (24px de base em 1080p) ---------- */
@@ -526,12 +529,18 @@ function addKid(e){e.preventDefault();const v=document.getElementById("visitor")
 /* ---------- modo TV ---------- */
 const fsOK=()=>!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
 function tvButtons(){return `<button class="ghost" ${act("toggleTV")}>${S.tv?"Sair do modo TV":"Modo TV"}</button>${S.tv&&fsOK()?`<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement?"Sair da tela cheia":"Tela cheia"}</button>`:""}`}
+/* Relógio do Modo TV, embaixo de "Tela cheia". O setInterval troca só o texto do nó, sem recriar
+   o elemento, então não dispara o fitTV. */
+function hhmm(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function clockHTML(){return `<span class="clock" role="timer" aria-label="Hora">${hhmm()}</span>`}
+function tvSide(btns){return `<div class="tvside"><div class="row">${btns}</div>${clockHTML()}</div>`}
+setInterval(()=>{const t=hhmm();[].forEach.call(document.querySelectorAll(".clock"),c=>{if(c.firstChild&&c.firstChild.nodeValue!==t)c.firstChild.nodeValue=t})},2000);
 function srvButtons(){return BOOT&&!S.tv?`${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro dos juvenis</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
 function rankButton(){return BOOT&&BOOT.xp?`<button class="ghost" ${act("openRanking")}>Ranking</button>`:""}
 function openRanking(){V.page="ranking";render();window.scrollTo(0,0)}
 /* Ranking do trimestre e meta da turma (dados de BOOT.xp, calculados em app/xp.php) */
 function renderRanking(){const X=BOOT.xp,m=X.meta,R=X.ranking,pct=m.goal?Math.min(100,Math.round(m.now*100/m.goal)):0;
-  app.innerHTML=`<header class="tvrow"><div class="row" style="min-width:0;flex-wrap:nowrap"><button class="ghost" ${act("goHome")}>← Lições</button><h1 class="tvq">Ranking do trimestre</h1></div><div class="row">${tvButtons()}</div></header>
+  app.innerHTML=`<header class="tvrow"><div class="row" style="min-width:0;flex-wrap:nowrap"><button class="ghost" ${act("goHome")}>← Lições</button><h1 class="tvq">Ranking do trimestre</h1></div>${tvSide(tvButtons())}</header>
   <section class="panel rkmeta"><span class="eyebrow">Meta da turma em ${esc(m.month)}${m.prize?" · Prêmio: "+esc(m.prize):""}</span><strong>${m.now} de ${m.goal} XP${m.now>=m.goal?" · Meta batida!":""}</strong><div class="metabar"><i style="width:${pct}%"></i></div></section>
   <section class="panel score rank">${R.length?`<ol class="${R.length>14?"many huge tri":R.length>6?"many":""}">${R.map((r,i)=>`<li><div class="tok" style="--c:${COLORS[i%COLORS.length]}">${r.photo?`<img class="tokpic" src="${esc(r.photo)}" alt="">`:esc(ini(r.name))}</div><div><div class="nm"><span class="rk">${i+1}º</span>${esc(r.name)}</div><div class="sub">Nível ${r.level} · ${esc(r.levelName)}</div></div><div class="pos">${r.xp}<small>XP</small></div></li>`).join("")}</ol>`:`<p class="muted">Nenhum juvenil cadastrado.</p>`}
   <p class="foot">Os pontos do sábado são registrados pelo professor. Cada juvenil vê os seus no celular.</p></section>`}
@@ -552,7 +561,7 @@ function lastWordEm(t){const i=String(t).lastIndexOf(" ");return i<0?esc(t):esc(
 function renderHome(){
   const cn=currentN(),c=byN(cn);app.style.setProperty("--lc",c.color);
   if(S.tv){const nx=byN(cn+1);
-    app.innerHTML=`<header class="tvrow"><div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div><div class="row">${rankButton()}${tvButtons()}</div></header>
+    app.innerHTML=`<header class="tvrow"><div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div>${tvSide(rankButton()+tvButtons())}</header>
     <div class="tvpair ${nx?"":"one"}">${tvCard(c,"Esta semana")}${nx?tvCard(nx,"Próxima semana"):""}</div>`;
     return}
   app.innerHTML=`
@@ -579,7 +588,7 @@ function renderLesson(){
   const nav=S.tv?`${prev&&tvAllowed(prev.n)?`<button class="ghost" ${act("openLesson",prev.n,V.tab)}>‹ Lição ${prev.n}</button>`:""}${next&&tvAllowed(next.n)?`<button class="ghost" ${act("openLesson",next.n,V.tab)}>Lição ${next.n} ›</button>`:""}`:`${prev?`<button class="ghost" ${act("openLesson",prev.n,V.tab)}>‹ Lição ${prev.n}</button>`:""}${next?`<button class="ghost" ${act("openLesson",next.n,V.tab)}>Lição ${next.n} ›</button>`:""}`;
   const tabs=`<nav class="tabs">${TABS.map(([k,l])=>`<button class="${V.tab===k?"on":""}" ${act("setTab",k)}>${l}</button>`).join("")}</nav>`;
   if(S.tv)app.innerHTML=`<header class="tvhead"><div class="tvrow"><div class="row" style="min-width:0;flex:1 1 auto;flex-wrap:nowrap"><button class="ghost" ${act("goHome")}>← Lições</button><span class="ttl">Lição ${L.n} · ${esc(L.title)}</span></div><div class="row">${nav}${tvButtons()}</div></div>
-    <div class="tvrow">${tabs}<span class="eyebrow" style="color:var(--lc)">${esc(L.date)} · ${esc(L.verse.ref)}</span></div></header>
+    <div class="tvrow">${tabs}<div class="row"><span class="eyebrow" style="color:var(--lc)">${esc(L.date)} · ${esc(L.verse.ref)}</span>${clockHTML()}</div></div></header>
   <main id="tab" style="display:flex;flex-direction:column;gap:16px"></main>`;
   else app.innerHTML=`<div class="lhead">
     <div class="top"><button class="ghost" ${act("goHome")}>← Todas as lições</button>
