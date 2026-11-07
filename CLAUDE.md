@@ -97,6 +97,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
+| `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
 | `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Só roda com `JUVENIS_URL` definida |
 
 As capturas de tela ficam em `tests/out/`.

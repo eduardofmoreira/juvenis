@@ -10,7 +10,7 @@ PY=python3
 if ! $PY --version >/dev/null 2>&1; then PY=python; fi
 $PY build.py
 node tools/check_syntax.js dist/plataforma.html dist/index.html dist/plataforma.servidor.html
-for t in test_platform test_tv_mode test_legacy_tv test_verse_modes test_repetition test_balance; do
+for t in test_platform test_tv_mode test_legacy_tv test_verse_modes test_repetition test_balance test_tv_fit; do
   echo "== $t"; $PY tests/$t.py 2>&1 | grep -vE '^\s|DeprecationWarning'
 done
 if [ -n "$JUVENIS_URL" ]; then
