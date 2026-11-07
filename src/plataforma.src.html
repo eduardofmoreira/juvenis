@@ -165,13 +165,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .res.bad{background:color-mix(in srgb,var(--bad) 18%,var(--panel));border:2px solid var(--bad)}
 .res.info{background:var(--night2);border:2px solid var(--stone)}
 .res small{display:block;font-weight:700;color:var(--muted);margin-top:4px;font-size:.9rem}
+#result>.row,#vote>.prompt+.row{margin-top:18px}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .win{text-align:center;align-items:center}
 .podium{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px;text-align:left}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:30;width:100%;height:100%}
 .foot{color:var(--muted);font-size:.85rem;line-height:1.5}
+/* preparação do jogo: quem joga e o número de jogadores (70%) e a altura da escada (30%) */
+.whoplay{display:flex;align-items:stretch}
+.whoplay>.panel:first-child{flex:7 1 0}
+.whoplay>.goalp{flex:3 1 0;margin-left:16px}
+.whoplay .count{display:none}
+.pcount{display:flex;align-items:baseline;flex-wrap:wrap}
+.pcount>*{margin-right:10px}
+.pcount b{font-family:var(--display);font-size:3rem;font-weight:800;line-height:1;color:var(--lc)}
+.pcount span{font-weight:800;font-size:1.15rem}
 @media (max-width:820px){.play,.cols,.week{grid-template-columns:1fr}.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.whoplay{flex-direction:column}.whoplay>.goalp{margin:12px 0 0}}
 @media (max-width:440px){.rules{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.tok.now,.sheet,.shake,.slide{animation:none}.dbar i{transition:none}}
 
@@ -316,6 +327,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 [data-tv] .chip{font-size:1rem;padding:.3rem .8rem}
 [data-tv] .seg button{font-size:1.2rem;padding:.4rem .9rem}
 [data-tv] .score.podium li{padding:.6rem 1rem}
+[data-tv] .row{gap:.9rem}
+[data-tv] .whoplay>.goalp{margin-left:1.5vw}
+[data-tv] .pcount>*{margin-right:.6rem}
+[data-tv] .pcount b{font-size:4rem}
+[data-tv] .pcount span{font-size:1.5rem}
+[data-tv] .pcount small{font-size:1.1rem}
+[data-tv] #result>.row,[data-tv] #vote>.prompt+.row{margin-top:1.6rem}
+[data-tv] .podium.cols2{max-width:none;width:100%}
+[data-tv] .podium.cols2 ol{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.2rem}
 
 /* Ranking de XP (só no servidor) */
 .metabar{height:14px;border-radius:999px;background:var(--night2);overflow:hidden}
@@ -385,6 +405,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .legacy[data-tv] .tvrow>*,.legacy[data-tv] .tabs>*{margin-bottom:0}
 .legacy[data-tv] .tvhead>*+*{margin-top:1.2vh}
 .legacy[data-tv] .score ol>*+*{margin-top:.35rem}
+.legacy[data-tv] .row>*{margin:0 .9rem .5rem 0}
+.legacy[data-tv] .podium.cols2 ol{display:flex;flex-direction:row;flex-wrap:wrap}
+.legacy[data-tv] .podium.cols2 ol>li,.legacy[data-tv] .podium.cols2 ol>*+*{width:calc(50% - .6rem);margin:0 1.2rem .5rem 0;box-sizing:border-box}
+.legacy[data-tv] .podium.cols2 ol>li:nth-child(2n){margin-right:0}
 .legacy[data-tv] .rank ol.tri>li,.legacy[data-tv] .rank ol.tri>li:nth-child(2n){width:calc(33.3% - .25rem);margin:0 .35rem .35rem 0}
 .legacy[data-tv] .rank ol.tri>li:nth-child(3n){margin-right:0}
 .legacy[data-tv][data-view="ranking"] #app{display:flex;flex-direction:column}
@@ -652,8 +676,9 @@ function gameSetup(L,z){const g=G(),on=present().length,resume=g&&g.n===L.n&&g.l
     <div class="rules"><div><b>Gire a roleta</b><span>Todos recebem a mesma mistura de desafios.</span></div><div><b>Acertou, sobe</b><span>1 degrau, ou 2 no Verso e na Ordem.</span></div><div><b>Errou, desce 1</b><span>Mas só se já tiver saído do chão.</span></div><div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div></div>
     <div class="chips">${SEC.filter((s,i,a)=>a.findIndex(x=>x.label===s.label)===i).map(s=>`<span class="chip" style="--c:${s.col}">${esc(s.label)}${s.pts?" +"+s.pts:""}</span>`).join("")}</div>
     <p class="foot"><b>${esc(L.theme.help)}:</b> ${esc(L.theme.helpText)} Sobe 1 sem responder. · <b>${esc(L.theme.trouble)}</b> ${esc(L.theme.troubleText)} Perde a vez.</p></section>
-  <section class="panel"><span class="eyebrow">Quem vai jogar? Toque em quem faltou</span>${turmaChips()}</section>
-  <section class="panel"><span class="eyebrow">Altura da escada</span><div class="seg">${[3,4,5,6].map(n=>`<button class="${S.goal===n?"on":""}" ${act("setGoal",n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores: 4 degraus, cerca de 30 minutos; 5 degraus, cerca de 40. Quanto mais alta a escada, mais perguntas e mais vence quem acerta mais.</span></section>
+  <div class="whoplay"><section class="panel"><span class="eyebrow">Quem vai jogar? Toque em quem faltou</span>${turmaChips()}
+      <div class="pcount" aria-live="polite"><b>${on}</b><span>${on===1?"jogador":"jogadores"}</span>${S.roster.length>on?`<small class="muted">· ${S.roster.length-on} fora da partida</small>`:""}</div></section>
+    <section class="panel goalp"><span class="eyebrow">Altura da escada</span><div class="seg">${[3,4,5,6].map(n=>`<button class="${S.goal===n?"on":""}" ${act("setGoal",n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores: 4 degraus, cerca de 30 minutos; 5 degraus, cerca de 40. Quanto mais alta a escada, mais perguntas e mais vence quem acerta mais.</span></section></div>
   <div class="row">${resume?`<button class="btn big lc" ${act("resumeGame")}>Voltar para a partida</button>`:""}<button class="btn big ${resume?"alt":"lc"}" ${act("startGame")} ${on<1?"disabled":""}>${resume?"Começar nova partida":"Começar a subida"}</button></div>`}
 function setGoal(n){S.goal=n;save();render()}
 function startGame(){const P=shuffle(present());S.game={n:V.n,phase:"board",live:true,goal:S.goal,turn:0,rot:0,ending:false,players:P.map(n=>({name:n,color:colorOf(n),pos:0,shield:true,hits:0,miss:0}))};save();render()}
@@ -791,8 +816,12 @@ function tapPart(i){if(!C||C.done||!C.parts)return;
   if(i===C.got){C.got++;sTick();if(C.got===C.parts.length){C.done=true;stopTimer();drawVerse();resolve(true,null,"Agora leiam o verso juntos em voz alta!");return}drawVerse()}
   else{const b=document.querySelector(`#versezone [data-part="${i}"]`);if(b){b.classList.add("bad","shake");tone(200,.15,"square",.04);setTimeout(()=>b.classList.remove("bad","shake"),400)}}}
 function showVote(){if(C.done||C.voting)return;C.voting=true;stopTimer();
-  document.getElementById("vote").innerHTML=C.free?`<div class="row"><button class="btn big lc" ${act("vote",1)}>Contou! Sobe ${C.sec.pts}</button></div>`:`<p class="prompt" style="font-size:1.15rem">Turma, a reportagem contou a história certa?</p><div class="row"><button class="btn big lc" ${act("vote",1)}>Aprovado</button><button class="btn alt" ${act("vote",0)}>Faltou coisa</button></div>`}
-function vote(v){if(C.done)return;document.getElementById("vote").innerHTML="";resolve(!!v)}
+  document.getElementById("vote").innerHTML=C.free?`<p class="prompt" style="font-size:1.15rem">O testemunho é pessoal: não tem resposta errada.</p><div class="row"><button class="btn big lc" ${act("vote",1)}>Contou! Sobe ${C.sec.pts}</button><button class="btn alt" ${act("vote",2)}>Não quis contar</button></div>`:`<p class="prompt" style="font-size:1.15rem">Turma, a reportagem contou a história certa?</p><div class="row"><button class="btn big lc" ${act("vote",1)}>Aprovado</button><button class="btn alt" ${act("vote",0)}>Faltou coisa</button></div>`;
+  if(S.tv)setTimeout(()=>{const b=document.querySelector("#vote .btn");if(b)b.focus({preventScroll:true})},60)}
+/* vote(2): no testemunho, quem não quis contar fica no mesmo degrau, sem contar como erro */
+function vote(v){if(C.done)return;document.getElementById("vote").innerHTML="";
+  if(v===2){C.done=true;stopTimer();const p=G().players[G().turn];document.getElementById("result").innerHTML=`<div class="res info">Tudo bem! ${esc(p.name)} fica no degrau ${p.pos} e pode contar numa próxima vez.</div>${contBtn()}`;return}
+  resolve(!!v)}
 function resolve(ok,why,note){
   C.done=true;lockAll();const g=G(),p=g.players[g.turn],pts=C.sec.pts,r=document.getElementById("result");
   if(C.sec.k==="word")drawWord();
@@ -825,7 +854,7 @@ function gameWin(L,z){const g=G(),rank=rankOf(g.players),w=rank[0],top=w&&w.pos>
   const lead=many?"Empate! Mesmo degrau e o mesmo número de acertos.":top?"Venceu a subida!":"Quem estava mais alto na escada quando o jogo terminou.";
   z.innerHTML=`<section class="panel win"><span class="eyebrow">${many?"Empate no topo":top?"Chegou ao topo":"Fim de jogo"}</span><h1 style="color:${w&&!many?w.color:"var(--lc)"}">${esc(names)}</h1>
     <p class="lead">${lead} Lembrem a mensagem desta semana: ${esc(L.msg)}</p>
-    <div class="podium score"><ol>${rank.map((p,i)=>`<li><div class="tok" style="--c:${p.color}">${place[i]}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"} · ${p.miss||0} erro${(p.miss||0)===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
+    <div class="podium score ${rank.length>6?"cols2":""}"><ol>${rank.map((p,i)=>`<li><div class="tok" style="--c:${p.color}">${place[i]}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"} · ${p.miss||0} erro${(p.miss||0)===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
     <div class="row" style="justify-content:center"><button class="btn big lc" ${act("startGame")}>Jogar de novo</button><button class="btn alt" ${act("toSetup")}>Mudar jogadores</button></div></section>`;
   if(top&&!g.celebrated){g.celebrated=true;save();sGood();burst(160)}}
 
@@ -848,7 +877,28 @@ document.addEventListener("keydown",ev=>{const e={key:ev.key&&ev.key!=="Unidenti
 let sx=null;app.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
 app.addEventListener("touchend",e=>{if(sx===null||V.tab!=="apres"||V.page!=="lesson")return;const d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>70&&e.target.closest(".deck"))slideGo(d<0?1:-1)});
 function render(){const r=document.documentElement;r.toggleAttribute("data-tv",!!S.tv);const rk=V.page==="ranking"&&!!(BOOT&&BOOT.xp);r.dataset.view=V.page==="lesson"?V.tab:rk?"ranking":"home";
-  if(V.page==="lesson"&&byN(V.n))renderLesson();else if(rk)renderRanking();else renderHome()}
+  if(V.page==="lesson"&&byN(V.n))renderLesson();else if(rk)renderRanking();else renderHome();fitTV()}
+/* Modo TV: tudo precisa caber na janela, seja a TV ou um navegador com abas e barra de endereço.
+   Como o Modo TV é todo em rem, se algo transbordar a fonte-base diminui (até 60%) até caber. */
+function tvOver(){const de=document.documentElement;
+  if(de.scrollHeight>innerHeight+1||de.scrollWidth>innerWidth+1||app.scrollHeight>app.clientHeight+1)return true;
+  if(!modal.hidden&&sheet.scrollHeight>sheet.clientHeight+1)return true;
+  const els=app.querySelectorAll(".slide,.score ol,.tvcard");
+  for(let i=0;i<els.length;i++){const e=els[i];if(e.offsetParent!==null&&e.scrollHeight>e.clientHeight+1)return true}
+  return false}
+let fitting=false;
+function fitTV(){const de=document.documentElement;if(fitting)return;
+  if(!S.tv){de.style.fontSize="";return}
+  fitting=true;const base=Math.max(10,innerHeight/45),set=f=>{de.style.fontSize=(base*f).toFixed(2)+"px"};
+  set(1);
+  if(tvOver()){let lo=.6,hi=1;for(let k=0;k<6;k++){const mid=(lo+hi)/2;set(mid);if(tvOver())hi=mid;else lo=mid}set(lo)}
+  fitting=false;if(fitMO)fitMO.takeRecords()/* o render() que chamou já foi medido */}
+/* Reajusta quando o conteúdo muda sem render() (desafios, resultado) e quando a janela muda de tamanho */
+const fitMO=window.MutationObserver?new MutationObserver(()=>{if(S.tv)fitTV()}):null;
+if(fitMO){fitMO.observe(app,{childList:true,subtree:true});fitMO.observe(sheet,{childList:true,subtree:true})}
+window.addEventListener("resize",()=>{if(S.tv)fitTV()});
+window.addEventListener("load",()=>{if(S.tv)fitTV()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.tv)fitTV()});
 const hm=(location.hash||"").match(/^#l(\d{1,2})$/);if(hm&&byN(+hm[1])){V.page="lesson";V.n=+hm[1]}
 render();
 </script>
