@@ -138,7 +138,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .turn{align-items:center;text-align:center}
 .who{font-family:var(--display);font-weight:900;font-size:clamp(2.5rem,7vw,3.6rem);color:var(--c);line-height:.95}
 .wheel-wrap{position:relative;width:min(310px,80vw);aspect-ratio:1;max-width:100%}
-.wheel-wrap svg{width:100%;height:100%;display:block}
+.wheel-wrap svg{width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform}
+.pointer.flick{animation:flick .16s ease-out;transform-origin:50% 0}
+@keyframes flick{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-50%) rotate(-20deg)}100%{transform:translateX(-50%) rotate(0)}}
 .pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--fg);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .score ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .score li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--night2);border-radius:12px;padding:8px 12px}
@@ -692,7 +694,7 @@ function wheelSVG(SEC,rot){const R=96,c=100,A=360/SEC.length;let g="";
     g+=`<path d="M${c} ${c} L${(c+R*Math.sin(a0)).toFixed(2)} ${(c-R*Math.cos(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(c+R*Math.sin(a1)).toFixed(2)} ${(c-R*Math.cos(a1)).toFixed(2)}Z" fill="${s.col}" stroke="#181634" stroke-width="2"/>`;
     const mid=i*A+A/2,right=mid>0&&mid<180;
     g+=`<g transform="rotate(${mid} ${c} ${c})"><text x="${c}" y="12" transform="rotate(${right?-90:90} ${c} 12)" text-anchor="${right?"end":"start"}" dominant-baseline="middle" fill="#1a1206" font-family="'Atkinson Hyperlegible Next',sans-serif" font-weight="800" font-size="9">${esc(s.label)}${s.pts?" +"+s.pts:""}</text></g>`});
-  return `<svg viewBox="0 0 200 200" aria-label="Roleta de desafios"><g id="wheel" style="transform-origin:100px 100px;transform:rotate(${rot}deg)">${g}</g><circle cx="100" cy="100" r="16" fill="#181634" stroke="#f7f2e8" stroke-width="3"/></svg>`}
+  return `<svg id="wheel" viewBox="0 0 200 200" aria-label="Roleta de desafios" style="transform:rotate(${rot}deg)"><g>${g}</g><circle cx="100" cy="100" r="16" fill="#181634" stroke="#f7f2e8" stroke-width="3"/></svg>`}
 function gameBoard(L,z){const g=G(),P=g.players,cur=P[g.turn],n=g.goal+1;let cols="";
   for(let i=0;i<n;i++){const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);
     cols+=`<div class="col">${i===g.goal?`<div class="flag">Topo</div>`:""}<div class="toks">${here.map(o=>`<div class="tok ${o.k===g.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i===g.goal?"goal":""}" style="height:${S.tv?`calc(2rem + ${(i/g.goal*11).toFixed(2)}vh)`:`${Math.round(22+i/g.goal*150)}px`}">${i===0?"Chão":i}</div></div>`}
@@ -716,11 +718,24 @@ function askEnd(){const b=document.getElementById("endb");if(!endArm){endArm=tru
 let spinning=false;
 function spin(){if(spinning)return;spinning=true;document.getElementById("spin").disabled=true;
   const g=G(),SEC=sectors(byN(g.n)),A=360/SEC.length,i=drawSector(g.players[g.turn],SEC);
-  const target=(360-(i*A+A/2)+360)%360,curr=((g.rot%360)+360)%360;g.rot+=360*5+((target-curr+360)%360)+(Math.random()*(A-10)-(A-10)/2);
-  const w=document.getElementById("wheel"),dur=RM?400:3400;w.style.transition=`transform ${dur}ms cubic-bezier(.15,.7,.15,1)`;
-  requestAnimationFrame(()=>{w.style.transform=`rotate(${g.rot}deg)`});
-  if(!RM){let tt=0,gap=50;const tick=()=>{sTick();tt+=gap;gap*=1.12;if(tt<dur-200)setTimeout(tick,gap)};tick()}
-  setTimeout(()=>{spinning=false;save();openChallenge(SEC[i])},dur+250)}
+  /* A casa já foi sorteada; a animação só imita uma roleta de verdade parando nela.
+     Ângulo = 1-(1-t)^3.4: arranca rápido e o atrito faz a velocidade cair até uma reta final bem lenta. */
+  const start=g.rot,curr=((start%360)+360)%360,target=(360-(i*A+A/2)+360)%360,off=(Math.random()*2-1)*(A/2-7);
+  const total=360*(RM?1:6+Math.floor(Math.random()*2))+((target-curr+360)%360)+off,end=start+total;g.rot=end;
+  const w=document.getElementById("wheel"),ptr=document.querySelector(".wheel-wrap .pointer");
+  const dur=RM?500:4800+Math.random()*800,back=RM?0:2.2;/* passa 2,2° e o ponteiro empurra de volta (fica dentro da casa: margem de 7°) */
+  const now=()=>window.performance&&performance.now?performance.now():Date.now();
+  const secAt=r=>Math.floor((((360-r)%360+360)%360)/A);
+  let lastSec=secAt(start),lastTick=0;const t0=now();w.style.transition="none";
+  const frame=()=>{const t=Math.min(1,(now()-t0)/dur),r=start+(total+back)*(1-Math.pow(1-t,3.4));
+    w.style.transform=`rotate(${r.toFixed(2)}deg)`;
+    const s=secAt(r);if(s!==lastSec){lastSec=s;const n=now();if(!RM&&n-lastTick>40){lastTick=n;sTick();flick(ptr)}}
+    if(t<1)requestAnimationFrame(frame);else settle()};
+  const settle=()=>{if(back){w.style.transition="transform .45s cubic-bezier(.3,1.5,.5,1)";w.style.transform=`rotate(${end.toFixed(2)}deg)`}
+    setTimeout(()=>{spinning=false;w.style.transition="";save();openChallenge(SEC[i])},back?750:250)};
+  requestAnimationFrame(frame)}
+/* O ponteiro balança quando uma divisória da roleta passa por ele */
+function flick(p){if(!p)return;p.classList.remove("flick");void p.offsetWidth;p.classList.add("flick")}
 /* Roleta equilibrada: cada jogador tira as casas de um "saco" próprio com as 10 casas embaralhadas.
    A cada 10 vezes, todos recebem a mesma mistura de desafios. Ao reabastecer, a primeira casa
    nunca é do mesmo tipo da última que saiu. */

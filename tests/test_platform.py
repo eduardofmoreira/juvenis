@@ -53,7 +53,7 @@ async def main():
             # spin
             await pg.evaluate('openLesson(%d,"jogo")'%n)
             if await vis(pg,'#spin'):
-                await pg.click('#spin'); await pg.wait_for_timeout(3800); print('spin ->',await pg.inner_text('#sheet .tag'))
+                await pg.click('#spin'); await pg.wait_for_selector('#modal:not([hidden]) #sheet .tag',timeout=12000); print('spin ->',await pg.inner_text('#sheet .tag'))
                 await pg.evaluate('stopTimer();modal.hidden=true;C=null')
         print('ERRS',errs)
         await b.close()
