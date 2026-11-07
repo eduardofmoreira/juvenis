@@ -198,6 +198,146 @@
       "r": "Guerra no Céu (história da lição)"
     }
   ],
+  "questions_game": [
+    {
+      "q": "Segundo Ezequiel 28:13, em que jardim o querubim esteve?",
+      "o": [
+        "No jardim do palácio de Tiro",
+        "No Éden, o jardim de Deus",
+        "No jardim do Getsêmani"
+      ],
+      "a": 1,
+      "r": "Ezequiel 28:13"
+    },
+    {
+      "q": "Para onde o dragão e seus anjos foram lançados depois de perder a guerra?",
+      "o": [
+        "Para a Terra",
+        "Para o fundo do mar",
+        "Para uma estrela distante"
+      ],
+      "a": 0,
+      "r": "Apocalipse 12:9"
+    },
+    {
+      "q": "Em Ezequiel 28:14, onde estava o querubim ungido?",
+      "o": [
+        "No deserto do Sinai",
+        "No fundo do mar",
+        "No monte santo de Deus"
+      ],
+      "a": 2,
+      "r": "Ezequiel 28:14"
+    },
+    {
+      "q": "Segundo Ezequiel 28:17, o que o querubim corrompeu por causa do seu brilho?",
+      "o": [
+        "A sua sabedoria",
+        "As pedras do Éden",
+        "O trono de Miguel"
+      ],
+      "a": 0,
+      "r": "Ezequiel 28:17"
+    },
+    {
+      "q": "Como Isaías 14:12 chama Lúcifer?",
+      "o": [
+        "Leão da floresta",
+        "Rei do Norte",
+        "Estrela da manhã, filho da alva"
+      ],
+      "a": 2,
+      "r": "Isaías 14:12"
+    },
+    {
+      "q": "Em Isaías 14:13, em que monte Lúcifer queria se sentar?",
+      "o": [
+        "No monte Sinai",
+        "No monte da congregação",
+        "No monte das Oliveiras"
+      ],
+      "a": 1,
+      "r": "Isaías 14:13"
+    },
+    {
+      "q": "Em Apocalipse 12:7, quem lutou contra o dragão?",
+      "o": [
+        "Os profetas de Israel",
+        "Miguel e os seus anjos",
+        "Os reis da Terra"
+      ],
+      "a": 1,
+      "r": "Apocalipse 12:7"
+    },
+    {
+      "q": "Segundo Apocalipse 12:9, o que o dragão faz com o mundo inteiro?",
+      "o": [
+        "Engana o mundo inteiro",
+        "Protege o mundo inteiro",
+        "Ilumina o mundo inteiro"
+      ],
+      "a": 0,
+      "r": "Apocalipse 12:9"
+    },
+    {
+      "q": "Qual destes é um nome de Jesus em Isaías 9:6?",
+      "o": [
+        "Rei de Tiro",
+        "Estrela da manhã",
+        "Maravilhoso Conselheiro"
+      ],
+      "a": 2,
+      "r": "Isaías 9:6"
+    },
+    {
+      "q": "Segundo o verso para decorar, Deus guarda a misericórdia em quantas gerações?",
+      "o": [
+        "Dez",
+        "Cem",
+        "Mil"
+      ],
+      "a": 2,
+      "r": "Êxodo 34:7"
+    }
+  ],
+  "tf_game": [
+    {
+      "t": "Ezequiel 28 diz que o querubim tinha maldade desde o dia em que foi criado.",
+      "a": false,
+      "x": "Ele era perfeito desde que foi criado, até que se achou maldade nele.",
+      "r": "Ezequiel 28:15"
+    },
+    {
+      "t": "Em Ezequiel 28, Deus lançou o querubim para fora do monte de Deus.",
+      "a": true,
+      "x": "",
+      "r": "Ezequiel 28:16"
+    },
+    {
+      "t": "Deus ficou feliz quando os anjos rebeldes foram expulsos do Céu.",
+      "a": false,
+      "x": "Deus continuou triste por eles e os perdoaria se tivessem se arrependido.",
+      "r": "Guerra no Céu (história da lição)"
+    },
+    {
+      "t": "Na reunião, Lúcifer zombou do perdão que Deus oferecia.",
+      "a": true,
+      "x": "",
+      "r": "Guerra no Céu (história da lição)"
+    },
+    {
+      "t": "Anjos fiéis tentaram convencer os rebeldes a voltar para Deus.",
+      "a": true,
+      "x": "",
+      "r": "Guerra no Céu (história da lição)"
+    },
+    {
+      "t": "Segundo Apocalipse 12:7, a guerra contra o dragão aconteceu na Terra.",
+      "a": false,
+      "x": "A guerra aconteceu no Céu.",
+      "r": "Apocalipse 12:7"
+    }
+  ],
   "who": {
     "names": [
       "Lúcifer",
@@ -335,9 +475,9 @@
   "testimony": "Que mentira sobre Deus as pessoas acreditam hoje, e qual verdade sobre a graça Dele você contaria para desmascará-la?",
   "theme": {
     "help": "Miguel",
-    "helpText": "Miguel desmascarou as mentiras e ofereceu perdão: suba 2 degraus!",
+    "helpText": "Miguel desmascarou as mentiras e ofereceu perdão!",
     "trouble": "Rebelião!",
-    "troubleText": "Lúcifer espalhou mentiras e afastou anjos de Deus: empurre um colega 1 degrau abaixo."
+    "troubleText": "Lúcifer espalhou mentiras e afastou anjos de Deus!"
   },
   "color": "#FFC93C"
 }

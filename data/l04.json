@@ -40,6 +40,26 @@
     {"t": "Quando ouviu sobre os gentios, a multidão se acalmou e aceitou a mensagem.", "a": false, "x": "Eles gritaram, jogaram as capas e pó para o alto pedindo sua morte.", "r": "Atos 22:22-23"},
     {"t": "O comandante tinha comprado sua cidadania romana, mas Paulo era romano de nascimento.", "a": true, "x": "", "r": "Atos 22:28"}
   ],
+  "questions_game": [
+    {"q": "O que Tiago e os presbíteros fizeram ao ouvir o relato de Paulo?", "o": ["Expulsaram Paulo", "Glorificaram a Deus", "Ficaram em silêncio"], "a": 1, "r": "Atos 21:20"},
+    {"q": "Quantos homens com um voto Paulo acompanhou na purificação no templo?", "o": ["Quatro", "Doze", "Dois"], "a": 0, "r": "Atos 21:23-26"},
+    {"q": "Por que o comandante não conseguia saber o que tinha acontecido?", "o": ["Paulo não queria falar", "Ele não entendia a língua", "Cada um gritava uma coisa"], "a": 2, "r": "Atos 21:34"},
+    {"q": "Antes de conhecer Jesus, o que Paulo levava na viagem para Damasco?", "o": ["Cartas para prender cristãos", "Ouro para o templo", "Presentes para o rei"], "a": 0, "r": "Atos 22:4, 5"},
+    {"q": "Como Paulo chegou a Damasco depois de ficar cego pela luz?", "o": ["Carregado numa maca", "Sozinho, tateando", "Levado pela mão"], "a": 2, "r": "Atos 22:11"},
+    {"q": "O que Ananias disse para Paulo fazer sem demora?", "o": ["Voltar para Tarso", "Ser batizado", "Ir morar no deserto"], "a": 1, "r": "Atos 22:16"},
+    {"q": "Orando no templo de Jerusalém, o que Paulo ouviu de Jesus numa visão?", "o": ["Saia logo de Jerusalém", "Fique e lute contra eles", "Pregue só aos judeus"], "a": 0, "r": "Atos 22:17, 18"},
+    {"q": "Quando Estêvão foi morto, o que Paulo fez?", "o": ["Tentou salvá-lo", "Fugiu da cidade", "Guardou as roupas dos que o mataram"], "a": 2, "r": "Atos 22:20"},
+    {"q": "Como o comandante ficou ao saber que tinha amarrado um cidadão romano?", "o": ["Muito alegre", "Com medo", "Indiferente"], "a": 1, "r": "Atos 22:29"},
+    {"q": "Segundo Filipenses 3:20, onde está a nossa cidadania?", "o": ["Em Roma", "Em Jerusalém", "Nos Céus"], "a": 2, "r": "Filipenses 3:20"}
+  ],
+  "tf_game": [
+    {"t": "Quando arrastaram Paulo para fora do templo, as portas foram fechadas.", "a": true, "x": "", "r": "Atos 21:30"},
+    {"t": "Ao verem o comandante e os soldados, os que batiam em Paulo pararam.", "a": true, "x": "", "r": "Atos 21:32"},
+    {"t": "Os companheiros de Paulo entenderam tudo o que a voz de Jesus disse.", "a": false, "x": "Eles viram a luz, mas não entenderam a voz que falava com Paulo.", "r": "Atos 22:9"},
+    {"t": "Paulo começou a falar ao povo sem pedir permissão ao comandante.", "a": false, "x": "O comandante deu permissão, e Paulo falou de pé na escada.", "r": "Atos 21:39, 40"},
+    {"t": "No verso, Paulo diz que sua vida vale muito, mesmo sem cumprir a missão.", "a": false, "x": "Ela não vale nada se ele não completar a missão dada por Jesus.", "r": "Atos 20:24"},
+    {"t": "Em 1 Coríntios 9:22, Paulo diz que se fez tudo para todos, para salvar alguns.", "a": true, "x": "", "r": "1 Coríntios 9:22"}
+  ],
   "who": {
     "names": ["Paulo", "Judeus da Ásia", "Multidão", "Comandante", "Jesus", "Ananias", "Centurião"],
     "items": [

@@ -198,6 +198,146 @@
       "r": "Atos 14:18"
     }
   ],
+  "questions_game": [
+    {
+      "q": "O que o homem de Listra estava fazendo pouco antes de ser curado?",
+      "o": [
+        "Pedindo esmolas no templo",
+        "Trabalhando no mercado",
+        "Ouvindo Paulo falar"
+      ],
+      "a": 2,
+      "r": "Atos 14:9"
+    },
+    {
+      "q": "Como Paulo deu a ordem para o homem se levantar?",
+      "o": [
+        "Em voz alta",
+        "Cochichando no ouvido dele",
+        "Escrevendo num papel"
+      ],
+      "a": 0,
+      "r": "Atos 14:10"
+    },
+    {
+      "q": "Onde ficava o templo de Zeus em Listra?",
+      "o": [
+        "No alto de um monte",
+        "Na entrada da cidade",
+        "Ao lado da sinagoga"
+      ],
+      "a": 1,
+      "r": "Atos 14:13"
+    },
+    {
+      "q": "Depois de rasgar as roupas, para onde Paulo e Barnabé correram?",
+      "o": [
+        "Para o porto",
+        "Para dentro do templo",
+        "Para o meio da multidão"
+      ],
+      "a": 2,
+      "r": "Atos 14:14"
+    },
+    {
+      "q": "O que Paulo disse que ele e Barnabé estavam ali para anunciar?",
+      "o": [
+        "Uma nova lei romana",
+        "As boas-novas do evangelho",
+        "A chegada de um novo rei"
+      ],
+      "a": 1,
+      "r": "Atos 14:15"
+    },
+    {
+      "q": "Que frase a lição sugere escrever num cartaz para o seu quarto?",
+      "o": [
+        "A Deus seja a glória",
+        "Eu sou o melhor",
+        "Sorte para mim"
+      ],
+      "a": 0,
+      "r": "Milagre em Listra (atividade de quarta-feira)"
+    },
+    {
+      "q": "Segundo Paulo, Deus enche o coração das pessoas de quê?",
+      "o": [
+        "Medo e tristeza",
+        "Orgulho e poder",
+        "Fartura e alegria"
+      ],
+      "a": 2,
+      "r": "Atos 14:17"
+    },
+    {
+      "q": "Sobre quem Paulo estava pregando quando viu o homem que nunca tinha andado?",
+      "o": [
+        "Os deuses de Listra",
+        "O Deus Criador",
+        "O imperador de Roma"
+      ],
+      "a": 1,
+      "r": "Milagre em Listra (história da lição)"
+    },
+    {
+      "q": "Segundo a mensagem da lição, o que acontece quando damos toda a glória a Deus?",
+      "o": [
+        "Outros aprendem a adorá-Lo",
+        "Ficamos famosos",
+        "Ganhamos presentes"
+      ],
+      "a": 0,
+      "r": "Milagre em Listra (mensagem central)"
+    },
+    {
+      "q": "O que fez a multidão gritar que os deuses tinham descido?",
+      "o": [
+        "Uma estrela no céu",
+        "Um terremoto",
+        "Ver o que Paulo tinha feito"
+      ],
+      "a": 2,
+      "r": "Atos 14:11"
+    }
+  ],
+  "tf_game": [
+    {
+      "t": "Paulo perguntou à multidão: \"Por que vocês estão fazendo isso?\"",
+      "a": true,
+      "x": "",
+      "r": "Atos 14:15"
+    },
+    {
+      "t": "Paulo disse que ele e Barnabé tinham sentimentos diferentes dos outros homens.",
+      "a": false,
+      "x": "Disse que eram humanos, sujeitos aos mesmos sentimentos.",
+      "r": "Atos 14:15"
+    },
+    {
+      "t": "O sacerdote de Zeus foi até as portas da cidade para oferecer o sacrifício.",
+      "a": true,
+      "x": "",
+      "r": "Atos 14:13"
+    },
+    {
+      "t": "Nos tempos passados, Deus obrigou todas as nações a adorá-Lo.",
+      "a": false,
+      "x": "Ele permitiu que as nações seguissem os próprios caminhos.",
+      "r": "Atos 14:16"
+    },
+    {
+      "t": "Paulo disse que o povo podia adorar seus deuses e também o Deus vivo.",
+      "a": false,
+      "x": "Ele pediu que deixassem as coisas vãs e se voltassem ao Deus vivo.",
+      "r": "Atos 14:15"
+    },
+    {
+      "t": "Judas 25 diz que a glória pertence ao único Deus, nosso Salvador.",
+      "a": true,
+      "x": "",
+      "r": "Judas 25"
+    }
+  ],
   "who": {
     "names": [
       "Paulo",

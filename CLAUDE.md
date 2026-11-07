@@ -21,8 +21,8 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 **Estado**
 - `S` fica salvo no `localStorage` com a chave `STORE`: `KEY="juvenis-t4-2026"`, com `-web` na versão pública e `-srv` no servidor. Não mude a linha do `KEY`, porque o `build.py` a substitui pelo texto exato.
-- Campos de `S`: `roster` (a turma), `sound`, `goal` (altura da escada), `tv` (Modo TV) e `game`.
-- `game` guarda `{n, phase, live, goal, turn, rot, used{}, players[]}`.
+- Campos de `S`: `roster` (a turma), `sound`, `goal` (altura da escada, padrão 5), `tv` (Modo TV), `game`, `used` (histórico do sorteio por lição: `used[n][kind]`) e `rules` (versão das regras; ao subir para 2, a meta salva de 6+ degraus é reduzida).
+- `game` guarda `{n, phase, live, goal, turn, rot, ending, players[]}`. Cada jogador: `{name, color, pos, shield, hits, miss, bag[], last}`.
 - `V = {page:"home"|"lesson", n, tab}` é a navegação. `T[n]` guarda o estado da apresentação de cada lição: slide, respostas, sorteados e palavras escondidas.
 
 **Renderização**
@@ -35,11 +35,14 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - Formulários usam `data-submit="fn"`.
 
 **Jogo**
-- `sectors(L)` monta a roleta com 10 casas.
+- `sectors(L)` monta a roleta com 10 casas. Acerto vale **+1**; Verso e Ordem valem **+2**. A casa de ajuda (`help`) sobe 1 sem responder e a de problema (`trouble`) faz o jogador perder a vez. Ninguém empurra ninguém.
+- **Roleta equilibrada:** `drawSector(p, SEC)` tira a casa do saco do jogador (`p.bag`, as 10 casas embaralhadas). A cada 10 vezes, todos recebem a mesma mistura. A animação de `spin()` só gira até a casa já sorteada.
+- **Rodadas iguais:** quando alguém chega ao topo, `advanceTurn(g)` marca `g.ending` e a partida só termina quando a vez volta ao primeiro da ordem. `rankOf()` classifica por degrau, depois acertos, depois menos erros. Se houver empate nos três, `gameWin` mostra empate.
 - `openChallenge(sec)` monta o desafio na janela `#sheet`, e `resolve(ok)` sobe ou desce o jogador.
-- `pick(kind, arr)` sorteia **sem repetir** dentro da partida. Os itens usados ficam em `game.used[kind]`. Quando um tipo se esgota, o sorteio recomeça sem repetir o último item.
+- `pick(kind, arr, first)` sorteia **sem repetir** dentro da lição, **inclusive entre partidas** (`S.used[n][kind]`). Os `first` primeiros itens saem antes. Quando um tipo se esgota, o sorteio recomeça sem repetir o último item.
+- Pergunta e V ou F usam `gamePool()`: primeiro as extras `questions_game` (10) e `tf_game` (6) de cada lição, que não aparecem na apresentação, e depois `questions` e `tf`.
 - O desafio "Verso" alterna 5 modos: montar o verso, completar o verso (2 vezes), adivinhar a referência e completar a mensagem central.
-- O desafio "Ordem" usa `orderPool(L)`: as sequências completas e variações com 3 dos 4 fatos.
+- O desafio "Ordem" sorteia primeiro a sequência (`orderSeq`), para alternar entre as duas, e depois uma variação dela com `orderPool(o)`: a completa ou com 3 dos 4 fatos.
 
 **Modo TV**
 - São as regras `[data-tv]` no CSS. Tudo é medido em `rem`, e o `html` tem `font-size: calc(100vh/45)`.
@@ -91,7 +94,8 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_tv_mode.py` | Modo TV em 1920×1080, 960×540 e 1366×768: nada transborda e o foco vai para o lugar certo |
 | `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47 |
 | `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
-| `test_repetition.py` | conta repetições em 30 rodadas. "help" e "trouble" se repetem de propósito, porque são eventos |
+| `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
+| `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
 | `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Só roda com `JUVENIS_URL` definida |
 
 As capturas de tela ficam em `tests/out/`.
@@ -111,7 +115,8 @@ As capturas de tela ficam em `tests/out/`.
 - [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.
 - [ ] Confirmar se o GitHub Pages está ativo (Settings > Pages > Branch `main` / root).
 - [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
-- [ ] Na casa "Pergunta", o jogo usa as mesmas 10 perguntas da apresentação. Se a turma achar repetitivo, crie `questions_game` em cada lição (10 perguntas extras) e use-as em `openChallenge`.
+- [ ] **Revisar as perguntas extras do jogo** (`questions_game` e `tf_game` nas 13 lições). Foram escritas a partir do `data/` e dos textos bíblicos e ainda não foram conferidas com a revista.
+- [ ] Testar com a turma as regras novas do jogo (2026-11) e ver se 5 degraus cabem no tempo da aula.
 - [ ] **Revisar o conteúdo em `data/`:**
   - As lições 1 e 2 estão sem a resposta do desafio da semana.
   - As respostas das lições 3 e 5 a 13 foram reconstruídas a partir dos PDFs e precisam ser conferidas.

@@ -40,6 +40,26 @@
     {"t": "Depois de ver Jesus, os pastores contaram a outros o que o anjo tinha dito.", "a": true, "x": "", "r": "Lucas 2:17"},
     {"t": "Belém é chamada de cidade de Davi.", "a": true, "x": "", "r": "Lucas 2:4, 11"}
   ],
+  "questions_game": [
+    {"q": "Quem governava a Síria na época do primeiro recenseamento?", "o": ["Quirino", "Pôncio Pilatos", "Herodes"], "a": 0, "r": "Lucas 2:2"},
+    {"q": "Em que região ficava Belém, a cidade de Davi?", "o": ["Galileia", "Judeia", "Samaria"], "a": 1, "r": "Lucas 2:4"},
+    {"q": "Segundo Lucas 2:7, Jesus era qual filho de Maria?", "o": ["O segundo", "O terceiro", "O primeiro"], "a": 2, "r": "Lucas 2:7"},
+    {"q": "O que aconteceu enquanto José e Maria estavam em Belém?", "o": ["Chegou a hora de Maria dar à luz", "Os dois foram presos", "Ganharam uma casa grande"], "a": 0, "r": "Lucas 2:6"},
+    {"q": "O anjo anunciou o nascimento do Salvador. Que outro título ele deu ao Bebê?", "o": ["O novo César", "Um grande sacerdote", "Cristo, o Senhor"], "a": 2, "r": "Lucas 2:11"},
+    {"q": "Quem apareceu de repente junto com o anjo, no campo?", "o": ["O rei Herodes", "Uma multidão de anjos", "Os magos do Oriente"], "a": 1, "r": "Lucas 2:13"},
+    {"q": "Quem os pastores encontraram quando chegaram a Belém?", "o": ["Maria, José e o Bebê", "Só o dono da pousada", "Os sacerdotes do templo"], "a": 0, "r": "Lucas 2:16"},
+    {"q": "Segundo o cântico dos anjos, a paz na terra é para quem?", "o": ["Só para os reis", "Só para os sacerdotes", "Para as pessoas a quem Deus quer bem"], "a": 2, "r": "Lucas 2:14"},
+    {"q": "Isaías 40:9 manda quem anuncia boas-novas subir aonde?", "o": ["Ao telhado do templo", "A um monte alto", "A um barco no mar"], "a": 1, "r": "Isaías 40:9"},
+    {"q": "Segundo o anjo, quando o Salvador tinha nascido?", "o": ["Naquele mesmo dia", "Um ano antes", "Ainda ia nascer"], "a": 0, "r": "Lucas 2:11"}
+  ],
+  "tf_game": [
+    {"t": "O decreto de César Augusto valia só para a cidade de Belém.", "a": false, "x": "O decreto mandava registrar todo o império romano.", "r": "Lucas 2:1"},
+    {"t": "No censo, cada pessoa ia se registrar na sua própria cidade.", "a": true, "x": "", "r": "Lucas 2:3"},
+    {"t": "José foi a Belém sozinho, e Maria ficou em Nazaré.", "a": false, "x": "Maria, que estava grávida, foi com ele para se registrar.", "r": "Lucas 2:5"},
+    {"t": "Depois do cântico, os anjos voltaram para o céu.", "a": true, "x": "", "r": "Lucas 2:15"},
+    {"t": "Todos os que ouviram os pastores ficaram admirados com o que eles contaram.", "a": true, "x": "", "r": "Lucas 2:18"},
+    {"t": "Isaías 40:9 diz para anunciar as boas-novas com medo e em voz baixa.", "a": false, "x": "Diz para levantar a voz com força e não ter medo.", "r": "Isaías 40:9"}
+  ],
   "who": {
     "names": ["Anjo", "Multidão de anjos", "Pastores", "Dono da pousada", "Isaías", "José"],
     "items": [

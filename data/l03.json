@@ -40,6 +40,26 @@
     {"t": "Os amigos de Paulo acabaram dizendo: \"Faça-se a vontade do Senhor\".", "a": true, "x": "", "r": "Atos 21:14"},
     {"t": "Segundo 1 Pedro 4:10, Deus deu dons apenas aos pastores e apóstolos.", "a": false, "x": "Deus concedeu um dom a cada um, para servir uns aos outros.", "r": "1 Pedro 4:10"}
   ],
+  "questions_game": [
+    {"q": "Por quais ilhas o navio passou no começo da viagem?", "o": ["Creta e Malta", "Cós e Rodes", "Sicília e Sardenha"], "a": 1, "r": "Atos 21:1"},
+    {"q": "Em Pátara, o que Paulo e seus companheiros fizeram?", "o": ["Pegaram um navio para a Fenícia", "Ficaram presos", "Pregaram no teatro"], "a": 0, "r": "Atos 21:1, 2"},
+    {"q": "Que ilha eles avistaram e deixaram à esquerda, a caminho da Síria?", "o": ["Malta", "Creta", "Chipre"], "a": 2, "r": "Atos 21:3"},
+    {"q": "Depois de Tiro, em que cidade ficaram um dia com os irmãos?", "o": ["Ptolemaida", "Damasco", "Atenas"], "a": 0, "r": "Atos 21:7"},
+    {"q": "De onde veio o profeta Ágabo, que encontrou Paulo em Cesareia?", "o": ["Do Egito", "Da Judeia", "De Roma"], "a": 1, "r": "Atos 21:10"},
+    {"q": "Quem foi com Paulo de Cesareia até Jerusalém?", "o": ["Soldados romanos", "Filipe e suas quatro filhas", "Alguns discípulos de Cesareia"], "a": 2, "r": "Atos 21:15, 16"},
+    {"q": "Segundo Efésios 4:11, 12, para que servem os dons que Deus deu à igreja?", "o": ["Para edificar a igreja", "Para alguns mandarem nos outros", "Para ganhar dinheiro"], "a": 0, "r": "Efésios 4:11, 12"},
+    {"q": "Segundo 1 Coríntios 14:12, que dons devemos procurar acima de tudo?", "o": ["Os que nos deixam famosos", "Os que fazem a igreja crescer", "Os que ninguém mais tem"], "a": 1, "r": "1 Coríntios 14:12"},
+    {"q": "No verso, Pedro fala em fazer bom uso de qual graça de Deus?", "o": ["Da graça só dos pastores", "Da graça escondida", "Da graça múltipla e variada"], "a": 2, "r": "1 Pedro 4:10"},
+    {"q": "Na história, cada cristão que usa seu dom é comparado a quê?", "o": ["Uma pedra no caminho", "Um elo numa corrente", "Uma vela apagada"], "a": 1, "r": "Viagem a Jerusalém (história da lição)"}
+  ],
+  "tf_game": [
+    {"t": "Ao chegar a Tiro, Paulo e seus companheiros procuraram os discípulos da cidade.", "a": true, "x": "", "r": "Atos 21:4"},
+    {"t": "Depois da oração na praia, os discípulos de Tiro embarcaram com Paulo.", "a": false, "x": "Paulo embarcou, e eles voltaram para casa.", "r": "Atos 21:6"},
+    {"t": "Ágabo deu o aviso logo no primeiro dia de Paulo em Cesareia.", "a": false, "x": "Ele chegou quando Paulo já estava lá havia alguns dias.", "r": "Atos 21:10"},
+    {"t": "Ágabo disse que a mensagem do cinto vinha do Espírito Santo.", "a": true, "x": "", "r": "Atos 21:11"},
+    {"t": "Efésios 4:11 diz que todos na igreja recebem exatamente o mesmo dom.", "a": false, "x": "Deus dá dons diferentes: apóstolos, profetas, evangelistas, pastores e mestres.", "r": "Efésios 4:11"},
+    {"t": "A lição ensina que fazemos a obra de Deus quando usamos nossos dons para servir.", "a": true, "x": "", "r": "Viagem a Jerusalém (mensagem central)"}
+  ],
   "who": {
     "names": ["Paulo", "Ágabo", "Discípulos de Tiro", "Amigos de Paulo", "Pedro", "Filipe"],
     "items": [

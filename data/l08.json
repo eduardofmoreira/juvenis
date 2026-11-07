@@ -40,6 +40,26 @@
     {"t": "Habacuque disse que o Senhor Deus é a sua força.", "a": true, "x": "", "r": "Habacuque 3:19"},
     {"t": "A visão mostrou que nenhuma nação poderosa impediria o plano de Deus.", "a": true, "x": "", "r": "Habacuque 3:12, 13"}
   ],
+  "questions_game": [
+    {"q": "Onde Habacuque disse que ficaria esperando a resposta de Deus?", "o": ["No posto de vigia, na muralha", "Dentro do templo", "Numa caverna"], "a": 0, "r": "Habacuque 2:1"},
+    {"q": "Segundo Habacuque 2:3, o que fazer se a visão parecer demorar?", "o": ["Desistir dela", "Contar tudo ao rei", "Esperar, porque ela virá"], "a": 2, "r": "Habacuque 2:3"},
+    {"q": "Como o próprio texto chama o capítulo 3 de Habacuque?", "o": ["Uma oração do profeta", "Uma carta ao rei", "Uma lista de leis"], "a": 0, "r": "Habacuque 3:1"},
+    {"q": "O que Habacuque pede a Deus em 3:2, mesmo na hora da ira?", "o": ["Que destrua Judá", "Que Se lembre da misericórdia", "Que mande o profeta embora"], "a": 1, "r": "Habacuque 3:2"},
+    {"q": "Segundo Habacuque 3:3, do que a Terra ficou cheia?", "o": ["De soldados babilônios", "De gafanhotos", "Do louvor de Deus"], "a": 2, "r": "Habacuque 3:3"},
+    {"q": "Em Habacuque 3:8, Deus aparece montado em quê?", "o": ["Num camelo", "Em cavalos e carros de vitória", "Num trono de ouro"], "a": 1, "r": "Habacuque 3:8"},
+    {"q": "Segundo Habacuque 3:13, para que Deus sai?", "o": ["Para salvar o Seu povo", "Para morar na Babilônia", "Para castigar o profeta"], "a": 0, "r": "Habacuque 3:13"},
+    {"q": "Qual destas árvores aparece no verso para decorar?", "o": ["Palmeira", "Cedro", "Figueira"], "a": 2, "r": "Habacuque 3:17"},
+    {"q": "No fim de Habacuque 3, a canção é entregue a quem?", "o": ["Ao rei de Judá", "Ao mestre de canto", "Aos sacerdotes da Babilônia"], "a": 1, "r": "Habacuque 3:19"},
+    {"q": "Segundo o Salmo 121, de onde vem o nosso socorro?", "o": ["Dos montes", "Do Senhor, que fez o céu e a terra", "Dos exércitos de Judá"], "a": 1, "r": "Salmo 121:1, 2"}
+  ],
+  "tf_game": [
+    {"t": "Ao ouvir a mensagem de Deus, Habacuque disse que seus lábios tremeram.", "a": true, "x": "", "r": "Habacuque 3:16"},
+    {"t": "Deus descreveu o exército babilônico como fraco e lento.", "a": false, "x": "Ele disse que eram terríveis e que seus cavalos eram mais rápidos que leopardos.", "r": "Habacuque 1:7, 8"},
+    {"t": "Segundo Habacuque 2:14, só Judá vai conhecer a glória de Deus.", "a": false, "x": "A Terra inteira se encherá do conhecimento da glória do Senhor, como as águas cobrem o mar.", "r": "Habacuque 2:14"},
+    {"t": "Habacuque 2:20 diz que o Senhor está no Seu santo templo e toda a Terra deve se calar diante Dele.", "a": true, "x": "", "r": "Habacuque 2:20"},
+    {"t": "O Salmo 121 diz que Deus às vezes dorme e não vê o perigo.", "a": false, "x": "O salmo diz que Aquele que guarda Seu povo não dorme nem cochila.", "r": "Salmo 121:3, 4"},
+    {"t": "Moisés e Miriã cantaram a Deus depois que Ele salvou o povo no mar.", "a": true, "x": "", "r": "Êxodo 15:1, 20, 21"}
+  ],
   "who": {
     "names": ["Habacuque", "Deus", "Moisés", "Miriã", "Ellen G. White"],
     "items": [

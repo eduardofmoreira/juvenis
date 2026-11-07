@@ -573,9 +573,15 @@ if (!S || !S.roster) S = {
     on: true
   })),
   sound: true,
-  goal: 6,
-  game: null
+  goal: 5,
+  game: null,
+  rules: 2
 };
+/* Regras de 2026-11 (acerto +1, Verso e Ordem +2): a escada antiga de 6 degraus ficaria longa demais */
+if (S.rules !== 2) {
+  S.rules = 2;
+  if (S.goal >= 6) S.goal = S.goal >= 8 ? 6 : 5;
+}
 /* No servidor a turma vem do banco: {id, name, on, photo, visitor}. Som, Modo TV e jogo continuam no aparelho. */
 if (BOOT) S.roster = BOOT.roster || [];
 function save() {
@@ -1110,7 +1116,7 @@ function sectors(L) {
   }, who ? {
     k: "who",
     label: "Quem disse?",
-    pts: 2,
+    pts: 1,
     col: "#5fc8ef",
     time: 25
   } : {
@@ -1128,19 +1134,19 @@ function sectors(L) {
   }, {
     k: "word",
     label: "Palavra",
-    pts: 2,
+    pts: 1,
     col: "#8de07a",
     time: 45
   }, {
     k: "verse",
     label: "Verso",
-    pts: 3,
+    pts: 2,
     col: "#ffd75e",
     time: 60
   }, {
     k: "help",
     label: cut(L.theme.help),
-    pts: 2,
+    pts: 1,
     col: "#7d9cff",
     time: 0
   }, {
@@ -1152,13 +1158,13 @@ function sectors(L) {
   }, {
     k: "order",
     label: "Ordem",
-    pts: 3,
+    pts: 2,
     col: "#c99bff",
     time: 45
   }, {
     k: "report",
     label: "Repórter",
-    pts: 2,
+    pts: 1,
     col: "#ff9466",
     time: 30
   }, {
@@ -1182,12 +1188,12 @@ function gameSetup(L, z) {
     resume = g && g.n === L.n && g.live,
     SEC = sectors(L);
   z.innerHTML = `<section class="panel"><span class="eyebrow">Jogo da lição ${L.n}</span><h2 style="color:var(--lc)">A Grande Subida</h2>
-    <p class="body">Cada juvenil é uma peça na escada. Gire a roleta, vença o desafio e suba. Quem chegar primeiro ao topo vence.</p>
-    <div class="rules"><div><b>Gire a roleta</b><span>Ela escolhe o desafio da vez.</span></div><div><b>Acertou, sobe</b><span>De 1 a 3 degraus, conforme o desafio.</span></div><div><b>Errou, desce 1</b><span>Mas só se já tiver saído do chão.</span></div><div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div></div>
+    <p class="body">Cada juvenil é uma peça na escada. Gire a roleta, vença o desafio e suba. Quando alguém chega ao topo, a rodada vai até o fim para todos jogarem as mesmas vezes. Vence quem estiver mais alto e, no empate, quem acertou mais.</p>
+    <div class="rules"><div><b>Gire a roleta</b><span>Todos recebem a mesma mistura de desafios.</span></div><div><b>Acertou, sobe</b><span>1 degrau, ou 2 no Verso e na Ordem.</span></div><div><b>Errou, desce 1</b><span>Mas só se já tiver saído do chão.</span></div><div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div></div>
     <div class="chips">${SEC.filter((s, i, a) => a.findIndex(x => x.label === s.label) === i).map(s => `<span class="chip" style="--c:${s.col}">${esc(s.label)}${s.pts ? " +" + s.pts : ""}</span>`).join("")}</div>
-    <p class="foot"><b>${esc(L.theme.help)}:</b> ${esc(L.theme.helpText)} Sobe 2 sem responder. · <b>${esc(L.theme.trouble)}</b> ${esc(L.theme.troubleText)} Você escolhe quem desce 1.</p></section>
+    <p class="foot"><b>${esc(L.theme.help)}:</b> ${esc(L.theme.helpText)} Sobe 1 sem responder. · <b>${esc(L.theme.trouble)}</b> ${esc(L.theme.troubleText)} Perde a vez.</p></section>
   <section class="panel"><span class="eyebrow">Quem vai jogar? Toque em quem faltou</span>${turmaChips()}</section>
-  <section class="panel"><span class="eyebrow">Altura da escada</span><div class="seg">${[4, 6, 8, 10].map(n => `<button class="${S.goal === n ? "on" : ""}" ${act("setGoal", n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores, 6 degraus dá cerca de 25 a 30 minutos.</span></section>
+  <section class="panel"><span class="eyebrow">Altura da escada</span><div class="seg">${[3, 4, 5, 6].map(n => `<button class="${S.goal === n ? "on" : ""}" ${act("setGoal", n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores: 4 degraus, cerca de 30 minutos; 5 degraus, cerca de 40. Quanto mais alta a escada, mais perguntas e mais vence quem acerta mais.</span></section>
   <div class="row">${resume ? `<button class="btn big lc" ${act("resumeGame")}>Voltar para a partida</button>` : ""}<button class="btn big ${resume ? "alt" : "lc"}" ${act("startGame")} ${on < 1 ? "disabled" : ""}>${resume ? "Começar nova partida" : "Começar a subida"}</button></div>`;
 }
 function setGoal(n) {
@@ -1204,17 +1210,25 @@ function startGame() {
     goal: S.goal,
     turn: 0,
     rot: 0,
-    used: {},
+    ending: false,
     players: P.map(n => ({
       name: n,
       color: colorOf(n),
       pos: 0,
       shield: true,
-      hits: 0
+      hits: 0,
+      miss: 0
     }))
   };
   save();
   render();
+}
+/* Classificação: degrau mais alto, depois mais acertos, depois menos erros */
+function rankOf(P) {
+  return P.slice().sort((a, b) => b.pos - a.pos || b.hits - a.hits || (a.miss || 0) - (b.miss || 0));
+}
+function sameRank(a, b) {
+  return a.pos === b.pos && a.hits === b.hits && (a.miss || 0) === (b.miss || 0);
 }
 function resumeGame() {
   G().phase = "board";
@@ -1257,12 +1271,12 @@ function gameBoard(L, z) {
   for (var i = 0; i < n; i++) {
     _loop(i);
   }
-  var rank = [...P].sort((a, b) => b.pos - a.pos || b.hits - a.hits);
+  var rank = rankOf(P);
   var tools = `<div class="row gtools" style="justify-content:flex-end"><button class="ghost" ${act("toSetup")}>Jogadores e regras</button><button class="ghost" ${act("toggleSound")}>Som ${S.sound ? "ligado" : "desligado"}</button><button class="ghost" id="endb" ${act("askEnd")}>Encerrar jogo</button></div>`;
   z.innerHTML = `${S.tv ? "" : tools}
   <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur, L, g, tools)}
-    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length > 10 ? "many huge" : P.length > 6 ? "many" : ""}">${rank.map(p => `<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}${p.shield ? `<span class="badge">Passaporte</span>` : ""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
+    <div class="panel score"><span class="eyebrow">${g.ending ? "Última rodada: alguém chegou ao topo" : `Placar · meta ${g.goal} degraus`}</span><ol class="${P.length > 10 ? "many huge" : P.length > 6 ? "many" : ""}">${rank.map(p => `<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}${p.shield ? `<span class="badge">Passaporte</span>` : ""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view = "board";
   if (S.tv && modal.hidden) {
     var b = document.getElementById("spin");
@@ -1275,7 +1289,7 @@ function turnPanel(cur, L, g, tools) {
   var eb = `<span class="eyebrow">Vez de</span><div class="who" style="--c:${cur.color}">${esc(cur.name)}</div>`;
   var wh = `<div class="wheel-wrap"><div class="pointer"></div>${wheelSVG(sectors(L), g.rot)}</div>`;
   var sb = `<button class="btn big lc" id="spin" ${act("spin")}>Girar a roleta</button>`;
-  var lg = `<div class="legend"><span style="--c:#7d9cff"><i></i>${esc(L.theme.help)}: sobe 2</span><span style="--c:#ff6b5b"><i></i>${esc(L.theme.trouble)} você empurra alguém</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>`;
+  var lg = `<div class="legend"><span style="--c:#7d9cff"><i></i>${esc(L.theme.help)}: sobe 1</span><span style="--c:#ff6b5b"><i></i>${esc(L.theme.trouble)} perde a vez</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>`;
   return S.tv ? `<div class="panel turn"><div class="turnL">${eb}${sb}${lg}${tools}</div>${wh}</div>` : `<div class="panel turn">${eb}${wh}${sb}${lg}</div>`;
 }
 function toggleSound() {
@@ -1313,7 +1327,7 @@ function spin() {
   var g = G(),
     SEC = sectors(byN(g.n)),
     A = 360 / SEC.length,
-    i = Math.floor(Math.random() * SEC.length);
+    i = drawSector(g.players[g.turn], SEC);
   var target = (360 - (i * A + A / 2) + 360) % 360,
     curr = (g.rot % 360 + 360) % 360;
   g.rot += 360 * 5 + (target - curr + 360) % 360 + (Math.random() * (A - 10) - (A - 10) / 2);
@@ -1340,37 +1354,68 @@ function spin() {
     openChallenge(SEC[i]);
   }, dur + 250);
 }
-/* Sorteia um item ainda não usado nesta partida. Quando todos já saíram, recomeça o baralho
-   sem repetir o último que apareceu. */
-function pick(kind, arr) {
-  var g = G();
-  g.used = g.used || {};
-  var u = g.used[kind] || (g.used[kind] = []);
-  var avoid = -1;
-  u = u.filter(i => i < arr.length);
-  g.used[kind] = u;
+/* Roleta equilibrada: cada jogador tira as casas de um "saco" próprio com as 10 casas embaralhadas.
+   A cada 10 vezes, todos recebem a mesma mistura de desafios. Ao reabastecer, a primeira casa
+   nunca é do mesmo tipo da última que saiu. */
+function drawSector(p, SEC) {
+  if (!p.bag || !p.bag.length || p.bag.some(i => i >= SEC.length)) {
+    var b = shuffle(SEC.map((_, i) => i));
+    var lastK = p.last !== undefined && SEC[p.last] ? SEC[p.last].k : null;
+    if (lastK && SEC[b[0]].k === lastK) {
+      var j = b.findIndex(i => SEC[i].k !== lastK);
+      if (j > 0) {
+        var x = b[0];
+        b[0] = b[j];
+        b[j] = x;
+      }
+    }
+    p.bag = b;
+  }
+  var i = p.bag.shift();
+  p.last = i;
+  return i;
+}
+/* Sorteia um item ainda não usado nesta lição. O histórico fica em S.used[n] e vale entre partidas,
+   então "Jogar de novo" continua o baralho. Os `first` primeiros itens da lista saem antes dos outros.
+   Quando todos já saíram, recomeça sem repetir o último que apareceu. */
+function pick(kind, arr, first) {
+  S.used = S.used || {};
+  var n = G().n,
+    H = S.used[n] || (S.used[n] = {});
+  var u = (H[kind] || []).filter(i => i < arr.length),
+    avoid = -1;
   if (u.length >= arr.length) {
     avoid = u[u.length - 1];
-    u = g.used[kind] = [];
+    u = [];
   }
+  H[kind] = u;
   var free = [];
   for (var _i = 0; _i < arr.length; _i++) if (u.indexOf(_i) < 0 && _i !== avoid) free.push(_i);
   if (!free.length) free = [0];
+  if (first) {
+    var pri = free.filter(i => i < first);
+    if (pri.length) free = pri;
+  }
   var i = free[Math.floor(Math.random() * free.length)];
   u.push(i);
   return arr[i];
 }
-/* Ordem dos fatos: além das sequências completas, gera variações com 3 dos 4 fatos */
-function orderPool(L) {
-  var out = [];
-  L.order.forEach(o => {
-    out.push(o);
-    if (o.e.length >= 4) o.e.forEach((_, skip) => out.push({
-      t: o.t,
-      r: o.r,
-      e: o.e.filter((_, i) => i !== skip)
-    }));
-  });
+/* Perguntas e V ou F do jogo: as extras (questions_game, tf_game) vêm antes das da apresentação */
+function gamePool(L, extra, base) {
+  var x = L[extra] || [];
+  return {
+    arr: x.concat(L[base]),
+    first: x.length
+  };
+}
+/* Ordem dos fatos: a sequência completa e as variações com 3 dos 4 fatos */
+function orderPool(o) {
+  var out = [o];
+  if (o.e.length >= 4) o.e.forEach((_, skip) => out.push({
+    t: o.t,
+    r: o.r,
+    e: o.e.filter((_, i) => i !== skip)
+  }));
   return out;
 }
 /* Lacuna: esconde uma palavra (4+ letras) do texto e oferece 4 opções */
@@ -1414,7 +1459,8 @@ function openChallenge(sec) {
   var body = "";
   var k = sec.k;
   if (k === "q") {
-    var it = pick("q", L.questions);
+    var qp = gamePool(L, "questions_game", "questions"),
+      it = pick("q", qp.arr, qp.first);
     var ord = shuffle(it.o.map((x, i) => ({
       x,
       i
@@ -1430,7 +1476,8 @@ function openChallenge(sec) {
     C.ref = _it.r;
     body = `<p class="muted" style="font-weight:800">Quem disse esta frase?</p><p class="quote">“${esc(_it.t)}”</p><div class="opts names">${_ord.map((o, i) => `<button class="opt" ${act("choose", i)}>${esc(o)}</button>`).join("")}</div>`;
   } else if (k === "tf") {
-    var _it2 = pick("tf", L.tf);
+    var tp = gamePool(L, "tf_game", "tf"),
+      _it2 = pick("tf", tp.arr, tp.first);
     C.ans = _it2.a ? 0 : 1;
     C.ref = _it2.r;
     C.extra = _it2.x;
@@ -1465,7 +1512,8 @@ function openChallenge(sec) {
       body = `<p class="prompt">${isMsg ? "Complete a mensagem central:" : "Complete o verso para decorar:"}</p><p class="quote">“${esc(_g.shown)}”</p><div class="opts names">${_g.opts.map((o, i) => `<button class="opt" ${act("choose", i)}>${esc(o)}</button>`).join("")}</div>`;
     }
   } else if (k === "order") {
-    var _it4 = pick("order", orderPool(L));
+    var si = L.order.indexOf(pick("orderSeq", L.order)),
+      _it4 = pick("order" + si, orderPool(L.order[si]));
     C.ev = _it4.e;
     C.mix = shuffle(_it4.e.map((_, i) => i));
     C.sel = [];
@@ -1483,18 +1531,13 @@ function openChallenge(sec) {
     body = `<p class="muted" style="font-weight:800">Missão repórter: fale por até 30 segundos</p><p class="quote">${esc(_it5.t)}</p><div id="vote"><div class="row"><button class="btn lc" ${act("showVote")}>Terminei</button></div></div>`;
   } else if (k === "help") {
     var b = p.pos;
-    p.pos = Math.min(g.goal, p.pos + 2);
+    p.pos = Math.min(g.goal, p.pos + sec.pts);
     sGood();
-    body = `<div class="res ok">${esc(L.theme.helpText)} ${esc(p.name)} sobe ${p.pos - b} degrau${p.pos - b === 1 ? "" : "s"} sem responder.</div>${contBtn()}`;
+    body = `<div class="res ok">${esc(L.theme.helpText)} ${esc(p.name)} ${p.pos > b ? "sobe 1 degrau sem responder." : "já está no topo."}${topNote(p, b)}</div>${contBtn()}`;
     save();
   } else if (k === "trouble") {
-    var _others = g.players.map((o, i) => ({
-      o,
-      i
-    })).filter(x => x.i !== g.turn && x.o.pos > 0);
     sBad();
-    body = `<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)}, escolha quem vai descer 1 degrau.</div>
-    ${_others.length ? `<div class="opts">${_others.map(x => `<button class="opt" ${act("push", x.i)}><span class="tok" style="--c:${x.o.color}">${tokIn(x.o.name)}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>` : `<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`;
+    body = `<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)} perde a vez e fica no degrau ${p.pos}.</div>${contBtn()}`;
   }
   sheet.innerHTML = head(sec) + body + `<div id="result"></div>`;
   if (k === "word") drawWord();
@@ -1689,8 +1732,9 @@ function resolve(ok, why, note) {
     p.hits++;
     sGood();
     burst(40);
-    r.innerHTML = `<div class="res ok">Acertou! ${esc(p.name)} sobe ${p.pos - b} degrau${p.pos - b === 1 ? "" : "s"}.${small}</div>${contBtn()}`;
+    r.innerHTML = `<div class="res ok">Acertou! ${esc(p.name)} ${p.pos > b ? `sobe ${p.pos - b} degrau${p.pos - b === 1 ? "" : "s"}.` : "continua no topo."}${topNote(p, b)}${small}</div>${contBtn()}`;
   } else {
+    p.miss = (p.miss || 0) + 1;
     sBad();
     var lead = why ? why + " " : "Errou! ";
     if (p.pos === 0) r.innerHTML = `<div class="res bad">${lead}Como ${esc(p.name)} ainda está no chão, não tem para onde descer.${small}</div>${contBtn()}`;else if (p.shield) r.innerHTML = `<div class="res bad">${lead}${esc(p.name)} vai descer 1 degrau.${small}</div><div class="row"><button class="btn big lc" ${act("useShield")}>“Sou cidadão do céu!” (usar passaporte)</button><button class="btn alt" ${act("fall")}>Descer 1 degrau</button></div>`;else {
@@ -1717,27 +1761,34 @@ function fall() {
   document.getElementById("result").innerHTML = `<div class="res bad">${esc(p.name)} desceu 1 degrau e guardou o passaporte para depois.</div>${contBtn()}`;
   save();
 }
-function push(i) {
-  var o = G().players[i];
-  o.pos = Math.max(0, o.pos - 1);
-  sBad();
-  sheet.querySelectorAll(".opt").forEach(b => b.disabled = true);
-  document.getElementById("result").innerHTML = `<div class="res bad">${esc(o.name)} desceu para o degrau ${o.pos}.</div>${contBtn()}`;
-  save();
+/* Aviso de quem acabou de chegar ao topo: a rodada continua até todos jogarem as mesmas vezes */
+function topNote(p, before) {
+  var g = G();
+  if (p.pos < g.goal || before >= g.goal) return "";
+  var left = g.players.length - 1 - g.turn;
+  return left > 0 ? ` Chegou ao topo! ${left === 1 ? "Falta 1 jogador" : "Faltam " + left + " jogadores"} para fechar a rodada.` : " Chegou ao topo!";
+}
+/* Quando alguém chega ao topo, a rodada vai até o último jogador da ordem: todos jogam as mesmas vezes */
+function advanceTurn(g) {
+  if (!g.ending && g.players.some(p => p.pos >= g.goal)) g.ending = true;
+  g.turn = (g.turn + 1) % g.players.length;
+  if (g.ending && g.turn === 0) {
+    g.live = false;
+    g.phase = "win";
+    return true;
+  }
+  return false;
 }
 function nextTurn() {
   stopTimer();
   modal.hidden = true;
   C = null;
   var g = G();
-  if (g.players.some(p => p.pos >= g.goal)) {
-    g.live = false;
-    g.phase = "win";
+  if (advanceTurn(g)) {
     save();
     render();
     return;
   }
-  g.turn = (g.turn + 1) % g.players.length;
   save();
   render();
   var s = document.querySelector(".stairs-wrap");
@@ -1748,12 +1799,18 @@ function nextTurn() {
 }
 function gameWin(L, z) {
   var g = G(),
-    rank = [...g.players].sort((a, b) => b.pos - a.pos || b.hits - a.hits),
+    rank = rankOf(g.players),
     w = rank[0],
-    top = w && w.pos >= g.goal;
-  z.innerHTML = `<section class="panel win"><span class="eyebrow">${top ? "Chegou ao topo" : "Fim de jogo"}</span><h1 style="color:${w ? w.color : "var(--lc)"}">${w ? esc(w.name) : "—"}</h1>
-    <p class="lead">${top ? "Venceu a subida!" : "Quem estava mais alto na escada quando o jogo terminou."} Lembrem a mensagem desta semana: ${esc(L.msg)}</p>
-    <div class="podium score"><ol>${rank.map((p, i) => `<li><div class="tok" style="--c:${p.color}">${i + 1}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
+    top = w && w.pos >= g.goal,
+    tie = w ? rank.filter(p => sameRank(p, w)) : [];
+  var place = [];
+  rank.forEach((p, i) => place.push(i && sameRank(p, rank[i - 1]) ? place[i - 1] : i + 1));
+  var many = tie.length > 1,
+    names = many ? tie.map(p => p.name).join(" e ") : w ? w.name : "—";
+  var lead = many ? "Empate! Mesmo degrau e o mesmo número de acertos." : top ? "Venceu a subida!" : "Quem estava mais alto na escada quando o jogo terminou.";
+  z.innerHTML = `<section class="panel win"><span class="eyebrow">${many ? "Empate no topo" : top ? "Chegou ao topo" : "Fim de jogo"}</span><h1 style="color:${w && !many ? w.color : "var(--lc)"}">${esc(names)}</h1>
+    <p class="lead">${lead} Lembrem a mensagem desta semana: ${esc(L.msg)}</p>
+    <div class="podium score"><ol>${rank.map((p, i) => `<li><div class="tok" style="--c:${p.color}">${place[i]}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"} · ${p.miss || 0} erro${(p.miss || 0) === 1 ? "" : "s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
     <div class="row" style="justify-content:center"><button class="btn big lc" ${act("startGame")}>Jogar de novo</button><button class="btn alt" ${act("toSetup")}>Mudar jogadores</button></div></section>`;
   if (top && !g.celebrated) {
     g.celebrated = true;

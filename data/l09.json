@@ -40,6 +40,26 @@
     {"t": "Isabel era esposa do sacerdote Simeão.", "a": false, "x": "Isabel era esposa de Zacarias.", "r": "Lucas 1:40"},
     {"t": "Isabel disse que Maria foi abençoada por ter acreditado.", "a": true, "x": "", "r": "Lucas 1:45"}
   ],
+  "questions_game": [
+    {"q": "Nazaré, a cidade de Maria, ficava em qual região?", "o": ["Samaria", "Egito", "Galileia"], "a": 2, "r": "Lucas 1:26"},
+    {"q": "Segundo o anjo, como Jesus seria chamado?", "o": ["Filho de José", "Filho do Altíssimo", "Rei de Nazaré"], "a": 1, "r": "Lucas 1:32"},
+    {"q": "Antes de ficar grávida, como diziam que Isabel era?", "o": ["Estéril", "Profetisa", "Rainha"], "a": 0, "r": "Lucas 1:36"},
+    {"q": "Como Maria foi visitar Isabel?", "o": ["Bem devagar, sem pressa", "Só depois que Jesus nasceu", "Com pressa"], "a": 2, "r": "Lucas 1:39"},
+    {"q": "O que aconteceu com Isabel quando ouviu a saudação de Maria?", "o": ["Ficou cheia do Espírito Santo", "Desmaiou de susto", "Pediu que Maria fosse embora"], "a": 0, "r": "Lucas 1:41"},
+    {"q": "Como Isabel chamou Maria ao recebê-la?", "o": ["Minha serva", "A mãe do meu Senhor", "A rainha de Nazaré"], "a": 1, "r": "Lucas 1:43"},
+    {"q": "No cântico, como Maria chama Deus?", "o": ["Meu juiz severo", "Rei de Jerusalém", "Deus, meu Salvador"], "a": 2, "r": "Lucas 1:47"},
+    {"q": "Segundo o cântico de Maria, o que Deus faz com os famintos?", "o": ["Enche-os de coisas boas", "Manda-os embora vazios", "Esquece-se deles"], "a": 0, "r": "Lucas 1:53"},
+    {"q": "No cântico, Maria lembra a promessa que Deus fez a quem?", "o": ["Noé", "Abraão", "Salomão"], "a": 1, "r": "Lucas 1:55"},
+    {"q": "Segundo 1 João 4:19, por que nós amamos?", "o": ["Porque Ele nos amou primeiro", "Porque somos fortes", "Porque é uma obrigação"], "a": 0, "r": "1 João 4:19"}
+  ],
+  "tf_game": [
+    {"t": "José, o noivo de Maria, era descendente do rei Saul.", "a": false, "x": "José era da família do rei Davi.", "r": "Lucas 1:27"},
+    {"t": "Maria disse que todas as gerações a chamariam de bem-aventurada.", "a": true, "x": "", "r": "Lucas 1:48"},
+    {"t": "Maria disse que Deus fez grandes coisas por ela.", "a": true, "x": "", "r": "Lucas 1:49"},
+    {"t": "No cântico, Maria diz que Deus exalta os orgulhosos e derruba os humildes.", "a": false, "x": "É o contrário: Ele derruba os poderosos e exalta os humildes.", "r": "Lucas 1:51, 52"},
+    {"t": "Maria cantou que a misericórdia de Deus passa de geração em geração.", "a": true, "x": "", "r": "Lucas 1:50"},
+    {"t": "Isabel ficou com ciúmes quando soube que Maria seria a mãe de Jesus.", "a": false, "x": "Ela recebeu Maria com muita alegria e a chamou de bendita.", "r": "Lucas 1:42-45"}
+  ],
   "who": {
     "names": ["Maria", "Gabriel", "Isabel", "José", "Zacarias"],
     "items": [

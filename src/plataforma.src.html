@@ -449,7 +449,9 @@ function chunks(text){const w=text.replace(/[“”"]/g,"").trim().split(/\s+/);
 const KEY="juvenis-t4-2026";
 const STORE=BOOT?KEY+"-srv":KEY;
 let S;try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
-if(!S||!S.roster)S={roster:START.map(n=>({name:n,on:true})),sound:true,goal:6,game:null};
+if(!S||!S.roster)S={roster:START.map(n=>({name:n,on:true})),sound:true,goal:5,game:null,rules:2};
+/* Regras de 2026-11 (acerto +1, Verso e Ordem +2): a escada antiga de 6 degraus ficaria longa demais */
+if(S.rules!==2){S.rules=2;if(S.goal>=6)S.goal=S.goal>=8?6:5}
 /* No servidor a turma vem do banco: {id, name, on, photo, visitor}. Som, Modo TV e jogo continuam no aparelho. */
 if(BOOT)S.roster=BOOT.roster||[];
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
@@ -630,14 +632,14 @@ function remix(){const st=t(V.n);const s=deck(byN(V.n))[st.slide];st.mix[st.slid
 /* ---------- jogo ---------- */
 function sectors(L){const who=L.who&&L.who.items&&L.who.items.length>=4;const cut=s=>s.length>15?s.slice(0,14)+"…":s;return[
  {k:"q",label:"Pergunta",pts:1,col:"#ffb347",time:25},
- who?{k:"who",label:"Quem disse?",pts:2,col:"#5fc8ef",time:25}:{k:"tf",label:"V ou F",pts:1,col:"#5fc8ef",time:15},
+ who?{k:"who",label:"Quem disse?",pts:1,col:"#5fc8ef",time:25}:{k:"tf",label:"V ou F",pts:1,col:"#5fc8ef",time:15},
  {k:"tf",label:"V ou F",pts:1,col:"#d8b27a",time:15},
- {k:"word",label:"Palavra",pts:2,col:"#8de07a",time:45},
- {k:"verse",label:"Verso",pts:3,col:"#ffd75e",time:60},
- {k:"help",label:cut(L.theme.help),pts:2,col:"#7d9cff",time:0},
+ {k:"word",label:"Palavra",pts:1,col:"#8de07a",time:45},
+ {k:"verse",label:"Verso",pts:2,col:"#ffd75e",time:60},
+ {k:"help",label:cut(L.theme.help),pts:1,col:"#7d9cff",time:0},
  {k:"q",label:"Pergunta",pts:1,col:"#ffb347",time:25},
- {k:"order",label:"Ordem",pts:3,col:"#c99bff",time:45},
- {k:"report",label:"Repórter",pts:2,col:"#ff9466",time:30},
+ {k:"order",label:"Ordem",pts:2,col:"#c99bff",time:45},
+ {k:"report",label:"Repórter",pts:1,col:"#ff9466",time:30},
  {k:"trouble",label:cut(L.theme.trouble),pts:0,col:"#ff6b5b",time:0}]}
 const G=()=>S.game;
 function tabJogo(L,z){const g=G();
@@ -646,15 +648,18 @@ function tabJogo(L,z){const g=G();
   gameBoard(L,z)}
 function gameSetup(L,z){const g=G(),on=present().length,resume=g&&g.n===L.n&&g.live,SEC=sectors(L);
   z.innerHTML=`<section class="panel"><span class="eyebrow">Jogo da lição ${L.n}</span><h2 style="color:var(--lc)">A Grande Subida</h2>
-    <p class="body">Cada juvenil é uma peça na escada. Gire a roleta, vença o desafio e suba. Quem chegar primeiro ao topo vence.</p>
-    <div class="rules"><div><b>Gire a roleta</b><span>Ela escolhe o desafio da vez.</span></div><div><b>Acertou, sobe</b><span>De 1 a 3 degraus, conforme o desafio.</span></div><div><b>Errou, desce 1</b><span>Mas só se já tiver saído do chão.</span></div><div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div></div>
+    <p class="body">Cada juvenil é uma peça na escada. Gire a roleta, vença o desafio e suba. Quando alguém chega ao topo, a rodada vai até o fim para todos jogarem as mesmas vezes. Vence quem estiver mais alto e, no empate, quem acertou mais.</p>
+    <div class="rules"><div><b>Gire a roleta</b><span>Todos recebem a mesma mistura de desafios.</span></div><div><b>Acertou, sobe</b><span>1 degrau, ou 2 no Verso e na Ordem.</span></div><div><b>Errou, desce 1</b><span>Mas só se já tiver saído do chão.</span></div><div><b>Passaporte do céu</b><span>Uma vez por jogo, grite “Sou cidadão do céu!” e não desça (Filipenses 3:20).</span></div></div>
     <div class="chips">${SEC.filter((s,i,a)=>a.findIndex(x=>x.label===s.label)===i).map(s=>`<span class="chip" style="--c:${s.col}">${esc(s.label)}${s.pts?" +"+s.pts:""}</span>`).join("")}</div>
-    <p class="foot"><b>${esc(L.theme.help)}:</b> ${esc(L.theme.helpText)} Sobe 2 sem responder. · <b>${esc(L.theme.trouble)}</b> ${esc(L.theme.troubleText)} Você escolhe quem desce 1.</p></section>
+    <p class="foot"><b>${esc(L.theme.help)}:</b> ${esc(L.theme.helpText)} Sobe 1 sem responder. · <b>${esc(L.theme.trouble)}</b> ${esc(L.theme.troubleText)} Perde a vez.</p></section>
   <section class="panel"><span class="eyebrow">Quem vai jogar? Toque em quem faltou</span>${turmaChips()}</section>
-  <section class="panel"><span class="eyebrow">Altura da escada</span><div class="seg">${[4,6,8,10].map(n=>`<button class="${S.goal===n?"on":""}" ${act("setGoal",n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores, 6 degraus dá cerca de 25 a 30 minutos.</span></section>
+  <section class="panel"><span class="eyebrow">Altura da escada</span><div class="seg">${[3,4,5,6].map(n=>`<button class="${S.goal===n?"on":""}" ${act("setGoal",n)}>${n}</button>`).join("")}</div><span class="muted">Com 6 jogadores: 4 degraus, cerca de 30 minutos; 5 degraus, cerca de 40. Quanto mais alta a escada, mais perguntas e mais vence quem acerta mais.</span></section>
   <div class="row">${resume?`<button class="btn big lc" ${act("resumeGame")}>Voltar para a partida</button>`:""}<button class="btn big ${resume?"alt":"lc"}" ${act("startGame")} ${on<1?"disabled":""}>${resume?"Começar nova partida":"Começar a subida"}</button></div>`}
 function setGoal(n){S.goal=n;save();render()}
-function startGame(){const P=shuffle(present());S.game={n:V.n,phase:"board",live:true,goal:S.goal,turn:0,rot:0,used:{},players:P.map(n=>({name:n,color:colorOf(n),pos:0,shield:true,hits:0}))};save();render()}
+function startGame(){const P=shuffle(present());S.game={n:V.n,phase:"board",live:true,goal:S.goal,turn:0,rot:0,ending:false,players:P.map(n=>({name:n,color:colorOf(n),pos:0,shield:true,hits:0,miss:0}))};save();render()}
+/* Classificação: degrau mais alto, depois mais acertos, depois menos erros */
+function rankOf(P){return P.slice().sort((a,b)=>b.pos-a.pos||b.hits-a.hits||(a.miss||0)-(b.miss||0))}
+function sameRank(a,b){return a.pos===b.pos&&a.hits===b.hits&&(a.miss||0)===(b.miss||0)}
 function resumeGame(){G().phase="board";save();render()}
 function toSetup(){G().phase="setup";save();render()}
 function wheelSVG(SEC,rot){const R=96,c=100,A=360/SEC.length;let g="";
@@ -666,41 +671,55 @@ function wheelSVG(SEC,rot){const R=96,c=100,A=360/SEC.length;let g="";
 function gameBoard(L,z){const g=G(),P=g.players,cur=P[g.turn],n=g.goal+1;let cols="";
   for(let i=0;i<n;i++){const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);
     cols+=`<div class="col">${i===g.goal?`<div class="flag">Topo</div>`:""}<div class="toks">${here.map(o=>`<div class="tok ${o.k===g.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i===g.goal?"goal":""}" style="height:${S.tv?`calc(2rem + ${(i/g.goal*11).toFixed(2)}vh)`:`${Math.round(22+i/g.goal*150)}px`}">${i===0?"Chão":i}</div></div>`}
-  const rank=[...P].sort((a,b)=>b.pos-a.pos||b.hits-a.hits);
+  const rank=rankOf(P);
   const tools=`<div class="row gtools" style="justify-content:flex-end"><button class="ghost" ${act("toSetup")}>Jogadores e regras</button><button class="ghost" ${act("toggleSound")}>Som ${S.sound?"ligado":"desligado"}</button><button class="ghost" id="endb" ${act("askEnd")}>Encerrar jogo</button></div>`;
   z.innerHTML=`${S.tv?"":tools}
   <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur,L,g,tools)}
-    <div class="panel score"><span class="eyebrow">Placar · meta ${g.goal} degraus</span><ol class="${P.length>10?"many huge":P.length>6?"many":""}">${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}${p.shield?`<span class="badge">Passaporte</span>`:""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
+    <div class="panel score"><span class="eyebrow">${g.ending?"Última rodada: alguém chegou ao topo":`Placar · meta ${g.goal} degraus`}</span><ol class="${P.length>10?"many huge":P.length>6?"many":""}">${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}${p.shield?`<span class="badge">Passaporte</span>`:""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view="board";
   if(S.tv&&modal.hidden){const b=document.getElementById("spin");if(b)b.focus({preventScroll:true})}}
 function turnPanel(cur,L,g,tools){
   const eb=`<span class="eyebrow">Vez de</span><div class="who" style="--c:${cur.color}">${esc(cur.name)}</div>`;
   const wh=`<div class="wheel-wrap"><div class="pointer"></div>${wheelSVG(sectors(L),g.rot)}</div>`;
   const sb=`<button class="btn big lc" id="spin" ${act("spin")}>Girar a roleta</button>`;
-  const lg=`<div class="legend"><span style="--c:#7d9cff"><i></i>${esc(L.theme.help)}: sobe 2</span><span style="--c:#ff6b5b"><i></i>${esc(L.theme.trouble)} você empurra alguém</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>`;
+  const lg=`<div class="legend"><span style="--c:#7d9cff"><i></i>${esc(L.theme.help)}: sobe 1</span><span style="--c:#ff6b5b"><i></i>${esc(L.theme.trouble)} perde a vez</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>`;
   return S.tv?`<div class="panel turn"><div class="turnL">${eb}${sb}${lg}${tools}</div>${wh}</div>`:`<div class="panel turn">${eb}${wh}${sb}${lg}</div>`}
 function toggleSound(){S.sound=!S.sound;save();render()}
 let endArm=false;
 function askEnd(){const b=document.getElementById("endb");if(!endArm){endArm=true;b.textContent="Toque de novo para encerrar";b.style.color="var(--bad)";setTimeout(()=>{endArm=false;if(b.isConnected){b.textContent="Encerrar jogo";b.style.color=""}},3000);return}endArm=false;G().live=false;G().phase="win";save();render()}
 let spinning=false;
 function spin(){if(spinning)return;spinning=true;document.getElementById("spin").disabled=true;
-  const g=G(),SEC=sectors(byN(g.n)),A=360/SEC.length,i=Math.floor(Math.random()*SEC.length);
+  const g=G(),SEC=sectors(byN(g.n)),A=360/SEC.length,i=drawSector(g.players[g.turn],SEC);
   const target=(360-(i*A+A/2)+360)%360,curr=((g.rot%360)+360)%360;g.rot+=360*5+((target-curr+360)%360)+(Math.random()*(A-10)-(A-10)/2);
   const w=document.getElementById("wheel"),dur=RM?400:3400;w.style.transition=`transform ${dur}ms cubic-bezier(.15,.7,.15,1)`;
   requestAnimationFrame(()=>{w.style.transform=`rotate(${g.rot}deg)`});
   if(!RM){let tt=0,gap=50;const tick=()=>{sTick();tt+=gap;gap*=1.12;if(tt<dur-200)setTimeout(tick,gap)};tick()}
   setTimeout(()=>{spinning=false;save();openChallenge(SEC[i])},dur+250)}
-/* Sorteia um item ainda não usado nesta partida. Quando todos já saíram, recomeça o baralho
-   sem repetir o último que apareceu. */
-function pick(kind,arr){const g=G();g.used=g.used||{};let u=g.used[kind]||(g.used[kind]=[]);let avoid=-1;
-  u=u.filter(i=>i<arr.length);g.used[kind]=u;
-  if(u.length>=arr.length){avoid=u[u.length-1];u=g.used[kind]=[]}
+/* Roleta equilibrada: cada jogador tira as casas de um "saco" próprio com as 10 casas embaralhadas.
+   A cada 10 vezes, todos recebem a mesma mistura de desafios. Ao reabastecer, a primeira casa
+   nunca é do mesmo tipo da última que saiu. */
+function drawSector(p,SEC){
+  if(!p.bag||!p.bag.length||p.bag.some(i=>i>=SEC.length)){const b=shuffle(SEC.map((_,i)=>i));
+    const lastK=p.last!==undefined&&SEC[p.last]?SEC[p.last].k:null;
+    if(lastK&&SEC[b[0]].k===lastK){const j=b.findIndex(i=>SEC[i].k!==lastK);if(j>0){const x=b[0];b[0]=b[j];b[j]=x}}
+    p.bag=b}
+  const i=p.bag.shift();p.last=i;return i}
+/* Sorteia um item ainda não usado nesta lição. O histórico fica em S.used[n] e vale entre partidas,
+   então "Jogar de novo" continua o baralho. Os `first` primeiros itens da lista saem antes dos outros.
+   Quando todos já saíram, recomeça sem repetir o último que apareceu. */
+function pick(kind,arr,first){S.used=S.used||{};const n=G().n,H=S.used[n]||(S.used[n]={});
+  let u=(H[kind]||[]).filter(i=>i<arr.length),avoid=-1;
+  if(u.length>=arr.length){avoid=u[u.length-1];u=[]}
+  H[kind]=u;
   let free=[];for(let i=0;i<arr.length;i++)if(u.indexOf(i)<0&&i!==avoid)free.push(i);
   if(!free.length)free=[0];
+  if(first){const pri=free.filter(i=>i<first);if(pri.length)free=pri}
   const i=free[Math.floor(Math.random()*free.length)];u.push(i);return arr[i]}
-/* Ordem dos fatos: além das sequências completas, gera variações com 3 dos 4 fatos */
-function orderPool(L){const out=[];L.order.forEach(o=>{out.push(o);if(o.e.length>=4)o.e.forEach((_,skip)=>out.push({t:o.t,r:o.r,e:o.e.filter((_,i)=>i!==skip)}))});return out}
+/* Perguntas e V ou F do jogo: as extras (questions_game, tf_game) vêm antes das da apresentação */
+function gamePool(L,extra,base){const x=L[extra]||[];return {arr:x.concat(L[base]),first:x.length}}
+/* Ordem dos fatos: a sequência completa e as variações com 3 dos 4 fatos */
+function orderPool(o){const out=[o];if(o.e.length>=4)o.e.forEach((_,skip)=>out.push({t:o.t,r:o.r,e:o.e.filter((_,i)=>i!==skip)}));return out}
 /* Lacuna: esconde uma palavra (4+ letras) do texto e oferece 4 opções */
 function gapQuiz(text,extra){const clean=w=>w.replace(/[“”"'.,;:!?()\[\]]/g,"");
   const words=text.split(/\s+/);const cand=[];words.forEach((w,i)=>{if(clean(w).length>=4)cand.push(i)});
@@ -714,11 +733,11 @@ let C=null,timerId=null;
 function head(sec){const p=G().players[G().turn];return `<div class="mhead"><span class="tag" style="--c:${sec.col}">${esc(sec.label)}</span><span class="pts">${sec.pts&&sec.time?`vale +${sec.pts} degrau${sec.pts>1?"s":""}`:""}</span></div><div class="who whos" style="--c:${p.color}">${esc(p.name)}</div>${sec.time?`<div class="timer"><i id="tbar"></i></div>`:""}`}
 function openChallenge(sec){
   const g=G(),L=byN(g.n),p=g.players[g.turn];C={sec,done:false};modal.hidden=false;let body="";const k=sec.k;
-  if(k==="q"){const it=pick("q",L.questions);const ord=shuffle(it.o.map((x,i)=>({x,i})));C.ans=ord.findIndex(o=>o.i===it.a);C.ref=it.r;
+  if(k==="q"){const qp=gamePool(L,"questions_game","questions"),it=pick("q",qp.arr,qp.first);const ord=shuffle(it.o.map((x,i)=>({x,i})));C.ans=ord.findIndex(o=>o.i===it.a);C.ref=it.r;
     body=`<p class="prompt">${esc(it.q)}</p><div class="opts">${ord.map((o,i)=>`<button class="opt" ${act("choose",i)}>${esc(o.x)}</button>`).join("")}</div>`}
   else if(k==="who"){const it=pick("who",L.who.items);const pool=shuffle(L.who.names.filter(n=>n!==it.a)).slice(0,3);const ord=shuffle([it.a,...pool]);C.ans=ord.indexOf(it.a);C.ref=it.r;
     body=`<p class="muted" style="font-weight:800">Quem disse esta frase?</p><p class="quote">“${esc(it.t)}”</p><div class="opts names">${ord.map((o,i)=>`<button class="opt" ${act("choose",i)}>${esc(o)}</button>`).join("")}</div>`}
-  else if(k==="tf"){const it=pick("tf",L.tf);C.ans=it.a?0:1;C.ref=it.r;C.extra=it.x;
+  else if(k==="tf"){const tp=gamePool(L,"tf_game","tf"),it=pick("tf",tp.arr,tp.first);C.ans=it.a?0:1;C.ref=it.r;C.extra=it.x;
     body=`<p class="prompt">${esc(it.t)}</p><div class="opts two"><button class="opt" ${act("choose",0)}>Verdadeiro</button><button class="opt" ${act("choose",1)}>Falso</button></div>`}
   else if(k==="word"){const it=pick("word",L.words);C.word=it[0];C.mix=scramble(it[0]);C.built=[];C.ref="";
     body=`<p class="prompt"><span class="muted">Dica:</span> ${esc(it[1])}</p><div id="wordzone"></div>`}
@@ -730,15 +749,14 @@ function openChallenge(sec){
       body=`<p class="prompt">De onde é o verso para decorar desta semana?</p><p class="quote">“${esc(L.verse.text)}”</p><div class="opts names">${ord.map((o,i)=>`<button class="opt" ${act("choose",i)}>${esc(o)}</button>`).join("")}</div>`}
     else{const isMsg=mode==="msg",g=gapQuiz(isMsg?L.msg:L.verse.text,others);C.ans=g.ans;if(isMsg)C.ref="Mensagem central da lição";
       body=`<p class="prompt">${isMsg?"Complete a mensagem central:":"Complete o verso para decorar:"}</p><p class="quote">“${esc(g.shown)}”</p><div class="opts names">${g.opts.map((o,i)=>`<button class="opt" ${act("choose",i)}>${esc(o)}</button>`).join("")}</div>`}}
-  else if(k==="order"){const it=pick("order",orderPool(L));C.ev=it.e;C.mix=shuffle(it.e.map((_,i)=>i));C.sel=[];C.ref=it.r;
+  else if(k==="order"){const si=L.order.indexOf(pick("orderSeq",L.order)),it=pick("order"+si,orderPool(L.order[si]));C.ev=it.e;C.mix=shuffle(it.e.map((_,i)=>i));C.sel=[];C.ref=it.r;
     body=`<p class="prompt">${esc(it.t)}: toque nos fatos na ordem em que aconteceram.</p><div class="opts" id="orderzone"></div>`}
   else if(k==="report"){const list=[...L.report,{t:"Seu testemunho: "+L.testimony,r:"Mensagem central da lição",free:true}];const it=pick("report",list);C.ref=it.r;C.free=!!it.free;
     body=`<p class="muted" style="font-weight:800">Missão repórter: fale por até 30 segundos</p><p class="quote">${esc(it.t)}</p><div id="vote"><div class="row"><button class="btn lc" ${act("showVote")}>Terminei</button></div></div>`}
-  else if(k==="help"){const b=p.pos;p.pos=Math.min(g.goal,p.pos+2);sGood();
-    body=`<div class="res ok">${esc(L.theme.helpText)} ${esc(p.name)} sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"} sem responder.</div>${contBtn()}`;save()}
-  else if(k==="trouble"){const others=g.players.map((o,i)=>({o,i})).filter(x=>x.i!==g.turn&&x.o.pos>0);sBad();
-    body=`<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)}, escolha quem vai descer 1 degrau.</div>
-    ${others.length?`<div class="opts">${others.map(x=>`<button class="opt" ${act("push",x.i)}><span class="tok" style="--c:${x.o.color}">${tokIn(x.o.name)}</span>${esc(x.o.name)} · degrau ${x.o.pos}</button>`).join("")}</div>`:`<p class="muted">Ninguém está acima do chão. Desta vez ninguém desce.</p>${contBtn()}`}`}
+  else if(k==="help"){const b=p.pos;p.pos=Math.min(g.goal,p.pos+sec.pts);sGood();
+    body=`<div class="res ok">${esc(L.theme.helpText)} ${esc(p.name)} ${p.pos>b?"sobe 1 degrau sem responder.":"já está no topo."}${topNote(p,b)}</div>${contBtn()}`;save()}
+  else if(k==="trouble"){sBad();
+    body=`<div class="res info">${esc(L.theme.troubleText)} ${esc(p.name)} perde a vez e fica no degrau ${p.pos}.</div>${contBtn()}`}
   sheet.innerHTML=head(sec)+body+`<div id="result"></div>`;
   if(k==="word")drawWord();if(k==="order")drawOrder();if(k==="verse"&&C.vmode==="build")drawVerse();
   if(sec.time)startTimer(sec.time);sheet.scrollTop=0;
@@ -781,22 +799,33 @@ function resolve(ok,why,note){
   const extra=[C.extra,note,C.sec.k==="word"&&!ok?"A palavra era "+C.word+".":"",C.sec.k==="verse"&&!ok?(C.vmode==="msg"?"A mensagem: "+byN(G().n).msg:"O verso: "+byN(G().n).verse.text):""].filter(Boolean).join(" ");
   const small=`<small>${esc(extra?extra+" ":"")}${esc(C.ref||"")}</small>`;
   if(ok&&BOOT){const kid=S.roster.find(x=>x.name===p.name&&!x.visitor&&x.id);if(kid)api("acerto",{id:kid.id})}/* acerto vale XP no servidor */
-  if(ok){const b=p.pos;p.pos=Math.min(g.goal,p.pos+pts);p.hits++;sGood();burst(40);r.innerHTML=`<div class="res ok">Acertou! ${esc(p.name)} sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"}.${small}</div>${contBtn()}`}
-  else{sBad();const lead=why?why+" ":"Errou! ";
+  if(ok){const b=p.pos;p.pos=Math.min(g.goal,p.pos+pts);p.hits++;sGood();burst(40);r.innerHTML=`<div class="res ok">Acertou! ${esc(p.name)} ${p.pos>b?`sobe ${p.pos-b} degrau${p.pos-b===1?"":"s"}.`:"continua no topo."}${topNote(p,b)}${small}</div>${contBtn()}`}
+  else{p.miss=(p.miss||0)+1;sBad();const lead=why?why+" ":"Errou! ";
     if(p.pos===0)r.innerHTML=`<div class="res bad">${lead}Como ${esc(p.name)} ainda está no chão, não tem para onde descer.${small}</div>${contBtn()}`;
     else if(p.shield)r.innerHTML=`<div class="res bad">${lead}${esc(p.name)} vai descer 1 degrau.${small}</div><div class="row"><button class="btn big lc" ${act("useShield")}>“Sou cidadão do céu!” (usar passaporte)</button><button class="btn alt" ${act("fall")}>Descer 1 degrau</button></div>`;
     else{p.pos--;r.innerHTML=`<div class="res bad">${lead}${esc(p.name)} desceu 1 degrau.${small}</div>${contBtn()}`}}
   save();r.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"})}
 function useShield(){const p=G().players[G().turn];p.shield=false;sGood();document.getElementById("result").innerHTML=`<div class="res info">${esc(p.name)} usou o passaporte do céu e ficou no mesmo degrau. Nossa cidadania está nos céus.<small>Filipenses 3:20</small></div>${contBtn()}`;save()}
 function fall(){const p=G().players[G().turn];p.pos--;document.getElementById("result").innerHTML=`<div class="res bad">${esc(p.name)} desceu 1 degrau e guardou o passaporte para depois.</div>${contBtn()}`;save()}
-function push(i){const o=G().players[i];o.pos=Math.max(0,o.pos-1);sBad();sheet.querySelectorAll(".opt").forEach(b=>b.disabled=true);document.getElementById("result").innerHTML=`<div class="res bad">${esc(o.name)} desceu para o degrau ${o.pos}.</div>${contBtn()}`;save()}
+/* Aviso de quem acabou de chegar ao topo: a rodada continua até todos jogarem as mesmas vezes */
+function topNote(p,before){const g=G();if(p.pos<g.goal||before>=g.goal)return "";
+  const left=g.players.length-1-g.turn;
+  return left>0?` Chegou ao topo! ${left===1?"Falta 1 jogador":"Faltam "+left+" jogadores"} para fechar a rodada.`:" Chegou ao topo!"}
+/* Quando alguém chega ao topo, a rodada vai até o último jogador da ordem: todos jogam as mesmas vezes */
+function advanceTurn(g){if(!g.ending&&g.players.some(p=>p.pos>=g.goal))g.ending=true;
+  g.turn=(g.turn+1)%g.players.length;
+  if(g.ending&&g.turn===0){g.live=false;g.phase="win";return true}
+  return false}
 function nextTurn(){stopTimer();modal.hidden=true;C=null;const g=G();
-  if(g.players.some(p=>p.pos>=g.goal)){g.live=false;g.phase="win";save();render();return}
-  g.turn=(g.turn+1)%g.players.length;save();render();const s=document.querySelector(".stairs-wrap");if(s)s.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
-function gameWin(L,z){const g=G(),rank=[...g.players].sort((a,b)=>b.pos-a.pos||b.hits-a.hits),w=rank[0],top=w&&w.pos>=g.goal;
-  z.innerHTML=`<section class="panel win"><span class="eyebrow">${top?"Chegou ao topo":"Fim de jogo"}</span><h1 style="color:${w?w.color:"var(--lc)"}">${w?esc(w.name):"—"}</h1>
-    <p class="lead">${top?"Venceu a subida!":"Quem estava mais alto na escada quando o jogo terminou."} Lembrem a mensagem desta semana: ${esc(L.msg)}</p>
-    <div class="podium score"><ol>${rank.map((p,i)=>`<li><div class="tok" style="--c:${p.color}">${i+1}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
+  if(advanceTurn(g)){save();render();return}
+  save();render();const s=document.querySelector(".stairs-wrap");if(s)s.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}
+function gameWin(L,z){const g=G(),rank=rankOf(g.players),w=rank[0],top=w&&w.pos>=g.goal,tie=w?rank.filter(p=>sameRank(p,w)):[];
+  const place=[];rank.forEach((p,i)=>place.push(i&&sameRank(p,rank[i-1])?place[i-1]:i+1));
+  const many=tie.length>1,names=many?tie.map(p=>p.name).join(" e "):w?w.name:"—";
+  const lead=many?"Empate! Mesmo degrau e o mesmo número de acertos.":top?"Venceu a subida!":"Quem estava mais alto na escada quando o jogo terminou.";
+  z.innerHTML=`<section class="panel win"><span class="eyebrow">${many?"Empate no topo":top?"Chegou ao topo":"Fim de jogo"}</span><h1 style="color:${w&&!many?w.color:"var(--lc)"}">${esc(names)}</h1>
+    <p class="lead">${lead} Lembrem a mensagem desta semana: ${esc(L.msg)}</p>
+    <div class="podium score"><ol>${rank.map((p,i)=>`<li><div class="tok" style="--c:${p.color}">${place[i]}º</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"} · ${p.miss||0} erro${(p.miss||0)===1?"":"s"}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div>
     <div class="row" style="justify-content:center"><button class="btn big lc" ${act("startGame")}>Jogar de novo</button><button class="btn alt" ${act("toSetup")}>Mudar jogadores</button></div></section>`;
   if(top&&!g.celebrated){g.celebrated=true;save();sGood();burst(160)}}
 

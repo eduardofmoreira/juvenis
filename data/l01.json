@@ -198,6 +198,146 @@
       "r": "Atos 1:8"
     }
   ],
+  "questions_game": [
+    {
+      "q": "Em Antioquia da Pisídia, quem os judeus agitaram contra Paulo e Barnabé?",
+      "o": [
+        "Os soldados de César",
+        "Mulheres importantes e líderes da cidade",
+        "Os pescadores do porto"
+      ],
+      "a": 1,
+      "r": "Atos 13:50"
+    },
+    {
+      "q": "Ao sair de Antioquia rumo a Icônio, o que Paulo e Barnabé fizeram?",
+      "o": [
+        "Sacudiram o pó dos pés",
+        "Fizeram uma grande festa",
+        "Venderam suas roupas"
+      ],
+      "a": 0,
+      "r": "Atos 13:51"
+    },
+    {
+      "q": "Como ficaram os discípulos que Paulo e Barnabé deixaram em Antioquia?",
+      "o": [
+        "Tristes e com medo",
+        "Bravos com Paulo",
+        "Cheios de alegria e do Espírito Santo"
+      ],
+      "a": 2,
+      "r": "Atos 13:52"
+    },
+    {
+      "q": "Eles foram à sinagoga \"como de costume\". O que isso mostra?",
+      "o": [
+        "Que sempre começavam pela sinagoga",
+        "Que era a primeira vez que pregavam",
+        "Que estavam fugindo da chuva"
+      ],
+      "a": 0,
+      "r": "Atos 14:1"
+    },
+    {
+      "q": "Além da sinagoga, onde Paulo e Barnabé falavam de Jesus em Icônio?",
+      "o": [
+        "No palácio do imperador",
+        "No templo de Zeus",
+        "Em casas e locais de trabalho"
+      ],
+      "a": 2,
+      "r": "Oposição em Icônio (história da lição)"
+    },
+    {
+      "q": "Segundo Atos 1:8, o que os discípulos receberiam quando o Espírito Santo descesse?",
+      "o": [
+        "Ouro e prata",
+        "Poder",
+        "Uma coroa"
+      ],
+      "a": 1,
+      "r": "Atos 1:8"
+    },
+    {
+      "q": "Quem se uniu no plano de maltratar Paulo e Barnabé em Icônio?",
+      "o": [
+        "Gentios, judeus e suas autoridades",
+        "Só os soldados romanos",
+        "Os discípulos de Antioquia"
+      ],
+      "a": 0,
+      "r": "Atos 14:5"
+    },
+    {
+      "q": "Listra e Derbe eram cidades de qual região?",
+      "o": [
+        "Macedônia",
+        "Judeia",
+        "Licaônia"
+      ],
+      "a": 2,
+      "r": "Atos 14:6"
+    },
+    {
+      "q": "Em Éfeso, o que era levado de Paulo aos doentes, que ficavam curados?",
+      "o": [
+        "Pães e peixes",
+        "Lenços e aventais",
+        "Óleo e vinho"
+      ],
+      "a": 1,
+      "r": "Atos 19:11, 12"
+    },
+    {
+      "q": "No verso para decorar, Paulo diz que foi maltratado e insultado em qual cidade?",
+      "o": [
+        "Icônio",
+        "Roma",
+        "Filipos"
+      ],
+      "a": 2,
+      "r": "1 Tessalonicenses 2:2"
+    }
+  ],
+  "tf_game": [
+    {
+      "t": "Antes da perseguição em Antioquia, a palavra do Senhor se espalhou por toda a região.",
+      "a": true,
+      "x": "",
+      "r": "Atos 13:49"
+    },
+    {
+      "t": "Em Antioquia da Pisídia, ninguém aceitou a mensagem de Paulo.",
+      "a": false,
+      "x": "Muitos gentios creram e ficaram alegres.",
+      "r": "Atos 13:48"
+    },
+    {
+      "t": "Paulo e Barnabé foram expulsos de Antioquia antes de chegar a Icônio.",
+      "a": true,
+      "x": "",
+      "r": "Atos 13:50, 51"
+    },
+    {
+      "t": "Os sinais e maravilhas serviam para deixar Paulo e Barnabé famosos.",
+      "a": false,
+      "x": "Eles confirmavam a mensagem da graça de Deus.",
+      "r": "Atos 14:3"
+    },
+    {
+      "t": "Em Atos 14, só Paulo é chamado de apóstolo; Barnabé não.",
+      "a": false,
+      "x": "Atos 14:14 chama os dois de apóstolos.",
+      "r": "Atos 14:4, 14"
+    },
+    {
+      "t": "Além de Listra e Derbe, eles também anunciaram o evangelho na região ao redor.",
+      "a": true,
+      "x": "",
+      "r": "Atos 14:6, 7"
+    }
+  ],
   "who": {
     "names": [
       "Paulo",

@@ -198,6 +198,146 @@
       "r": "Oseias 1:10"
     }
   ],
+  "questions_game": [
+    {
+      "q": "De quem Gômer era filha?",
+      "o": [
+        "Diblaim",
+        "Davi",
+        "Acabe"
+      ],
+      "a": 0,
+      "r": "Oseias 1:3"
+    },
+    {
+      "q": "Qual destes reis de Judá reinou no tempo de Oseias?",
+      "o": [
+        "Salomão",
+        "Josias",
+        "Uzias"
+      ],
+      "a": 2,
+      "r": "Oseias 1:1"
+    },
+    {
+      "q": "Segundo Oseias 1:7, como Deus salvaria Judá?",
+      "o": [
+        "Com um grande exército",
+        "Pelo próprio Senhor, sem armas",
+        "Com a ajuda do Egito"
+      ],
+      "a": 1,
+      "r": "Oseias 1:7"
+    },
+    {
+      "q": "Em Oseias 1:10, com o que Deus compara o número dos filhos de Israel?",
+      "o": [
+        "As estrelas do céu",
+        "Os peixes do mar",
+        "A areia do mar"
+      ],
+      "a": 2,
+      "r": "Oseias 1:10"
+    },
+    {
+      "q": "Segundo Oseias 1:11, o que Judá e Israel fariam no futuro?",
+      "o": [
+        "Guerreariam para sempre",
+        "Se uniriam sob um só líder",
+        "Voltariam para o Egito"
+      ],
+      "a": 1,
+      "r": "Oseias 1:11"
+    },
+    {
+      "q": "Em Oseias 2:16, como o povo passaria a chamar Deus?",
+      "o": [
+        "Meu marido",
+        "Meu senhor Baal",
+        "Meu rei de Samaria"
+      ],
+      "a": 0,
+      "r": "Oseias 2:16"
+    },
+    {
+      "q": "Em Oseias 2:14, para onde Deus levaria Seu povo para falar ao coração dele?",
+      "o": [
+        "Para o palácio do rei",
+        "Para a Babilônia",
+        "Para o deserto"
+      ],
+      "a": 2,
+      "r": "Oseias 2:14"
+    },
+    {
+      "q": "Em Oseias 2:15, o vale de Acor se tornaria uma porta de quê?",
+      "o": [
+        "Castigo",
+        "Esperança",
+        "Riqueza"
+      ],
+      "a": 1,
+      "r": "Oseias 2:15"
+    },
+    {
+      "q": "Em Oseias 2:19, por quanto tempo Deus diz que Se casaria com Seu povo?",
+      "o": [
+        "Para sempre",
+        "Por um ano",
+        "Até o fim do reino"
+      ],
+      "a": 0,
+      "r": "Oseias 2:19"
+    },
+    {
+      "q": "Segundo Oseias 3:5, quem os filhos de Israel voltariam a buscar?",
+      "o": [
+        "Baal e seus ídolos",
+        "O rei do Egito",
+        "O Senhor e Davi, seu rei"
+      ],
+      "a": 2,
+      "r": "Oseias 3:5"
+    }
+  ],
+  "tf_game": [
+    {
+      "t": "Gômer teve só um filho com Oseias.",
+      "a": false,
+      "x": "Ela teve três filhos: Jezreel, Lo-Ruama e Lo-Ami.",
+      "r": "Oseias 1:3-9"
+    },
+    {
+      "t": "Lo-Ami nasceu depois que Gômer desmamou Lo-Ruama.",
+      "a": true,
+      "x": "",
+      "r": "Oseias 1:8"
+    },
+    {
+      "t": "Israel reconhecia que o trigo, o vinho e o azeite vinham de Deus.",
+      "a": false,
+      "x": "O povo não reconheceu que era Deus quem dava tudo isso.",
+      "r": "Oseias 2:8"
+    },
+    {
+      "t": "Deus prometeu tirar da boca do povo os nomes dos baalins.",
+      "a": true,
+      "x": "",
+      "r": "Oseias 2:17"
+    },
+    {
+      "t": "Em Oseias 2:18, Deus promete mandar mais guerras e espadas.",
+      "a": false,
+      "x": "Ele promete quebrar o arco e a espada e fazer o povo viver em segurança.",
+      "r": "Oseias 2:18"
+    },
+    {
+      "t": "Oseias 3:4 diz que Israel ficaria muitos dias sem rei e sem príncipe.",
+      "a": true,
+      "x": "",
+      "r": "Oseias 3:4"
+    }
+  ],
   "who": {
     "names": [
       "Deus",
@@ -330,9 +470,9 @@
   "testimony": "Conte uma vez em que você errou e sentiu que Deus não desistiu de você.",
   "theme": {
     "help": "Resgate",
-    "helpText": "Oseias pagou o resgate e trouxe Gômer de volta: suba 2 degraus!",
+    "helpText": "Oseias pagou o resgate e trouxe Gômer de volta!",
     "trouble": "Infidelidade!",
-    "troubleText": "Gômer abandonou o marido de novo: empurre um colega 1 degrau abaixo."
+    "troubleText": "Gômer abandonou o marido de novo!"
   },
   "color": "#FF5FA2"
 }

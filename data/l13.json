@@ -40,6 +40,26 @@
     {"t": "Na última ceia, Jesus partiu o pão e disse que era o Seu corpo.", "a": true, "x": "", "r": "Mateus 26:26"},
     {"t": "Em Ezequiel 36:26, Deus promete trocar o coração de pedra por um coração de carne.", "a": true, "x": "", "r": "Ezequiel 36:26"}
   ],
+  "questions_game": [
+    {"q": "Segundo João 3:16, por que Deus deu o Seu Filho?", "o": ["Porque amou o mundo", "Porque o mundo era bom", "Porque os anjos pediram"], "a": 0, "r": "João 3:16"},
+    {"q": "Segundo João 3:16, o que recebe quem crê em Jesus?", "o": ["Riqueza na Terra", "Vida eterna", "Fama entre os amigos"], "a": 1, "r": "João 3:16"},
+    {"q": "Segundo João 3:17, Deus enviou Jesus ao mundo para quê?", "o": ["Para condenar o mundo", "Para ser rei de Roma", "Para que o mundo fosse salvo"], "a": 2, "r": "João 3:17"},
+    {"q": "Em Jeremias 29:12, o que Deus promete fazer quando orarmos a Ele?", "o": ["Esquecer o nosso pedido", "Ouvir a nossa oração", "Responder só no templo"], "a": 1, "r": "Jeremias 29:12"},
+    {"q": "Em Jeremias 29:14, o que Deus promete fazer com o povo levado para longe?", "o": ["Trazê-lo de volta para casa", "Deixá-lo para sempre no exílio", "Mandá-lo para mais longe"], "a": 0, "r": "Jeremias 29:14"},
+    {"q": "Onde o corpo de Jesus foi colocado depois de envolvido em panos?", "o": ["Numa manjedoura", "No templo de Jerusalém", "Num túmulo cavado na rocha"], "a": 2, "r": "Lucas 23:53"},
+    {"q": "Quando as mulheres foram ao túmulo e ouviram a notícia dos anjos?", "o": ["No primeiro dia da semana", "No próprio sábado", "Uma semana depois"], "a": 0, "r": "Lucas 24:1"},
+    {"q": "O que os anjos perguntaram às mulheres no túmulo?", "o": ["Quem tirou a pedra do túmulo?", "Por que buscam entre os mortos quem vive?", "Onde estão os discípulos?"], "a": 1, "r": "Lucas 24:5"},
+    {"q": "Segundo Lucas, quantos anjos com roupas brilhantes apareceram às mulheres?", "o": ["Um só", "Sete", "Dois"], "a": 2, "r": "Lucas 24:4"},
+    {"q": "Como Lucas descreve José de Arimateia?", "o": ["Um homem bom e justo", "Um soldado romano", "Um pescador da Galileia"], "a": 0, "r": "Lucas 23:50"}
+  ],
+  "tf_game": [
+    {"t": "Na história, a turma do Prof. Tiago estava na primeira aula do trimestre.", "a": false, "x": "Era a última aula do trimestre.", "r": "Lição 13"},
+    {"t": "José de Arimateia concordou com a decisão de condenar Jesus.", "a": false, "x": "Ele não tinha concordado com o plano dos outros líderes.", "r": "Lucas 23:51"},
+    {"t": "Ninguém tinha sido sepultado antes no túmulo onde puseram Jesus.", "a": true, "x": "", "r": "Lucas 23:53"},
+    {"t": "As mulheres descansaram no sábado, como manda o mandamento.", "a": true, "x": "", "r": "Lucas 23:56"},
+    {"t": "Quando as mulheres chegaram, a pedra ainda fechava o túmulo.", "a": false, "x": "Elas encontraram a pedra já removida do túmulo.", "r": "Lucas 24:2"},
+    {"t": "As mulheres foram ao túmulo levando os perfumes que tinham preparado.", "a": true, "x": "", "r": "Lucas 24:1"}
+  ],
   "who": {
     "names": ["Prof. Tiago", "Rafael", "Manu", "Mariana", "Jesus", "Anjo", "Deus"],
     "items": [

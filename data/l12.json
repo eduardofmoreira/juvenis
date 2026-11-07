@@ -40,6 +40,26 @@
     {"t": "Um anjo avisou José em sonho para fugir para o Egito.", "a": true, "x": "", "r": "Mateus 2:13"},
     {"t": "A ida ao Egito cumpriu a profecia \"Do Egito chamei o Meu Filho\".", "a": true, "x": "", "r": "Mateus 2:15"}
   ],
+  "questions_game": [
+    {"q": "Quem ficou perturbado junto com o rei Herodes?", "o": ["Toda a cidade de Jerusalém", "Só os soldados do palácio", "Os pastores de Belém"], "a": 0, "r": "Mateus 2:3"},
+    {"q": "O que Herodes quis saber dos magos com exatidão?", "o": ["Quanto ouro eles traziam", "O nome da mãe do menino", "Quando a estrela tinha aparecido"], "a": 2, "r": "Mateus 2:7"},
+    {"q": "O que os magos fizeram quando viram o menino com Maria?", "o": ["Pediram para levá-Lo ao palácio", "Ajoelharam-se e O adoraram", "Voltaram logo para o Oriente"], "a": 1, "r": "Mateus 2:11"},
+    {"q": "O que os magos abriram para entregar os presentes?", "o": ["Os seus tesouros", "Um livro de profecias", "As portas do templo"], "a": 0, "r": "Mateus 2:11"},
+    {"q": "Quando José saiu com Maria e o menino para o Egito?", "o": ["Depois de um ano", "Na semana seguinte", "Ainda de noite"], "a": 2, "r": "Mateus 2:14"},
+    {"q": "Até quando a família de Jesus ficou no Egito?", "o": ["Até Jesus fazer 12 anos", "Até a morte de Herodes", "Para sempre"], "a": 1, "r": "Mateus 2:15"},
+    {"q": "Segundo a profecia lida para Herodes, o que faria o líder nascido em Belém?", "o": ["Pastorearia o povo de Israel", "Construiria um palácio", "Venceria o exército romano"], "a": 0, "r": "Mateus 2:6"},
+    {"q": "Qual profeta escreveu \"Do Egito chamei o Meu Filho\"?", "o": ["Jonas", "Daniel", "Oseias"], "a": 2, "r": "Oseias 11:1"},
+    {"q": "Em Isaías 9:6, qual destes é um dos nomes do Menino prometido?", "o": ["Rei de Roma", "Maravilhoso Conselheiro", "Grande Sacerdote"], "a": 1, "r": "Isaías 9:6"},
+    {"q": "Segundo Isaías 9:7, como seria a paz do governo Dele?", "o": ["Não teria fim", "Duraria poucos anos", "Seria só para os ricos"], "a": 0, "r": "Isaías 9:7"}
+  ],
+  "tf_game": [
+    {"t": "Herodes era o rei quando Jesus nasceu em Belém da Judeia.", "a": true, "x": "", "r": "Mateus 2:1"},
+    {"t": "Os magos chegaram a Jerusalém antes de Jesus nascer.", "a": false, "x": "Eles chegaram depois que Jesus já tinha nascido.", "r": "Mateus 2:1"},
+    {"t": "Herodes chamou os magos em segredo para conversar.", "a": true, "x": "", "r": "Mateus 2:7"},
+    {"t": "Herodes foi junto com os magos até Belém.", "a": false, "x": "Ele ficou em Jerusalém e mandou os magos irem sozinhos.", "r": "Mateus 2:8, 9"},
+    {"t": "A Bíblia diz que eram exatamente três magos.", "a": false, "x": "A Bíblia fala de três presentes, mas não diz quantos magos eram.", "r": "Mateus 2:1, 11"},
+    {"t": "O anjo mandou José ficar no Egito até receber um novo aviso.", "a": true, "x": "", "r": "Mateus 2:13"}
+  ],
   "who": {
     "names": ["Magos", "Herodes", "Sacerdotes e escribas", "Anjo do Senhor", "Balaão", "Miqueias", "José"],
     "items": [

@@ -40,6 +40,26 @@
     {"t": "Barnabé apoiou Paulo mesmo quando outros cristãos não acreditavam nele.", "a": true, "x": "", "r": "Atos 9:26, 27"},
     {"t": "Paulo diz que sua vida serve de exemplo para quem vai crer em Jesus.", "a": true, "x": "", "r": "1 Timóteo 1:16"}
   ],
+  "questions_game": [
+    {"q": "O que Saulo pediu ao sumo sacerdote antes de ir para Damasco?", "o": ["Cartas para prender os cristãos", "Um exército de soldados", "Dinheiro para a viagem"], "a": 0, "r": "Atos 9:1, 2"},
+    {"q": "O que brilhou ao redor de Saulo no caminho de Damasco?", "o": ["Uma luz do céu", "Uma fogueira", "Uma estrela cadente"], "a": 0, "r": "Atos 9:3"},
+    {"q": "Por quantos dias Saulo ficou sem enxergar depois do encontro com Jesus?", "o": ["Sete", "Três", "Quarenta"], "a": 1, "r": "Atos 9:9"},
+    {"q": "Em que rua de Damasco Ananias foi procurar Saulo?", "o": ["Rua do Templo", "Rua dos Mercadores", "Rua chamada Direita"], "a": 2, "r": "Atos 9:11"},
+    {"q": "De que cidade Saulo era?", "o": ["Nazaré", "Tarso", "Corinto"], "a": 1, "r": "Atos 9:11"},
+    {"q": "O que Jesus disse a Ananias sobre Saulo?", "o": ["Que ele devia ser preso", "Que era um instrumento escolhido", "Que ele nunca ia mudar"], "a": 1, "r": "Atos 9:15"},
+    {"q": "O que caiu dos olhos de Saulo quando Ananias pôs as mãos sobre ele?", "o": ["Lágrimas", "Poeira da estrada", "Algo parecido com escamas"], "a": 2, "r": "Atos 9:17, 18"},
+    {"q": "Como Paulo chama Timóteo no começo da carta?", "o": ["Meu servo fiel", "Verdadeiro filho na fé", "Meu irmão mais velho"], "a": 1, "r": "1 Timóteo 1:2"},
+    {"q": "Segundo 1 Timóteo 1:12, em que tarefa Cristo colocou Paulo?", "o": ["No serviço do ministério", "No exército de Roma", "Na cobrança de impostos"], "a": 0, "r": "1 Timóteo 1:12"},
+    {"q": "Em 1 Timóteo 1:17, como Paulo descreve Deus no seu louvor?", "o": ["Juiz bravo e distante", "Rei só de Israel", "Rei eterno, imortal e invisível"], "a": 2, "r": "1 Timóteo 1:17"}
+  ],
+  "tf_game": [
+    {"t": "Os homens que viajavam com Saulo viram Jesus e conversaram com Ele.", "a": false, "x": "Eles ouviram a voz, mas não viram ninguém.", "r": "Atos 9:7"},
+    {"t": "Ao ouvir a voz, Saulo perguntou: \"Quem és Tu, Senhor?\"", "a": true, "x": "", "r": "Atos 9:5"},
+    {"t": "Ananias foi até Saulo por conta própria, sem Deus mandar.", "a": false, "x": "O Senhor falou com Ananias numa visão e o enviou.", "r": "Atos 9:10, 11"},
+    {"t": "Ananias hesitou, porque sabia do mal que Saulo fazia aos cristãos.", "a": true, "x": "", "r": "Atos 9:13, 14"},
+    {"t": "Depois da conversão, Saulo ficou escondido e não falou de Jesus a ninguém.", "a": false, "x": "Logo começou a pregar nas sinagogas que Jesus é o Filho de Deus.", "r": "Atos 9:20"},
+    {"t": "Os discípulos ajudaram Saulo a fugir de Damasco descendo-o num cesto pela muralha.", "a": true, "x": "", "r": "Atos 9:25"}
+  ],
   "who": {
     "names": ["Paulo", "Timóteo", "Demétrio", "Jesus", "Ananias", "Barnabé"],
     "items": [

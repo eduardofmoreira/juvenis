@@ -19,6 +19,9 @@ Escreva JSON válido (UTF-8, sem comentários). Todo texto em português do Bras
            // 3 opções cada; "a" é o índice da correta — VARIE a posição da correta (0,1,2) entre as perguntas.
            // Distratores plausíveis mas claramente errados para quem leu. Tudo verificável na lição ou na Bíblia.
   "tf": [ {"t": "afirmação", "a": true, "x": "explicação curta quando for falsa (ou \"\")", "r": "ref"} ],   // EXATAMENTE 8, mistura de V e F
+  "questions_game": [ {"q": "...", "o": ["...", "...", "..."], "a": 2, "r": "ref"} ],   // 10 perguntas EXTRAS, só para o jogo (mesmo formato de questions)
+           // não repita nenhuma pergunta de questions nem de tf; o jogo sorteia estas antes das da apresentação
+  "tf_game": [ {"t": "...", "a": false, "x": "...", "r": "ref"} ],   // 6 afirmações EXTRAS, só para o jogo (mesmo formato de tf)
   "who": {"names": ["Paulo", "Barnabé", ...], "items": [ {"t": "frase curta dita por alguém na história/Bíblia", "a": "nome exatamente igual a um de names", "r": "ref"} ]},
            // names: 5 a 7 personagens/grupos. items: 5 a 8. Se a lição tiver poucas falas, use as que houver (mínimo 4).
   "words": [ ["PALAVRA", "dica curta"] ],   // EXATAMENTE 10; palavra única em MAIÚSCULAS (acentos permitidos), 4 a 11 letras, sem espaço nem hífen
@@ -27,9 +30,9 @@ Escreva JSON válido (UTF-8, sem comentários). Todo texto em português do Bras
   "testimony": "uma pergunta pessoal ligada à mensagem central, para o juvenil responder em 30s",
   "theme": {
      "help": "nome curto (1-2 palavras) de uma AJUDA tirada da história, ex.: 'Soldados', 'Anjo', 'Estrela'",
-     "helpText": "frase curta: o que aconteceu de bom na história, que faz o jogador subir 2 degraus",
+     "helpText": "frase curta: o que aconteceu de bom na história, que faz o jogador subir 1 degrau sem responder (não escreva a regra no texto)",
      "trouble": "nome curto (1-2 palavras) de um PERIGO da história, ex.: 'Tumulto!', 'Apedrejamento!'",
-     "troubleText": "frase curta: o perigo da história, quando o jogador empurra um colega 1 degrau abaixo"
+     "troubleText": "frase curta: o perigo da história, quando o jogador perde a vez (não escreva a regra no texto)"
   },
   "color": "#hex"   // uma cor viva que combine com o tema da lição (fundo escuro), diferente para cada lição
 }

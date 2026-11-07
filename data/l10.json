@@ -40,6 +40,26 @@
     {"t": "Emanuel quer dizer 'Deus é forte'.", "a": false, "x": "Emanuel quer dizer 'Deus conosco'.", "r": "Mateus 1:23"},
     {"t": "José obedeceu ao anjo e recebeu Maria como esposa.", "a": true, "x": "", "r": "Mateus 1:24"}
   ],
+  "questions_game": [
+    {"q": "Qual anjo foi enviado para levar a mensagem a Maria?", "o": ["Miguel", "Gabriel", "Daniel"], "a": 1, "r": "Lucas 1:26, 27"},
+    {"q": "Em que cidade Maria morava quando o anjo a visitou?", "o": ["Jericó", "Belém", "Nazaré"], "a": 2, "r": "Lucas 1:26, 27"},
+    {"q": "Como o anjo chamou Maria ao cumprimentá-la?", "o": ["Muito favorecida", "Filha de Abraão", "Rainha de Israel"], "a": 0, "r": "Lucas 1:28"},
+    {"q": "Qual foi a dúvida de Maria ao ouvir o anjo?", "o": ["Onde o bebê iria nascer", "Como isso aconteceria, se ela era virgem", "Quando ela iria se casar"], "a": 1, "r": "Lucas 1:34"},
+    {"q": "Qual era o nome da prima de Maria que também esperava um bebê?", "o": ["Ana", "Marta", "Isabel"], "a": 2, "r": "Lucas 1:36"},
+    {"q": "O que o anjo disse a Maria sobre o poder de Deus?", "o": ["Para Deus nada é impossível", "Deus só age dentro do templo", "Deus ajuda só quem é forte"], "a": 0, "r": "Lucas 1:37"},
+    {"q": "Como Maria respondeu no fim da conversa com o anjo?", "o": ["Preciso pensar melhor", "Aqui está a serva do Senhor", "Isso nunca vai acontecer"], "a": 1, "r": "Lucas 1:38"},
+    {"q": "Provérbios 3:5 diz para confiar em Deus e não se apoiar em quê?", "o": ["Nos amigos", "No dinheiro", "No próprio entendimento"], "a": 2, "r": "Provérbios 3:5"},
+    {"q": "Salmo 20:7 fala de quem confia em carros e cavalos. E nós, em que confiamos?", "o": ["No nome do Senhor", "Em armas fortes", "Em reis poderosos"], "a": 0, "r": "Salmo 20:7"},
+    {"q": "Segundo Salmo 56:3, o que fazer quando sentimos medo?", "o": ["Fugir para longe", "Confiar em Deus", "Ficar em silêncio"], "a": 1, "r": "Salmo 56:3"}
+  ],
+  "tf_game": [
+    {"t": "Isabel já estava no sexto mês de gravidez quando o anjo visitou Maria.", "a": true, "x": "", "r": "Lucas 1:36"},
+    {"t": "Maria e José já moravam juntos quando ela ficou grávida.", "a": false, "x": "Eles eram noivos e ainda não viviam juntos.", "r": "Mateus 1:18"},
+    {"t": "Maria ficou perturbada com a saudação do anjo.", "a": true, "x": "", "r": "Lucas 1:29"},
+    {"t": "O anjo disse que o filho de Maria seria chamado Filho do Altíssimo.", "a": true, "x": "", "r": "Lucas 1:32"},
+    {"t": "O anjo disse a Maria que o reino de Jesus um dia teria fim.", "a": false, "x": "O anjo disse que o reino Dele não teria fim.", "r": "Lucas 1:33"},
+    {"t": "Salmo 32:9 nos aconselha a ser como o cavalo e a mula.", "a": false, "x": "O salmo diz para não sermos como eles, que não têm entendimento.", "r": "Salmo 32:9"}
+  ],
   "who": {
     "names": ["José", "Maria", "Anjo", "Isaías", "Davi", "Isabel"],
     "items": [
