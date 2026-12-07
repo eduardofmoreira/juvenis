@@ -4471,7 +4471,13 @@ setInterval(() => {
   });
 }, 2000);
 function srvButtons() {
-  return BOOT && !S.tv ? `${BOOT.trocar ? `<a class="ghost" href="${esc(BOOT.trocar)}">Trocar classe</a>` : ""}${BOOT.admin ? `<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>` : ""}${BOOT.sair ? `<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>` : ""}` : "";
+  return BOOT && !S.tv ? `${classButton()}${BOOT.admin ? `<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>` : ""}${BOOT.sair ? `<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>` : ""}` : "";
+}
+function classButton() {
+  return BOOT && BOOT.trocar ? `<button class="ghost" ${act("changeClass")}>Trocar classe</button>` : "";
+}
+function changeClass() {
+  location.href = BOOT.trocar;
 }
 function rankButton() {
   return BOOT && BOOT.xp ? `<button class="ghost" ${act("openRanking")}>Ranking</button>` : "";
@@ -4538,7 +4544,7 @@ function renderHome() {
   app.style.setProperty("--lc", c.color);
   if (S.tv) {
     var nx = byN(cn + 1);
-    app.innerHTML = `<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(rankButton() + tvButtons())}</header>
+    app.innerHTML = `<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton() + rankButton() + tvButtons())}</header>
     <div class="tvpair ${nx ? "" : "one"}">${tvCard(c, "Esta semana")}${nx ? tvCard(nx, "Próxima semana") : ""}</div>`;
     return;
   }

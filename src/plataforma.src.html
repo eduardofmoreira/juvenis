@@ -541,7 +541,9 @@ function hhmm(){const d=new Date();return String(d.getHours()).padStart(2,"0")+"
 function clockHTML(){return `<span class="clock" role="timer" aria-label="Hora">${hhmm()}</span>`}
 function tvSide(btns){return `<div class="tvside"><div class="row">${btns}</div>${clockHTML()}</div>`}
 setInterval(()=>{const t=hhmm();[].forEach.call(document.querySelectorAll(".clock"),c=>{if(c.firstChild&&c.firstChild.nodeValue!==t)c.firstChild.nodeValue=t})},2000);
-function srvButtons(){return BOOT&&!S.tv?`${BOOT.trocar?`<a class="ghost" href="${esc(BOOT.trocar)}">Trocar classe</a>`:""}${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
+function srvButtons(){return BOOT&&!S.tv?`${classButton()}${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
+function classButton(){return BOOT&&BOOT.trocar?`<button class="ghost" ${act("changeClass")}>Trocar classe</button>`:""}
+function changeClass(){location.href=BOOT.trocar}
 function rankButton(){return BOOT&&BOOT.xp?`<button class="ghost" ${act("openRanking")}>Ranking</button>`:""}
 function openRanking(){V.page="ranking";render();window.scrollTo(0,0)}
 /* Ranking do trimestre e meta da turma (dados de BOOT.xp, calculados em app/xp.php) */
@@ -569,7 +571,7 @@ function coverImg(){return DATA.capa.img?`<img class="cover" src="${esc(DATA.cap
 function renderHome(){
   const cn=currentN(),c=byN(cn);app.style.setProperty("--lc",c.color);
   if(S.tv){const nx=byN(cn+1);
-    app.innerHTML=`<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(rankButton()+tvButtons())}</header>
+    app.innerHTML=`<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton()+rankButton()+tvButtons())}</header>
     <div class="tvpair ${nx?"":"one"}">${tvCard(c,"Esta semana")}${nx?tvCard(nx,"Próxima semana"):""}</div>`;
     return}
   app.innerHTML=`
