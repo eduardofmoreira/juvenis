@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 cabecalho('Entrar', '../', null, []);
 ?>
 <div class="estreito">
-  <h1>Olá, juvenil!</h1>
+  <h1>Olá!</h1>
   <p class="muted">Digite o código que o professor entregou para ver seu XP, seus selos e a loja de talentos.</p>
   <?php if ($erro): ?><div class="aviso erro"><?= e($erro) ?></div><?php endif; ?>
   <form method="post" class="painel capa">

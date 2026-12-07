@@ -18,6 +18,7 @@ $GLOBALS['CONFIG'] = require $arquivoConfig;
 date_default_timezone_set(config('fuso', 'America/Sao_Paulo'));
 mb_internal_encoding('UTF-8');
 
+require __DIR__ . '/classes.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/dados.php';
 require __DIR__ . '/fotos.php';

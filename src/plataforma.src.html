@@ -46,6 +46,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--fg);outline-off
 /* Home */
 .hero{display:flex;flex-direction:column;gap:12px;padding-top:8px}
 .hero h1{color:var(--fg)}
+/* Capa da revista do trimestre na tela inicial (só no servidor: DATA.capa.img). Sem gap, para valer também no Chromium 47. */
+.heromain{display:flex;align-items:center;min-width:0}
+.herotxt{min-width:0}
+.herotxt>*+*{margin-top:12px}
+.cover{flex:none;width:clamp(96px,22vw,190px);height:auto;margin-right:clamp(14px,3vw,26px);border-radius:8px;border:2px solid var(--fg);box-shadow:0 6px 0 rgba(0,0,0,.35);transform:rotate(-2deg)}
 .hero h1 em,.tvq em{font-style:normal;color:var(--torch)}
 /* Carimbo de visto: moldura dupla na cor da lição. A moldura de dentro herda a cor da borda (o paintVars pinta só a de fora). */
 .week{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 20%,var(--panel)),var(--panel) 70%);border:3px solid var(--lc);border-radius:10px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
@@ -227,6 +232,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* início */
 [data-tv] .hero{gap:.8rem;padding-top:0}
 [data-tv] .tvq{font-size:3.1rem;color:var(--fg)}
+[data-tv] .cover{width:4.3rem;height:5.76rem;margin-right:1.2rem;border-radius:.4rem;box-shadow:0 .3rem 0 rgba(0,0,0,.35)}
 [data-tv] .tvpair{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:2vw;min-height:0}
 [data-tv] .tvpair.one{grid-template-columns:minmax(0,1fr);max-width:60%}
 [data-tv] .tvcard{position:relative;background:var(--panel);border-radius:.6rem;padding:2.6vh 2.2vw;display:flex;flex-direction:column;gap:1.6vh;min-width:0;min-height:0;overflow:hidden;border:.18rem solid var(--lc)}
@@ -476,7 +482,7 @@ function chunks(text){const w=text.replace(/[“”"]/g,"").trim().split(/\s+/);
 
 /* ---------- estado ---------- */
 const KEY="juvenis-t4-2026";
-const STORE=BOOT?KEY+"-srv":KEY;
+const STORE=BOOT?KEY+"-srv"+(BOOT.classe&&BOOT.classe!=="pre"?"-"+BOOT.classe:""):KEY; // cada classe guarda o seu jogo e o seu histórico de sorteio
 let S;try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
 if(!S||!S.roster)S={roster:START.map(n=>({name:n,on:true})),sound:true,goal:5,game:null,rules:2};
 /* Regras de 2026-11 (acerto +1, Verso e Ordem +2): a escada antiga de 6 degraus ficaria longa demais */
@@ -535,7 +541,7 @@ function hhmm(){const d=new Date();return String(d.getHours()).padStart(2,"0")+"
 function clockHTML(){return `<span class="clock" role="timer" aria-label="Hora">${hhmm()}</span>`}
 function tvSide(btns){return `<div class="tvside"><div class="row">${btns}</div>${clockHTML()}</div>`}
 setInterval(()=>{const t=hhmm();[].forEach.call(document.querySelectorAll(".clock"),c=>{if(c.firstChild&&c.firstChild.nodeValue!==t)c.firstChild.nodeValue=t})},2000);
-function srvButtons(){return BOOT&&!S.tv?`${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro dos juvenis</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
+function srvButtons(){return BOOT&&!S.tv?`${BOOT.trocar?`<a class="ghost" href="${esc(BOOT.trocar)}">Trocar classe</a>`:""}${BOOT.admin?`<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>`:""}${BOOT.sair?`<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>`:""}`:""}
 function rankButton(){return BOOT&&BOOT.xp?`<button class="ghost" ${act("openRanking")}>Ranking</button>`:""}
 function openRanking(){V.page="ranking";render();window.scrollTo(0,0)}
 /* Ranking do trimestre e meta da turma (dados de BOOT.xp, calculados em app/xp.php) */
@@ -558,15 +564,17 @@ function tvCard(l,label){return `<section class="tvcard" style="--lc:${l.color}"
     <div class="row" style="margin-top:auto"><button class="btn big lc" ${act("openLesson",l.n,"apres")}>Apresentar</button><button class="btn alt" ${act("openLesson",l.n,"jogo")}>Jogar</button><button class="btn alt" ${act("openLesson",l.n,"geral")}>Ver lição</button></div></section>`}
 /* Título do trimestre com a última palavra em destaque ("…nos <em>liberta</em>") */
 function lastWordEm(t){const i=String(t).lastIndexOf(" ");return i<0?esc(t):esc(t.slice(0,i+1))+"<em>"+esc(t.slice(i+1))+"</em>"}
+function groupName(){return DATA.capa.group||"Juvenis"}
+function coverImg(){return DATA.capa.img?`<img class="cover" src="${esc(DATA.capa.img)}" alt="Capa da lição do trimestre">`:""}
 function renderHome(){
   const cn=currentN(),c=byN(cn);app.style.setProperty("--lc",c.color);
   if(S.tv){const nx=byN(cn+1);
-    app.innerHTML=`<header class="tvrow"><div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div>${tvSide(rankButton()+tvButtons())}</header>
+    app.innerHTML=`<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(rankButton()+tvButtons())}</header>
     <div class="tvpair ${nx?"":"one"}">${tvCard(c,"Esta semana")}${nx?tvCard(nx,"Próxima semana"):""}</div>`;
     return}
   app.innerHTML=`
-  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · Juvenis · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
-    <h1>${lastWordEm(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></header>
+  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
+    <div class="heromain">${coverImg()}<div class="herotxt"><h1>${lastWordEm(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></div></div></header>
   <section class="week" style="--lc:${c.color}">
     <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(c.date)}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>
     <div class="row"><button class="btn big lc" ${act("openLesson",cn,"apres")}>Apresentar</button><button class="btn alt" ${act("openLesson",cn,"jogo")}>Jogar</button><button class="btn alt" ${act("openLesson",cn,"geral")}>Ver lição</button></div>
@@ -574,7 +582,7 @@ function renderHome(){
   <section style="display:flex;flex-direction:column;gap:12px"><h3 class="sec">As ${LESSONS.length} lições do trimestre</h3>
     <div class="grid">${LESSONS.map(l=>`<button class="lcard${l.n<cn?" done":""}" style="--lc:${l.color}" ${act("openLesson",l.n,"geral")}><span class="num">${l.n}</span><span class="date">${esc(l.date)}</span><span class="t">${esc(l.title)}</span><span class="v">${esc(l.verse.ref)}</span>${l.n===cn?`<span class="now">Esta semana</span>`:l.n<cn?`<span class="stamp">Concluída</span>`:""}</button>`).join("")}</div></section>
   <section class="panel"><span class="eyebrow">Turma de hoje · toque em quem faltou</span>${turmaChips()}
-    <p class="foot">${BOOT?"A chamada de hoje fica salva no servidor e vale para o sorteio da apresentação e para o jogo. Os juvenis são cadastrados na área administrativa.":"A lista fica salva neste aparelho e vale para o sorteio da apresentação e para o jogo."}</p></section>`;
+    <p class="foot">${BOOT?"A chamada de hoje fica salva no servidor e vale para o sorteio da apresentação e para o jogo. A turma é cadastrada na área administrativa.":"A lista fica salva neste aparelho e vale para o sorteio da apresentação e para o jogo."}</p></section>`;
 }
 function openLesson(n,tab){V={...V,page:"lesson",n,tab:tab||"geral"};try{history.replaceState(null,"","#l"+String(n).padStart(2,"0"))}catch(e){}render();window.scrollTo(0,0)}
 function goHome(){stopTimer();modal.hidden=true;V.page="home";try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}render();window.scrollTo(0,0)}

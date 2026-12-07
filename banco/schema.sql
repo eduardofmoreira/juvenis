@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   nome        VARCHAR(100) NOT NULL,
   login       VARCHAR(150) NOT NULL,      -- nome de usuário (ou e-mail) para entrar
   senha_hash  VARCHAR(255) NOT NULL,
+  classe      VARCHAR(10) NULL,           -- 'pre' ou 'adol' (NULL = professor das duas classes)
   criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_usuarios_login (login)
@@ -28,16 +29,18 @@ CREATE TABLE IF NOT EXISTS acessos_lembrados (
   CONSTRAINT fk_acessos_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Trimestre da revista (antigo data/capa.json)
+-- Trimestre da revista de cada classe (data/capa.json e data/adolescentes/capa.json).
+-- As classes ficam em app/classes.php: 'pre' (Pré-adolescentes) e 'adol' (Adolescentes).
 CREATE TABLE IF NOT EXISTS trimestres (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  classe      VARCHAR(10) NOT NULL DEFAULT 'pre',
   ano         SMALLINT UNSIGNED NOT NULL,
   periodo     VARCHAR(40) NOT NULL,
   titulo      VARCHAR(150) NOT NULL,
   introducao  TEXT NOT NULL,
   ativo       TINYINT(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_trimestres_ano_periodo (ano, periodo)
+  UNIQUE KEY uk_trimestres_classe_ano_periodo (classe, ano, periodo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Lições (antigo data/lNN.json). O conteúdo completo da lição (perguntas, palavras,
@@ -58,6 +61,7 @@ CREATE TABLE IF NOT EXISTS licoes (
 -- Cadastro dos adolescentes e pré-adolescentes
 CREATE TABLE IF NOT EXISTS juvenis (
   id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  classe           VARCHAR(10) NOT NULL DEFAULT 'pre',
   nome             VARCHAR(80) NOT NULL,
   data_nascimento  DATE NULL,
   foto             VARCHAR(64) NULL,          -- nome do arquivo em armazenamento/fotos
@@ -70,6 +74,7 @@ CREATE TABLE IF NOT EXISTS juvenis (
   atualizado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_juvenis_nome (nome),
+  KEY idx_juvenis_classe (classe),
   UNIQUE KEY uk_juvenis_codigo (codigo_hash)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -90,18 +95,20 @@ CREATE TABLE IF NOT EXISTS presencas (
 CREATE TABLE IF NOT EXISTS visitantes (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
   data       DATE NOT NULL,
+  classe     VARCHAR(10) NOT NULL DEFAULT 'pre',
   nome       VARCHAR(80) NOT NULL,
   presente   TINYINT(1) NOT NULL DEFAULT 1,
   criado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_visitantes_data_nome (data, nome)
+  UNIQUE KEY uk_visitantes_data_classe_nome (data, classe, nome)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Sábados registrados pelo professor na tela "Pontos do sábado" (contam presença e sequência)
+-- Sábados de cada classe registrados pelo professor na tela "Pontos do sábado" (contam presença e sequência)
 CREATE TABLE IF NOT EXISTS aulas (
+  classe         VARCHAR(10) NOT NULL DEFAULT 'pre',
   data           DATE NOT NULL,
   registrado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (data)
+  PRIMARY KEY (classe, data)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- O que cada juvenil fez no sábado. O XP é calculado a partir daqui (ver app/xp.php)
@@ -132,10 +139,11 @@ CREATE TABLE IF NOT EXISTS compras (
   CONSTRAINT fk_compras_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Meta de XP da turma em cada mês (mes = AAAA-MM)
+-- Meta de XP de cada classe em cada mês (mes = AAAA-MM)
 CREATE TABLE IF NOT EXISTS metas (
+  classe  VARCHAR(10) NOT NULL DEFAULT 'pre',
   mes     CHAR(7) NOT NULL,
   alvo    INT UNSIGNED NOT NULL,
   premio  VARCHAR(120) NOT NULL DEFAULT '',
-  PRIMARY KEY (mes)
+  PRIMARY KEY (classe, mes)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

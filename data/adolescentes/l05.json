@@ -1,0 +1,484 @@
+{
+  "n": 5,
+  "date": "31 de outubro",
+  "title": "Armadilha",
+  "subtitle": "O que a Bíblia diz sobre a morte e a primeira mentira do inimigo",
+  "refs": "Gênesis 3:1-5; Salmo 146:4; Isaías 38:18, 19; Apocalipse 16:13, 14",
+  "study": "Os Resgatados, cap. 33 e 34",
+  "verse": {
+    "text": "Quando o espírito deles se vai, eles voltam ao pó; naquele mesmo dia acabam-se os seus planos.",
+    "ref": "Salmo 146:4, NVI"
+  },
+  "msg": "O assunto da morte é um dos mais controversos na igreja. A mídia o retrata, pastores pregam sobre ele. É importante compreendê-lo? Veja o que Deus diz sobre ele.",
+  "summary": "No Éden, a serpente contradisse Deus e garantiu a Eva que ela não morreria. Essa primeira mentira continua sendo repetida em filmes, músicas e crenças que mostram os mortos conscientes e se comunicando com os vivos. A Bíblia ensina outra coisa: o ser humano é uma alma, a união do corpo com o fôlego de vida, e quem morre volta ao pó e nada sabe até a ressurreição. Só Deus é imortal, e a vida eterna vem por meio de Jesus; por isso, a Bíblia precisa ser o guia para ninguém cair na armadilha.",
+  "days": [
+    {
+      "d": "Sábado",
+      "t": "Teaser: quantos filmes, séries e músicas mostram pessoas conscientes depois da morte? Uma ideia repetida muitas vezes vira verdade? Confira de onde ela vem."
+    },
+    {
+      "d": "Domingo",
+      "t": "Roteiro original: leia Gênesis 3:1-5, Salmo 146:4, Isaías 38:18, 19 e Apocalipse 16:13, 14. Qual foi a primeira mentira contada ao ser humano?"
+    },
+    {
+      "d": "Segunda",
+      "t": "Zoom: Salmo 146:4. O que acontece com os planos de alguém no dia em que morre? Compare com Eclesiastes 9:5, 6."
+    },
+    {
+      "d": "Terça",
+      "t": "Making of: crer que a alma não morre abre a porta para aceitar recados de quem já faleceu. 1 Timóteo 4:1 avisa sobre espíritos enganadores. Só Deus é imortal (1 Timóteo 6:16)."
+    },
+    {
+      "d": "Quarta",
+      "t": "Extras: leia Gênesis 2:7; 3:19, João 5:28, 29, Jó 7:21 e 1 Coríntios 15:17-19. Onde está a esperança de quem morre crendo em Jesus?"
+    },
+    {
+      "d": "Quinta",
+      "t": "Panorâmica: leia Os Resgatados, cap. 33 e 34. De que formas a primeira mentira do Éden continua sendo contada hoje?"
+    },
+    {
+      "d": "Sexta",
+      "t": "Off: o inimigo ofereceu vida na desobediência, mas só Jesus dá vida eterna. Deixe a Bíblia ser o guia, não a tradição nem a vontade. Aguarde e confie!"
+    }
+  ],
+  "weekly": {
+    "title": "Perguntas que fazem pensar",
+    "how": "Muita gente acha consolador pensar que quem morre vai direto para o Céu. Crie perguntas que ajudem alguém a refletir sobre essa ideia (ex.: quem já faleceu seria feliz vendo o sofrimento daqui?) e conversem sobre elas.",
+    "answer": ""
+  },
+  "questions": [
+    {
+      "q": "Como Gênesis 3:1 descreve a serpente?",
+      "o": [
+        "O mais astuto dos animais selvagens",
+        "O mais forte dos animais selvagens",
+        "O mais belo dos animais do jardim"
+      ],
+      "a": 0,
+      "r": "Gênesis 3:1"
+    },
+    {
+      "q": "Como a serpente começou a conversa com Eva?",
+      "o": [
+        "Elogiando a beleza do jardim",
+        "Pedindo ajuda para colher frutos",
+        "Colocando em dúvida o que Deus tinha dito"
+      ],
+      "a": 2,
+      "r": "Gênesis 3:1"
+    },
+    {
+      "q": "Segundo Eva, o que Deus disse que aconteceria se comessem do fruto do meio do jardim?",
+      "o": [
+        "Ficariam doentes",
+        "Morreriam",
+        "Perderiam a memória"
+      ],
+      "a": 1,
+      "r": "Gênesis 3:3"
+    },
+    {
+      "q": "O que a serpente respondeu a Eva?",
+      "o": [
+        "“Certamente não morrerão!”",
+        "“Deus perdoará vocês!”",
+        "“Ninguém ficará sabendo!”"
+      ],
+      "a": 0,
+      "r": "Gênesis 3:4"
+    },
+    {
+      "q": "O que a serpente prometeu a quem comesse do fruto?",
+      "o": [
+        "Que governaria os animais",
+        "Que nunca mais sentiria fome",
+        "Que seria como Deus, conhecedor do bem e do mal"
+      ],
+      "a": 2,
+      "r": "Gênesis 3:5"
+    },
+    {
+      "q": "Segundo o Salmo 146:4, o que acontece com os planos de uma pessoa no dia em que ela morre?",
+      "o": [
+        "Passam para os filhos",
+        "Acabam",
+        "Continuam no Céu"
+      ],
+      "a": 1,
+      "r": "Salmo 146:4"
+    },
+    {
+      "q": "Segundo Isaías 38:18, 19, quem louva a Deus?",
+      "o": [
+        "Os vivos",
+        "Os que estão na sepultura",
+        "Somente os anjos"
+      ],
+      "a": 0,
+      "r": "Isaías 38:18, 19"
+    },
+    {
+      "q": "Em Apocalipse 16:13, os três espíritos imundos são semelhantes a quê?",
+      "o": [
+        "Gafanhotos",
+        "Serpentes",
+        "Rãs"
+      ],
+      "a": 2,
+      "r": "Apocalipse 16:13"
+    },
+    {
+      "q": "Segundo Apocalipse 16:14, para que esses espíritos vão aos reis de todo o mundo?",
+      "o": [
+        "Para anunciar o evangelho",
+        "Para reuni-los para a batalha do grande dia de Deus",
+        "Para promover a paz entre as nações"
+      ],
+      "a": 1,
+      "r": "Apocalipse 16:14"
+    },
+    {
+      "q": "Segundo a lição, o que é uma “alma” na Bíblia?",
+      "o": [
+        "Uma parte invisível que vive fora do corpo",
+        "A memória que os outros guardam de alguém",
+        "A pessoa inteira: corpo mais fôlego de vida"
+      ],
+      "a": 2,
+      "r": "Gênesis 2:7"
+    }
+  ],
+  "tf": [
+    {
+      "t": "Em Gênesis 3, a serpente afirmou que, ao comer do fruto, o ser humano não morreria e se tornaria semelhante a Deus, conhecendo o bem e o mal.",
+      "a": true,
+      "x": "",
+      "r": "Gênesis 3:4, 5"
+    },
+    {
+      "t": "Segundo o Salmo 146, quando o homem morre, seus pensamentos e planos continuam ativos entre os vivos.",
+      "a": false,
+      "x": "Ele volta ao pó e, naquele mesmo dia, acabam-se os seus planos.",
+      "r": "Salmo 146:4"
+    },
+    {
+      "t": "Em Isaías 38, é declarado que os mortos não louvam a Deus, mas os vivos é que podem fazê-lo.",
+      "a": true,
+      "x": "",
+      "r": "Isaías 38:18, 19"
+    },
+    {
+      "t": "Apocalipse 16 descreve três espíritos imundos semelhantes a rãs que saem para realizar sinais e enganar os reis da terra.",
+      "a": true,
+      "x": "",
+      "r": "Apocalipse 16:13, 14"
+    },
+    {
+      "t": "De acordo com Apocalipse 16, esses espíritos são enviados para promover paz entre as nações e evitar guerras.",
+      "a": false,
+      "x": "Eles reúnem os reis para a batalha do grande dia do Deus todo-poderoso.",
+      "r": "Apocalipse 16:14"
+    },
+    {
+      "t": "O ser humano não se tornou para sempre imortal porque não pôde mais comer do fruto da árvore da vida.",
+      "a": true,
+      "x": "",
+      "r": "Gênesis 3:22-24"
+    },
+    {
+      "t": "A salvação universal é uma doutrina bíblica.",
+      "a": false,
+      "x": "A Bíblia ensina que a vida eterna é para quem crê em Jesus; nem todos fazem essa escolha (João 3:16; 5:29).",
+      "r": "Os Resgatados, cap. 33"
+    },
+    {
+      "t": "A Bíblia diz que os espíritos de pessoas mortas que se apresentam aos familiares são espíritos de demônios, ou seja, são os anjos caídos.",
+      "a": true,
+      "x": "",
+      "r": "Os Resgatados, cap. 34"
+    }
+  ],
+  "questions_game": [
+    {
+      "q": "Segundo Gênesis 2:7, de que Deus formou o homem?",
+      "o": [
+        "Da água do rio",
+        "Do pó da terra",
+        "De uma pedra do jardim"
+      ],
+      "a": 1,
+      "r": "Gênesis 2:7"
+    },
+    {
+      "q": "O que Deus soprou nas narinas do homem?",
+      "o": [
+        "O fôlego de vida",
+        "Uma alma imortal",
+        "O vento do Éden"
+      ],
+      "a": 0,
+      "r": "Gênesis 2:7"
+    },
+    {
+      "q": "Como termina a frase de Gênesis 3:19: “Você é pó, e...”?",
+      "o": [
+        "“...ao Céu subirá”",
+        "“...para sempre viverá”",
+        "“...ao pó voltará”"
+      ],
+      "a": 2,
+      "r": "Gênesis 3:19"
+    },
+    {
+      "q": "Em João 5:28, 29, o que Jesus diz que acontecerá com os que estão nos túmulos?",
+      "o": [
+        "Ficarão ali para sempre",
+        "Ouvirão a voz Dele e sairão",
+        "Voltarão para visitar a família"
+      ],
+      "a": 1,
+      "r": "João 5:28, 29"
+    },
+    {
+      "q": "Segundo Eclesiastes 9:5, o que os mortos sabem?",
+      "o": [
+        "Nada",
+        "Tudo o que acontece na Terra",
+        "Somente o que acontece com a família"
+      ],
+      "a": 0,
+      "r": "Eclesiastes 9:5"
+    },
+    {
+      "q": "Segundo 1 Timóteo 6:16, quem é o único que é imortal?",
+      "o": [
+        "Os anjos",
+        "Os profetas",
+        "Deus"
+      ],
+      "a": 2,
+      "r": "1 Timóteo 6:15, 16"
+    },
+    {
+      "q": "Em Apocalipse 16:13, de onde saem os três espíritos imundos?",
+      "o": [
+        "Do fundo do mar",
+        "Da boca do dragão, da besta e do falso profeta",
+        "Das nuvens do céu"
+      ],
+      "a": 1,
+      "r": "Apocalipse 16:13"
+    },
+    {
+      "q": "Em João 8:44, como Jesus chama o diabo?",
+      "o": [
+        "Mentiroso e pai da mentira",
+        "Príncipe das nações",
+        "Senhor dos mortos"
+      ],
+      "a": 0,
+      "r": "João 8:44"
+    },
+    {
+      "q": "Segundo 1 Timóteo 4:1, o que alguns seguirão nos últimos tempos?",
+      "o": [
+        "Reis e governantes",
+        "Os costumes antigos",
+        "Espíritos enganadores e doutrinas de demônios"
+      ],
+      "a": 2,
+      "r": "1 Timóteo 4:1"
+    },
+    {
+      "q": "Segundo a lição, que filósofo grego ensinava que o corpo é uma casca que a alma abandona na morte?",
+      "o": [
+        "Aristóteles",
+        "Platão",
+        "Sócrates"
+      ],
+      "a": 1,
+      "r": "Eclesiastes 9:4-6"
+    }
+  ],
+  "tf_game": [
+    {
+      "t": "A intenção de Lúcifer ao levar Adão e Eva a pecarem era tomar posse da Terra e estabelecer seu reino aqui.",
+      "a": true,
+      "x": "",
+      "r": "Os Resgatados, cap. 33"
+    },
+    {
+      "t": "Como não pode salvar os pecadores em seus pecados, Deus deixa que o inimigo os destrua.",
+      "a": false,
+      "x": "O destino de ninguém fica nas mãos do inimigo. O juízo pertence a Deus, que é justo e misericordioso (Romanos 6:23).",
+      "r": "Os Resgatados, cap. 33"
+    },
+    {
+      "t": "Segundo Gênesis 2:7, Deus colocou uma alma imortal dentro do corpo de Adão.",
+      "a": false,
+      "x": "Deus soprou o fôlego de vida, e o homem se tornou um ser vivente.",
+      "r": "Gênesis 2:7"
+    },
+    {
+      "t": "Eclesiastes 9:5 diz que os vivos sabem que morrerão, mas os mortos nada sabem.",
+      "a": true,
+      "x": "",
+      "r": "Eclesiastes 9:5"
+    },
+    {
+      "t": "Segundo 1 Timóteo 6:16, Deus é o único que é imortal.",
+      "a": true,
+      "x": "",
+      "r": "1 Timóteo 6:15, 16"
+    },
+    {
+      "t": "Em João 5:28, 29, Jesus diz que os mortos já estão no Céu ouvindo a Sua voz.",
+      "a": false,
+      "x": "Jesus diz que os que estão nos túmulos ouvirão a Sua voz e sairão.",
+      "r": "João 5:28, 29"
+    }
+  ],
+  "who": {
+    "names": [
+      "A serpente",
+      "Eva",
+      "Deus",
+      "Jesus",
+      "Ezequias",
+      "Paulo",
+      "Jó"
+    ],
+    "items": [
+      {
+        "t": "Foi isto mesmo que Deus disse?",
+        "a": "A serpente",
+        "r": "Gênesis 3:1"
+      },
+      {
+        "t": "Podemos comer do fruto das árvores do jardim.",
+        "a": "Eva",
+        "r": "Gênesis 3:2"
+      },
+      {
+        "t": "Certamente não morrerão!",
+        "a": "A serpente",
+        "r": "Gênesis 3:4"
+      },
+      {
+        "t": "Você é pó, e ao pó voltará.",
+        "a": "Deus",
+        "r": "Gênesis 3:19"
+      },
+      {
+        "t": "Os vivos, somente os vivos, te louvam, como hoje estou fazendo.",
+        "a": "Ezequias",
+        "r": "Isaías 38:19"
+      },
+      {
+        "t": "Todos os que estiverem nos túmulos ouvirão a sua voz e sairão.",
+        "a": "Jesus",
+        "r": "João 5:28, 29"
+      },
+      {
+        "t": "Se Cristo não ressuscitou, inútil é a fé que vocês têm.",
+        "a": "Paulo",
+        "r": "1 Coríntios 15:17"
+      },
+      {
+        "t": "Logo me deitarei no pó.",
+        "a": "Jó",
+        "r": "Jó 7:21"
+      }
+    ]
+  },
+  "words": [
+    [
+      "SERPENTE",
+      "Quem contou a primeira mentira no Éden"
+    ],
+    [
+      "MENTIRA",
+      "“Certamente não morrerão!” foi a primeira"
+    ],
+    [
+      "FÔLEGO",
+      "O que Deus soprou nas narinas do homem"
+    ],
+    [
+      "ALMA",
+      "Na Bíblia, é a pessoa inteira, não uma parte dela"
+    ],
+    [
+      "IMORTAL",
+      "Só Deus é (1 Timóteo 6:16)"
+    ],
+    [
+      "ARMADILHA",
+      "Título da lição: engano preparado pelo inimigo"
+    ],
+    [
+      "SEPULTURA",
+      "Segundo Isaías 38:18, ela não pode louvar a Deus"
+    ],
+    [
+      "ENGANO",
+      "Especialidade do inimigo, que se disfarça de luz"
+    ],
+    [
+      "VERDADE",
+      "O que Deus revela na Bíblia a quem a procura"
+    ],
+    [
+      "ÁRVORE",
+      "A da vida ficou fora do alcance depois do pecado"
+    ]
+  ],
+  "order": [
+    {
+      "t": "A primeira mentira",
+      "r": "Gênesis 3:1-6",
+      "e": [
+        "A serpente questiona o que Deus disse",
+        "Eva responde que comer traria a morte",
+        "A serpente garante que não morrerão",
+        "Eva come do fruto e dá a Adão"
+      ]
+    },
+    {
+      "t": "Do pó à ressurreição",
+      "r": "Gênesis 2:7; 3:19; Eclesiastes 9:5; João 5:28, 29",
+      "e": [
+        "Deus forma o homem e sopra o fôlego",
+        "O homem peca e ouve: “ao pó voltará”",
+        "Quem morre descansa sem saber de nada",
+        "Jesus chama e os mortos saem dos túmulos"
+      ]
+    }
+  ],
+  "report": [
+    {
+      "t": "Repórter no Éden: conte a conversa entre a serpente e Eva e qual foi a mentira dita ali.",
+      "r": "Gênesis 3:1-5"
+    },
+    {
+      "t": "Checagem de fatos: o que o Salmo 146:4 e Isaías 38:18, 19 dizem sobre quem morreu?",
+      "r": "Salmo 146:4; Isaías 38:18, 19"
+    },
+    {
+      "t": "Alerta: explique o aviso de Apocalipse 16:13, 14 sobre espíritos que fazem sinais para enganar.",
+      "r": "Apocalipse 16:13, 14"
+    },
+    {
+      "t": "Boa notícia: explique a esperança da ressurreição que Jesus prometeu.",
+      "r": "João 5:28, 29"
+    }
+  ],
+  "testimony": "Que ideia sobre a morte você já viu em um filme, série ou música, e o que responderia a um amigo usando um texto da Bíblia?",
+  "theme": {
+    "help": "Bíblia",
+    "helpText": "Você conferiu a ideia na Palavra de Deus e não caiu no engano!",
+    "trouble": "Armadilha!",
+    "troubleText": "A mentira parecia bonita e você acreditou sem conferir na Bíblia!"
+  },
+  "color": "#2EE6A8"
+}

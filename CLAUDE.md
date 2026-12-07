@@ -13,6 +13,16 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - **Interface em português do Brasil**, para adolescentes de 12 a 14 anos, e legível numa TV a 3 m.
 - **Identidade visual "Passaporte do Céu"** (Filipenses 3:20), igual na plataforma e no `publico/estilo.css`: fundo tinta-índigo `#181634`, painéis `#242150`, texto `#f7f2e8` e ouro `#ffc94d` nas ações. Títulos em Big Shoulders Display, texto em Atkinson Hyperlegible Next e rótulos e datas em Space Mono. As lições são carimbos de visto (moldura dupla na cor da lição, levemente inclinados, com "Concluída" nas que já passaram). Os selos e as peças conquistadas seguem o mesmo carimbo, e o painel do juvenil é a página de identidade do passaporte (`linhaPassaporte()` em `app/layout.php`).
 
+## Classes
+
+- São **duas classes separadas**: Pré-adolescentes (`pre`, os "Juvenis" de sempre) e Adolescentes (`adol`). A lista fica em `CLASSES`, em `app/classes.php`. Cada classe tem as suas lições, turma, chamada, visitantes, XP, meta e ranking.
+- **Lições:** `data/` é dos Pré-adolescentes (e é o que o `build.py` embute nas versões estáticas) e `data/adolescentes/` é dos Adolescentes, no mesmo formato (`capa.json` + `lNN.json`). `python tools/validar_licoes.py [pasta]` confere o formato do `data/SCHEMA.md`.
+- **Banco:** a coluna `classe` existe em `trimestres` (um ativo por classe), `juvenis`, `visitantes`, `aulas`, `metas` e `usuarios`. `presencas`, `pontuacao` e `compras` seguem o juvenil. O nome do juvenil continua único entre as duas classes.
+- **`classeAtual()`** diz a classe em uso e **toda consulta de turma, XP ou lição filtra por ela**. Professor com `usuarios.classe` preenchida fica preso à sua classe. Com `NULL` ele é das duas: escolhe em `publico/classe.php` e a escolha fica no cookie `juvenis_classe` do aparelho (a TV de cada sala abre na sua classe). Na área do juvenil vale a classe do próprio juvenil (`usarClasse()`).
+- **Capa da revista:** `publico/capas/pre.jpg` e `adol.jpg` (672 px de largura) aparecem na tela inicial via `DATA.capa.img`, só no servidor. Os arquivos ficam fora do Git, porque a capa é da editora. Sem o arquivo, a tela fica sem capa.
+- No JS, `BOOT.classe` muda a chave do `localStorage` (`-srv-adol`), `DATA.capa.group` é o nome da classe e `BOOT.trocar` é o link "Trocar classe".
+- As lições dos Adolescentes vieram do **Auxiliar do professor** (Roteiro Teen, comentário *Os Resgatados*), que não traz o texto do verso, as seções diárias nem a resposta do desafio. O verso é o Texto-Chave na NVI, a mensagem central é a frase do sumário e as seções diárias seguem os nomes do Roteiro Teen. O "Material do PG" ficou de fora.
+
 ## Arquitetura do `src/plataforma.src.html`
 
 **Dados**
@@ -68,7 +78,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 ## Servidor (`publico/`, `app/`, `banco/`)
 
 - **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `equipados`, `codigo_hash`, `ativo`), `presencas` (sem linha = presente), `visitantes` (por dia), `aulas` (sábados registrados), `pontuacao` (o que cada juvenil fez em cada dia), `compras` (itens da loja) e `metas` (meta de XP da turma por mês).
-- `php banco/instalar.php` cria as tabelas e importa ou atualiza o `data/`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário).
+- `php banco/instalar.php` cria as tabelas, faz as migrações e importa ou atualiza o `data/` e o `data/adolescentes/`. **No `schema.sql`, não use `;` dentro de comentário**: o instalador separa os comandos por `;`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário; `--classe=pre|adol|todas` define a classe do professor).
 - `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
 - As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.
 - **Avatares** (`app/avatar.php`): ilustração em SVG montada a partir de um código `genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo`, validado por `avatarLer()`. O `publico/avatar.php?a=` desenha o SVG (público, com cache longo). `imagemDoJuvenil()` decide entre avatar e foto. As roupas são sempre de manga e gola fechada: **mantenha assim ao criar opções novas** (é um software de igreja).
@@ -99,7 +109,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
 | `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
-| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Só roda com `JUVENIS_URL` definida |
+| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida |
 
 As capturas de tela ficam em `tests/out/`.
 
@@ -120,6 +130,14 @@ As capturas de tela ficam em `tests/out/`.
 - [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
 - [ ] **Revisar as perguntas extras do jogo** (`questions_game` e `tf_game` nas 13 lições). Foram escritas a partir do `data/` e dos textos bíblicos e ainda não foram conferidas com a revista.
 - [ ] Testar com a turma as regras novas do jogo (2026-11) e ver se 5 degraus cabem no tempo da aula.
+- [ ] **Revisar as lições dos Adolescentes** (`data/adolescentes/`):
+  - Os versos e as falas do "Quem disse?" foram escritos na NVI de memória. Conferir com a Bíblia.
+  - As explicações das afirmações falsas do quiz vieram do que se sabe de *Os Resgatados*, sem o livro em mãos.
+  - O título do trimestre em `capa.json` ("Do grande conflito à Terra renovada") e a introdução foram criados aqui, não são da revista.
+  - Conferir as seções diárias com o Roteiro Teen do aluno, quando houver o PDF.
+  - A lição 6 (anticristo) usa as afirmações do quiz oficial sobre igrejas. Ver se o tom está adequado para a TV.
+- [ ] O Manual dos Juvenis do 4º trimestre (PDF novo em "Lições ES/Pré Adolescentes") ainda não foi comparado com o `data/`.
+- [ ] As versões estáticas (`dist/plataforma.html`, `dist/index.html`) só têm os Pré-adolescentes.
 - [ ] **Revisar o conteúdo em `data/`:**
   - As lições 1 e 2 estão sem a resposta do desafio da semana.
   - As respostas das lições 3 e 5 a 13 foram reconstruídas a partir dos PDFs e precisam ser conferidas.

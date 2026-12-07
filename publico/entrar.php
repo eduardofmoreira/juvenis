@@ -30,7 +30,7 @@ cabecalho('Entrar');
 ?>
 <div class="estreito" style="margin:24px auto">
   <h1>Entrar</h1>
-  <p class="muted">Plataforma da Escola Sabatina dos Juvenis.</p>
+  <p class="muted">Plataforma da Escola Sabatina dos Pré-adolescentes e dos Adolescentes.</p>
   <?php if ($erro): ?><div class="aviso erro"><?= e($erro) ?></div><?php endif; ?>
   <form method="post" class="painel" action="entrar.php">
     <?= campoCsrf() ?>

@@ -1,14 +1,15 @@
 <?php
-/* Área administrativa: cadastrar, editar e excluir um juvenil (nome, nascimento, avatar e foto). */
+/* Área administrativa: cadastrar, editar e excluir um juvenil da classe em uso (nome, nascimento, avatar e foto). */
 require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
 
 $id = isset($_REQUEST['id']) ? (int) $_REQUEST['id'] : 0;
-$juvenil = ['id' => 0, 'nome' => '', 'data_nascimento' => '', 'foto' => null, 'avatar' => avatarSortear(), 'mostrar' => 'avatar', 'equipados' => null, 'codigo_hash' => null, 'ativo' => 1];
+$juvenil = ['id' => 0, 'nome' => '', 'data_nascimento' => '', 'foto' => null, 'avatar' => avatarSortear(), 'mostrar' => 'avatar', 'equipados' => null, 'codigo_hash' => null, 'ativo' => 1, 'classe' => classeAtual()];
+$trocaClasse = podeTrocarClasse($usuario); // só o professor das duas classes passa alguém de uma para a outra
 if ($id) {
-    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, codigo_hash, ativo FROM juvenis WHERE id = ?');
-    $st->execute([$id]);
+    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, codigo_hash, ativo, classe FROM juvenis WHERE id = ? AND classe = ?');
+    $st->execute([$id, classeAtual()]);
     $juvenil = $st->fetch();
     if (!$juvenil) {
         avisar('Esse juvenil não existe mais.', 'erro');
@@ -35,6 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $juvenil['nome'] = limparNome(isset($_POST['nome']) ? $_POST['nome'] : '');
         $juvenil['ativo'] = !empty($_POST['ativo']) ? 1 : 0;
+        if ($trocaClasse && classeValida(isset($_POST['classe']) ? $_POST['classe'] : null)) {
+            $juvenil['classe'] = $_POST['classe'];
+        }
         $juvenil['avatar'] = isset($_POST['avatar']) ? avatarBase($_POST['avatar']) : null;
         $juvenil['mostrar'] = isset($_POST['mostrar']) && $_POST['mostrar'] === 'foto' ? 'foto' : 'avatar';
         $nascimentoDigitado = isset($_POST['data_nascimento']) ? trim($_POST['data_nascimento']) : '';
@@ -46,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st = db()->prepare('SELECT id FROM juvenis WHERE nome = ? AND id <> ?');
             $st->execute([$juvenil['nome'], $id]);
             if ($st->fetchColumn()) {
-                $erros[] = 'Já existe um juvenil com esse nome. Acrescente o sobrenome para diferenciar.';
+                $erros[] = 'Já existe alguém com esse nome (nesta ou na outra classe). Acrescente o sobrenome para diferenciar.';
             }
         }
 
@@ -77,16 +81,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $foto = null;
             }
             if ($id) {
-                db()->prepare('UPDATE juvenis SET nome = ?, data_nascimento = ?, foto = ?, avatar = ?, mostrar = ?, ativo = ? WHERE id = ?')
-                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $id]);
+                db()->prepare('UPDATE juvenis SET nome = ?, data_nascimento = ?, foto = ?, avatar = ?, mostrar = ?, ativo = ?, classe = ? WHERE id = ?')
+                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe'], $id]);
             } else {
-                db()->prepare('INSERT INTO juvenis (nome, data_nascimento, foto, avatar, mostrar, ativo) VALUES (?, ?, ?, ?, ?, ?)')
-                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo']]);
+                db()->prepare('INSERT INTO juvenis (nome, data_nascimento, foto, avatar, mostrar, ativo, classe) VALUES (?, ?, ?, ?, ?, ?, ?)')
+                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe']]);
             }
             if ($fotoAntiga && $fotoAntiga !== $foto) {
                 apagarFoto($fotoAntiga);
             }
-            avisar($juvenil['nome'] . ($id ? ' foi atualizado.' : ' foi cadastrado.'));
+            avisar($juvenil['nome'] . ($juvenil['classe'] !== classeAtual()
+                ? ' agora está na classe ' . nomeDaClasse($juvenil['classe']) . '.'
+                : ($id ? ' foi atualizado.' : ' foi cadastrado.')));
             redirecionar('./');
         }
     }
@@ -133,7 +139,7 @@ function opcoes($campo, array $lista, $atual)
     return $h . '</select>';
 }
 
-$titulo = $id ? 'Editar juvenil' : 'Cadastrar juvenil';
+$titulo = ($id ? 'Editar cadastro' : 'Cadastrar') . ' · ' . nomeDaClasse(classeAtual());
 cabecalho($titulo, '../', $usuario);
 ?>
 <p><a href="./">← Voltar para a lista</a></p>
@@ -209,6 +215,14 @@ cabecalho($titulo, '../', $usuario);
 
   <label class="check"><input type="checkbox" name="ativo" value="1" <?= $juvenil['ativo'] ? 'checked' : '' ?>> Ativo na turma</label>
   <p class="dica">Desmarque quando o juvenil sair da classe: ele some da chamada, mas o cadastro continua guardado.</p>
+<?php if ($trocaClasse): ?>
+
+  <label for="classe">Classe</label>
+  <select id="classe" name="classe">
+    <?php foreach (CLASSES as $c => $info): ?><option value="<?= e($c) ?>"<?= $juvenil['classe'] === $c ? ' selected' : '' ?>><?= e($info['nome']) ?></option><?php endforeach; ?>
+  </select>
+  <p class="dica">Troque quando ele passar de classe. O XP, os talentos e os itens da loja vão junto.</p>
+<?php endif; ?>
 
   <div class="acoes">
     <button type="submit"><?= $id ? 'Salvar alterações' : 'Cadastrar' ?></button>
@@ -253,7 +267,7 @@ cabecalho($titulo, '../', $usuario);
 <form method="post" action="juvenil.php?id=<?= $id ?>" onsubmit="return confirm('Excluir <?= e(addslashes($juvenil['nome'])) ?> do cadastro? A foto e as presenças também serão apagadas.');">
   <?= campoCsrf() ?>
   <input type="hidden" name="acao" value="excluir">
-  <button type="submit" class="perigo">Excluir juvenil</button>
+  <button type="submit" class="perigo">Excluir do cadastro</button>
 </form>
 <?php endif; ?>
 

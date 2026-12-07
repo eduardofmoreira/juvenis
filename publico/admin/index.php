@@ -1,10 +1,12 @@
 <?php
-/* Área administrativa: lista dos juvenis cadastrados. */
+/* Área administrativa: lista dos juvenis cadastrados na classe em uso. */
 require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
 
-$juvenis = db()->query('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, ativo FROM juvenis ORDER BY ativo DESC, nome')->fetchAll();
+$st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, ativo FROM juvenis WHERE classe = ? ORDER BY ativo DESC, nome');
+$st->execute([classeAtual()]);
+$juvenis = $st->fetchAll();
 $ativos = 0;
 foreach ($juvenis as $j) {
     $ativos += (int) $j['ativo'];
@@ -12,17 +14,17 @@ foreach ($juvenis as $j) {
 $mesAtual = date('m');
 $resumos = xpResumoTodos();
 
-cabecalho('Juvenis', '../', $usuario);
+cabecalho('Turma', '../', $usuario);
 ?>
 <div class="barra">
-  <h1>Juvenis</h1>
-  <div><a class="btn alt" href="pontos.php">Pontos do sábado</a><a class="btn" href="juvenil.php">+ Cadastrar juvenil</a></div>
+  <h1><?= e(nomeDaClasse(classeAtual())) ?></h1>
+  <div><a class="btn alt" href="pontos.php">Pontos do sábado</a><a class="btn" href="juvenil.php">+ Cadastrar</a></div>
 </div>
-<p class="muted"><?= $ativos ?> ativo<?= $ativos === 1 ? '' : 's' ?> na turma. Os ativos aparecem na chamada da plataforma, no sorteio e no jogo.</p>
+<p class="muted"><?= $ativos ?> ativo<?= $ativos === 1 ? '' : 's' ?> na turma. Os ativos aparecem na chamada da plataforma, no sorteio e no jogo.<?php if (podeTrocarClasse($usuario)): ?> Para ver a outra classe, use <a href="../classe.php">Trocar classe</a>.<?php endif; ?></p>
 
 <section class="painel">
 <?php if (!$juvenis): ?>
-  <p>Nenhum juvenil cadastrado ainda. <a href="juvenil.php">Cadastre o primeiro</a>.</p>
+  <p>Ninguém cadastrado nesta classe ainda. <a href="juvenil.php">Cadastre o primeiro</a>.</p>
 <?php else: ?>
   <ul class="lista">
   <?php foreach ($juvenis as $j):

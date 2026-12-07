@@ -46,7 +46,7 @@ async def excluir(pg, nome):
         return
     await link.first.click()
     pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
-    await pg.click('button:has-text("Excluir juvenil")')
+    await pg.click('button:has-text("Excluir do cadastro")')
     await pg.wait_for_load_state()
 
 
@@ -60,7 +60,7 @@ async def xp_e_loja(b, pg):
     # professor registra o sábado
     await pg.goto(URL + 'admin/pontos.php?data=' + hoje)
     li = pg.locator('ul.pontos li', has_text='Teste Bruno')
-    check('2 acertos no jogo' in await li.inner_text(), 'pontos mostra os acertos do jogo')
+    check('2 acertos no jogo' in (await li.inner_text()).lower(), 'pontos mostra os acertos do jogo')  # o selo é exibido em maiúsculas
     for chip in ('Bíblia', 'Verso', 'Desafio'):
         await li.locator('label.tog', has_text=chip).click()
     await li.locator('select[name$="[dias]"]').select_option('7')
@@ -190,7 +190,15 @@ async def main():
         await pg.fill('#senha', SENHA)
         await pg.click('button:has-text("Entrar")')
         await pg.wait_for_load_state()
+        # professor das duas classes escolhe a classe no primeiro acesso do aparelho
+        duas = 'classe.php' in pg.url
+        if duas:
+            await pg.click('button[value="pre"]')
+            await pg.wait_for_load_state()
         check(await pg.evaluate('!!window.BOOT && DATA.lessons.length === 13'), 'plataforma carrega as 13 lições do banco')
+        check(await pg.evaluate('BOOT.classe === "pre" && DATA.capa.group === "Pré-adolescentes"'), 'abre na classe dos Pré-adolescentes')
+        capa = pg.locator('img.cover')
+        check(await capa.count() == 1 and await capa.evaluate('i => i.complete && i.naturalWidth > 0'), 'capa da revista aparece na tela inicial')
         cookies = {c['name'] for c in await ctx.cookies()}
         check('juvenis_lembrar' in cookies, 'cookie "manter conectado" criado')
 
@@ -230,7 +238,7 @@ async def main():
         check(await img_b.evaluate('i => i.complete && i.naturalWidth > 0'), 'avatar.php desenha o SVG')
         check(await pg.locator('li', has_text='Teste Bruno').locator('text=14/03/2012').count() == 1, 'aceita data digitada como dd/mm/aaaa')
         await cadastrar(pg, 'Teste Bruno')
-        check(await pg.locator('text=Já existe um juvenil com esse nome').count() == 1, 'recusa nome repetido')
+        check(await pg.locator('text=Já existe alguém com esse nome').count() == 1, 'recusa nome repetido')
         await pg.goto(URL + 'admin/')
         await pg.screenshot(path='tests/out/srv_admin_lista.png', full_page=True)
 
@@ -288,6 +296,50 @@ async def main():
         # 4b. XP, loja e área do juvenil
         await xp_e_loja(b, pg)
         await pg.goto(URL)
+
+        # 4c. as duas classes ficam separadas
+        if duas:
+            titulo_pre = await pg.evaluate('DATA.lessons[0].title')
+            store_pre = await pg.evaluate('STORE')
+            await pg.click('a:has-text("Trocar classe")')
+            await pg.click('button[value="adol"]')
+            await pg.wait_for_load_state()
+            check(await pg.evaluate('BOOT.classe === "adol" && DATA.capa.group === "Adolescentes" && DATA.lessons.length === 13'), 'troca para a classe dos Adolescentes, com as 13 lições dela')
+            check(await pg.evaluate('DATA.lessons[0].title') != titulo_pre and await pg.evaluate('STORE') != store_pre, 'lições e dados salvos no aparelho são outros')
+            check(not await pg.evaluate('S.roster.some(r => /^Teste /.test(r.name))'), 'turma dos Pré-adolescentes não aparece na chamada dos Adolescentes')
+            check(await pg.evaluate('BOOT.xp.ranking.every(r => !/^Teste /.test(r.name))'), 'ranking dos Adolescentes não mistura as classes')
+            capa = pg.locator('img.cover')
+            check(await capa.count() == 1 and await capa.evaluate('i => i.complete && i.naturalWidth > 0') and 'adol' in await capa.get_attribute('src'), 'capa dos Adolescentes na tela inicial')
+            await pg.screenshot(path='tests/out/srv_home_adol.png', full_page=True)
+            await pg.set_viewport_size({'width': 1920, 'height': 1080})
+            await pg.evaluate('S.tv = true; save(); render()')
+            await pg.wait_for_timeout(400)
+            over = await pg.evaluate('(() => { const a = document.getElementById("app"), d = document.documentElement; return [a.scrollHeight - a.clientHeight, d.scrollWidth - d.clientWidth, d.scrollHeight - d.clientHeight] })()')
+            check(max(over) <= 2, f'tela inicial com capa cabe no Modo TV {over}')
+            await pg.screenshot(path='tests/out/srv_home_adol_tv.png')
+            await pg.evaluate('S.tv = false; save(); render()')
+            await pg.set_viewport_size({'width': 1280, 'height': 900})
+            await pg.goto(URL + 'admin/')
+            check(await pg.locator('li', has_text='Teste Bruno').count() == 0, 'cadastro dos Adolescentes não lista os Pré-adolescentes')
+            # passa a Ana para os Adolescentes e traz de volta
+            await pg.goto(URL + 'classe.php')
+            await pg.click('button[value="pre"]')
+            await pg.goto(URL + 'admin/')
+            await pg.locator('li', has_text='Teste Ana Foto').locator('a:has-text("Editar")').click()
+            await pg.select_option('#classe', 'adol')
+            await pg.click('button:has-text("Salvar alterações")')
+            await pg.wait_for_load_state()
+            check(await pg.locator('text=agora está na classe Adolescentes').count() == 1 and await pg.locator('li', has_text='Teste Ana Foto').count() == 0, 'juvenil passa para a outra classe')
+            await pg.goto(URL + 'classe.php')
+            await pg.click('button[value="adol"]')
+            await pg.goto(URL + 'admin/')
+            await pg.locator('li', has_text='Teste Ana Foto').locator('a:has-text("Editar")').click()
+            await pg.select_option('#classe', 'pre')
+            await pg.click('button:has-text("Salvar alterações")')
+            await pg.goto(URL + 'classe.php')
+            await pg.click('button[value="pre"]')
+            await pg.goto(URL)
+            check(await pg.evaluate('BOOT.classe === "pre" && S.roster.some(r => r.name === "Teste Ana Foto")'), 'volta para os Pré-adolescentes com a turma completa')
 
         # 5. remover visitante e limpar
         await pg.click('button:has-text("Remover visitantes")')

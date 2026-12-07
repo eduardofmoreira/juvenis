@@ -57,10 +57,12 @@ function xpTrimestre($data)
     return substr($data, 0, 4) . '-' . (int) ceil((int) substr($data, 5, 2) / 3);
 }
 
-/** Dias de aula registrados (sábados que o professor salvou), em ordem. */
+/** Dias de aula da classe em uso (sábados que o professor salvou), em ordem. */
 function xpAulas()
 {
-    return db()->query('SELECT data FROM aulas ORDER BY data')->fetchAll(PDO::FETCH_COLUMN);
+    $st = db()->prepare('SELECT data FROM aulas WHERE classe = ? ORDER BY data');
+    $st->execute([classeAtual()]);
+    return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
 /** Linhas de pontuação (de um juvenil ou de todos), já com a presença. */
@@ -239,12 +241,14 @@ function xpResumo($juvenilId)
     return xpCalcular(isset($linhas[$juvenilId]) ? $linhas[$juvenilId] : [], isset($gastos[$juvenilId]) ? $gastos[$juvenilId] : 0);
 }
 
-/** Resumo de todos: [juvenil_id => resumo]. */
+/** Resumo de todos os juvenis da classe em uso: [juvenil_id => resumo]. */
 function xpResumoTodos()
 {
     $linhas = xpLinhas();
     $gastos = xpGastos();
-    $ids = db()->query('SELECT id FROM juvenis')->fetchAll(PDO::FETCH_COLUMN);
+    $st = db()->prepare('SELECT id FROM juvenis WHERE classe = ?');
+    $st->execute([classeAtual()]);
+    $ids = $st->fetchAll(PDO::FETCH_COLUMN);
     $aulas = xpAulas();
     $r = [];
     foreach ($ids as $id) {
@@ -255,13 +259,15 @@ function xpResumoTodos()
 }
 
 /**
- * Ranking do trimestre (juvenis ativos), do maior XP para o menor.
+ * Ranking do trimestre (juvenis ativos da classe em uso), do maior XP para o menor.
  * Cada linha: id, nome, avatar (código com itens), xp_trimestre, xp, nivel, nivel_nome.
  */
 function xpRanking(?array $resumos = null)
 {
     $resumos = $resumos ?: xpResumoTodos();
-    $juvenis = db()->query('SELECT id, nome, avatar, equipados, foto, mostrar FROM juvenis WHERE ativo = 1 ORDER BY nome')->fetchAll();
+    $st = db()->prepare('SELECT id, nome, avatar, equipados, foto, mostrar FROM juvenis WHERE ativo = 1 AND classe = ? ORDER BY nome');
+    $st->execute([classeAtual()]);
+    $juvenis = $st->fetchAll();
     $lista = [];
     foreach ($juvenis as $j) {
         $x = $resumos[(int) $j['id']];
@@ -276,12 +282,12 @@ function xpRanking(?array $resumos = null)
     return $lista;
 }
 
-/** Meta da turma no mês: alvo, prêmio e quanto a turma já somou. */
+/** Meta da classe em uso no mês: alvo, prêmio e quanto a turma já somou. */
 function xpMeta(?array $resumos = null, $mes = null)
 {
     $mes = $mes ?: substr(hoje(), 0, 7);
-    $st = db()->prepare('SELECT alvo, premio FROM metas WHERE mes = ?');
-    $st->execute([$mes]);
+    $st = db()->prepare('SELECT alvo, premio FROM metas WHERE classe = ? AND mes = ?');
+    $st->execute([classeAtual(), $mes]);
     $m = $st->fetch() ?: ['alvo' => XP_META_PADRAO, 'premio' => ''];
     $resumos = $resumos ?: xpResumoTodos();
     $atual = 0;

@@ -7,3 +7,9 @@ config/config.php
 armazenamento/fotos/*
 !armazenamento/fotos/.gitkeep
 .idea/workspace.xml
+
+# cópias de segurança do banco
+armazenamento/backup/
+
+# capas das revistas (imagens da editora, só no servidor)
+publico/capas/

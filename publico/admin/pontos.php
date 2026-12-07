@@ -7,6 +7,7 @@
 require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
+$classe = classeAtual();
 
 /** Sábado de hoje ou o último que passou. */
 function ultimoSabado()
@@ -31,10 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         avisar('A página ficou aberta tempo demais. Confira e salve de novo.', 'erro');
     } elseif ($acao === 'salvar') {
         $marcados = isset($_POST['j']) && is_array($_POST['j']) ? $_POST['j'] : [];
-        $ids = db()->query('SELECT id FROM juvenis WHERE ativo = 1')->fetchAll(PDO::FETCH_COLUMN);
+        $st = db()->prepare('SELECT id FROM juvenis WHERE ativo = 1 AND classe = ?');
+        $st->execute([$classe]);
+        $ids = $st->fetchAll(PDO::FETCH_COLUMN);
         $pdo = db();
         $pdo->beginTransaction();
-        $pdo->prepare('INSERT IGNORE INTO aulas (data) VALUES (?)')->execute([$data]);
+        $pdo->prepare('INSERT IGNORE INTO aulas (classe, data) VALUES (?, ?)')->execute([$classe, $data]);
         $pont = $pdo->prepare(
             'INSERT INTO pontuacao (juvenil_id, data, biblia, dias_estudo, verso, desafio, visitantes) VALUES (?, ?, ?, ?, ?, ?, ?)
              ON DUPLICATE KEY UPDATE biblia = VALUES(biblia), dias_estudo = VALUES(dias_estudo), verso = VALUES(verso),
@@ -62,24 +65,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($acao === 'apagar') {
         $pdo = db();
         $pdo->beginTransaction();
-        $pdo->prepare('DELETE FROM aulas WHERE data = ?')->execute([$data]);
-        $pdo->prepare('UPDATE pontuacao SET biblia = 0, dias_estudo = 0, verso = 0, desafio = 0, visitantes = 0 WHERE data = ?')->execute([$data]);
-        $pdo->prepare('DELETE FROM pontuacao WHERE data = ? AND acertos = 0')->execute([$data]);
+        $pdo->prepare('DELETE FROM aulas WHERE classe = ? AND data = ?')->execute([$classe, $data]);
+        $pdo->prepare('UPDATE pontuacao p JOIN juvenis j ON j.id = p.juvenil_id
+                          SET p.biblia = 0, p.dias_estudo = 0, p.verso = 0, p.desafio = 0, p.visitantes = 0
+                        WHERE p.data = ? AND j.classe = ?')->execute([$data, $classe]);
+        $pdo->prepare('DELETE p FROM pontuacao p JOIN juvenis j ON j.id = p.juvenil_id
+                        WHERE p.data = ? AND p.acertos = 0 AND j.classe = ?')->execute([$data, $classe]);
         $pdo->commit();
         avisar('O registro de ' . date('d/m/Y', strtotime($data)) . ' foi apagado. Os acertos no jogo continuam valendo.');
     } elseif ($acao === 'meta') {
         $mes = isset($_POST['mes']) && preg_match('/^\d{4}-\d{2}$/', $_POST['mes']) ? $_POST['mes'] : substr(hoje(), 0, 7);
         $alvo = max(10, min(100000, isset($_POST['alvo']) ? (int) $_POST['alvo'] : XP_META_PADRAO));
         $premio = mb_substr(trim(isset($_POST['premio']) ? $_POST['premio'] : ''), 0, 120);
-        db()->prepare('INSERT INTO metas (mes, alvo, premio) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE alvo = VALUES(alvo), premio = VALUES(premio)')
-            ->execute([$mes, $alvo, $premio]);
+        db()->prepare('INSERT INTO metas (classe, mes, alvo, premio) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE alvo = VALUES(alvo), premio = VALUES(premio)')
+            ->execute([$classe, $mes, $alvo, $premio]);
         avisar('Meta de ' . xpNomeMes($mes) . ' salva.');
     }
     redirecionar('pontos.php?data=' . $data);
 }
 
-$st = db()->prepare('SELECT 1 FROM aulas WHERE data = ?');
-$st->execute([$data]);
+$st = db()->prepare('SELECT 1 FROM aulas WHERE classe = ? AND data = ?');
+$st->execute([$classe, $data]);
 $registrado = (bool) $st->fetchColumn();
 
 $st = db()->prepare(
@@ -88,10 +94,10 @@ $st = db()->prepare(
        FROM juvenis j
        LEFT JOIN pontuacao p ON p.juvenil_id = j.id AND p.data = ?
        LEFT JOIN presencas pr ON pr.juvenil_id = j.id AND pr.data = ?
-      WHERE j.ativo = 1
+      WHERE j.ativo = 1 AND j.classe = ?
       ORDER BY j.nome'
 );
-$st->execute([$data, $data]);
+$st->execute([$data, $data, $classe]);
 $juvenis = $st->fetchAll();
 $resumos = xpResumoTodos();
 $meta = xpMeta($resumos);
@@ -103,7 +109,7 @@ function chip($nome, $rotulo, $marcado)
 
 cabecalho('Pontos do sábado', '../', $usuario);
 ?>
-<h1>Pontos do sábado</h1>
+<h1>Pontos do sábado · <?= e(nomeDaClasse($classe)) ?></h1>
 
 <form method="get" class="barra">
   <div>

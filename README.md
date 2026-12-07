@@ -20,7 +20,9 @@ Há duas formas de publicar:
 ```
 src/plataforma.src.html   código-fonte (HTML + CSS + JS em um arquivo; /*DATA*/ é trocado no build)
 data/capa.json            tema do trimestre
-data/l01.json … l13.json  conteúdo de cada lição (formato em data/SCHEMA.md)
+data/l01.json … l13.json  conteúdo de cada lição dos Pré-adolescentes (formato em data/SCHEMA.md)
+data/adolescentes/        capa.json e l01.json … l13.json da classe dos Adolescentes
+tools/validar_licoes.py   confere se as lições seguem o data/SCHEMA.md
 build.py                  monta dist/ (dados + CSS para navegador antigo + JS via Babel)
 tools/                    Babel (JS -> Chromium 47) e verificador de sintaxe
 tests/                    testes com Playwright (Chromium) + run_all.sh
@@ -59,10 +61,13 @@ Requisitos: PHP 7.4 ou mais novo com `pdo_mysql` e `gd` (e `exif`, opcional, par
 cp config/config.exemplo.php config/config.php          # e ajuste o acesso ao banco
 php banco/instalar.php                                    # cria o banco/tabelas e importa data/*.json
 php banco/criar-usuario.php seu-usuario "Seu nome"        # login da plataforma e da área administrativa
+php banco/criar-usuario.php prof-adol "Nome" --classe=adol  # professor só dos Adolescentes (pre, adol ou todas)
 ```
 
 - **No WAMP:** abra `http://localhost/juvenis-projeto/`. O `.htaccess` da raiz manda tudo para `publico/`. Para a TV acessar pela rede, o `httpd-vhosts.conf` precisa liberar a pasta (`Require all granted`), como já é feito para o `task-hub`.
 - **No servidor:** aponte o DocumentRoot para `publico/`. Envie também `app/`, `banco/`, `config/config.php`, `data/` e `dist/plataforma.servidor.html`. A pasta `armazenamento/fotos/` precisa ter permissão de escrita para o PHP. Use HTTPS: os cookies de login viram `Secure` sozinhos.
+- **Duas classes:** Pré-adolescentes e Adolescentes têm lições, turma, chamada, XP, meta e ranking separados. O professor das duas escolhe a classe ao entrar (fica guardada no aparelho) e troca em "Trocar classe". Ao atualizar um servidor antigo, rode `php banco/instalar.php`: ele cria as colunas novas e deixa tudo o que já existia nos Pré-adolescentes.
+- **Capa na tela inicial:** coloque a capa da revista em `publico/capas/pre.jpg` e `publico/capas/adol.jpg`. Elas não vão para o Git.
 - **Lições corrigidas em `data/`?** Rode `php banco/instalar.php` de novo: ele atualiza as lições sem mexer nos juvenis nem na chamada.
 - **Mudou o `src/`?** Rode `python3 build.py` e envie o `dist/plataforma.servidor.html` novo. O PHP não precisa de Node nem de Python.
 

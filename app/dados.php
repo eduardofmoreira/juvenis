@@ -1,15 +1,20 @@
 <?php
 /*
  * Consultas usadas pela plataforma (index.php e api.php).
+ * Tudo aqui é da classe em uso (classeAtual(), em app/classes.php).
  */
 
 /**
- * Conteúdo do trimestre ativo no mesmo formato que o build.py usava:
- * {capa: {quarter, year, period, intro, lessons[]}, lessons: [...]}.
+ * Conteúdo do trimestre ativo da classe no mesmo formato que o build.py usa:
+ * {capa: {quarter, year, period, intro, lessons[], group, img}, lessons: [...]}.
+ * "group" é o nome da classe e "img" a capa da revista (publico/capas/), quando existe.
  */
 function dadosDasLicoes()
 {
-    $t = db()->query('SELECT id, ano, periodo, titulo, introducao FROM trimestres WHERE ativo = 1 ORDER BY ano DESC, id DESC LIMIT 1')->fetch();
+    $classe = classeAtual();
+    $st = db()->prepare('SELECT id, ano, periodo, titulo, introducao FROM trimestres WHERE classe = ? AND ativo = 1 ORDER BY ano DESC, id DESC LIMIT 1');
+    $st->execute([$classe]);
+    $t = $st->fetch();
     if (!$t) {
         return null;
     }
@@ -36,6 +41,8 @@ function dadosDasLicoes()
             'period'  => $t['periodo'],
             'intro'   => $t['introducao'],
             'lessons' => $resumo,
+            'group'   => nomeDaClasse($classe),
+            'img'     => capaDaClasse($classe),
         ],
         'lessons' => $licoes,
     ];
@@ -51,10 +58,10 @@ function turmaDoDia($data, $prefixoFoto = '')
         'SELECT j.id, j.nome, j.foto, j.avatar, j.mostrar, j.equipados, COALESCE(p.presente, 1) AS presente
            FROM juvenis j
            LEFT JOIN presencas p ON p.juvenil_id = j.id AND p.data = ?
-          WHERE j.ativo = 1
+          WHERE j.ativo = 1 AND j.classe = ?
           ORDER BY j.nome'
     );
-    $st->execute([$data]);
+    $st->execute([$data, classeAtual()]);
     $turma = [];
     foreach ($st as $j) {
         $turma[] = [
@@ -65,8 +72,8 @@ function turmaDoDia($data, $prefixoFoto = '')
             'visitor' => false,
         ];
     }
-    $st = db()->prepare('SELECT id, nome, presente FROM visitantes WHERE data = ? ORDER BY id');
-    $st->execute([$data]);
+    $st = db()->prepare('SELECT id, nome, presente FROM visitantes WHERE data = ? AND classe = ? ORDER BY id');
+    $st->execute([$data, classeAtual()]);
     foreach ($st as $v) {
         $turma[] = [
             'id'      => (int) $v['id'],

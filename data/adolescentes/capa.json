@@ -1,0 +1,73 @@
+{
+  "quarter": "Do grande conflito à Terra renovada",
+  "year": "2026",
+  "period": "4º trimestre",
+  "intro": "O trimestre acompanha os capítulos finais do livro Os Resgatados: de onde veio o mal, o que a Bíblia diz sobre anjos, morte e engano, e como Deus guarda quem confia Nele até o fim. A jornada começa com Davi diante do gigante e termina com a Terra renovada, quando veremos o Criador face a face.",
+  "lessons": [
+    {
+      "n": 1,
+      "date": "3 de outubro",
+      "title": "Conhecendo a Si Mesmo"
+    },
+    {
+      "n": 2,
+      "date": "10 de outubro",
+      "title": "Porta Fechada e Livros Abertos"
+    },
+    {
+      "n": 3,
+      "date": "17 de outubro",
+      "title": "A Origem do Mal"
+    },
+    {
+      "n": 4,
+      "date": "24 de outubro",
+      "title": "Anjos e Demônios"
+    },
+    {
+      "n": 5,
+      "date": "31 de outubro",
+      "title": "Armadilha"
+    },
+    {
+      "n": 6,
+      "date": "7 de novembro",
+      "title": "Quem é o Anticristo?"
+    },
+    {
+      "n": 7,
+      "date": "14 de novembro",
+      "title": "Os Descendentes"
+    },
+    {
+      "n": 8,
+      "date": "21 de novembro",
+      "title": "Comunicação é o Segredo"
+    },
+    {
+      "n": 9,
+      "date": "28 de novembro",
+      "title": "Salve-se Quem Puder!"
+    },
+    {
+      "n": 10,
+      "date": "5 de dezembro",
+      "title": "O Tempo de Angústia"
+    },
+    {
+      "n": 11,
+      "date": "12 de dezembro",
+      "title": "O Fim do Mundo"
+    },
+    {
+      "n": 12,
+      "date": "19 de dezembro",
+      "title": "Terra Purificada"
+    },
+    {
+      "n": 13,
+      "date": "26 de dezembro",
+      "title": "Terra Renovada"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 /*
  * A plataforma. O HTML/CSS/JS vem pronto do build (dist/plataforma.servidor.html,
  * já convertido para o Chromium 47 da TV). Aqui só trocamos <!--BOOT--> pelos
- * dados do banco: lições do trimestre ativo e a turma de hoje.
+ * dados do banco: lições do trimestre ativo e a turma de hoje, da classe em uso.
  */
 require __DIR__ . '/../app/bootstrap.php';
 
@@ -17,7 +17,7 @@ if (!is_file($template)) {
 $dados = dadosDasLicoes();
 if (!$dados) {
     http_response_code(500);
-    exit('Nenhuma lição no banco. Rode "php banco/instalar.php" para importar as lições de data/.');
+    exit('Nenhuma lição da classe ' . nomeDaClasse(classeAtual()) . ' no banco. Rode "php banco/instalar.php" para importar as lições de data/.');
 }
 
 $boot = [
@@ -29,6 +29,8 @@ $boot = [
     'sair'   => 'sair.php',
     'user'   => $usuario['nome'],
     'xp'     => painelXpTv(),
+    'classe' => classeAtual(),
+    'trocar' => podeTrocarClasse($usuario) ? 'classe.php' : null,
 ];
 
 /** Ranking do trimestre e meta do mês para a tela "Ranking" da plataforma. */

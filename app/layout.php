@@ -6,13 +6,18 @@
 
 function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 {
+    // Nome da classe em uso ao lado da marca (na área do juvenil é a classe dele)
+    $classe = nomeDaClasse(classeAtual());
     if ($menu === null && $usuario) {
         $menu = [
             [$base . './', 'Plataforma'],
-            [$base . 'admin/', 'Juvenis'],
+            [$base . 'admin/', 'Turma'],
             [$base . 'admin/pontos.php', 'Pontos'],
-            [$base . 'sair.php', 'Sair (' . $usuario['nome'] . ')'],
         ];
+        if (podeTrocarClasse($usuario)) {
+            $menu[] = [$base . 'classe.php', 'Trocar classe'];
+        }
+        $menu[] = [$base . 'sair.php', 'Sair (' . $usuario['nome'] . ')'];
     }
     ?><!doctype html>
 <html lang="pt-BR">
@@ -20,13 +25,13 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title><?= e($titulo) ?> · Juvenis</title>
+<title><?= e($titulo) ?> · <?= e($classe !== '' ? $classe : 'Escola Sabatina') ?></title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="<?= e($base) ?>estilo.css">
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>">Juvenis</a>
+  <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>"><?= e($classe !== '' ? $classe : 'Escola Sabatina') ?></a>
   <?php if ($menu): ?>
   <nav>
     <?php foreach ($menu as $m): ?><a href="<?= e($m[0]) ?>"><?= e($m[1]) ?></a> <?php endforeach; ?>
