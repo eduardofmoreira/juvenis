@@ -37,6 +37,7 @@ p{margin:0}
 .aviso{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;background:#ff5d6e;color:#fff;font:800 1rem "Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;border-radius:14px;padding:12px 16px;text-align:center}
 a.ghost{text-decoration:none;display:inline-block}
 .whoPic{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:3px solid #ffc94d}
+.ico{width:1.2em;height:1.2em;vertical-align:-.25em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ghost{font:700 .88rem "Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;background:transparent;color:#b4afd9;border:2px solid #3b3772;border-radius:999px;padding:7px 14px;cursor:pointer}
 .panel{background:#242150;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .quote{font-size:1.5rem;font-weight:700;line-height:1.5;margin:0;padding:14px 18px;border-left:5px solid #ffc94d;background:#100e26;border-radius:10px}
@@ -4438,8 +4439,19 @@ function addKid(e) {
 
 /* ---------- modo TV ---------- */
 var fsOK = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+/* Ícones dos botões: SVG em linha (o Chromium 47 entende), na cor do texto do botão */
+var ICONS = {
+  swap: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
+  trophy: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3",
+  tv: "M3 5h18v12H3zM8 21h8M12 17v4",
+  full: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
+  unfull: "M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"
+};
+function ico(n) {
+  return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+}
 function tvButtons() {
-  return `<button class="ghost" ${act("toggleTV")}>${S.tv ? "Sair do modo TV" : "Modo TV"}</button>${S.tv && fsOK() ? `<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement ? "Sair da tela cheia" : "Tela cheia"}</button>` : ""}`;
+  return `<button class="ghost" ${act("toggleTV")}>${ico("tv")}${S.tv ? "Sair do modo TV" : "Modo TV"}</button>${S.tv && fsOK() ? `<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement ? ico("unfull") + "Sair da tela cheia" : ico("full") + "Tela cheia"}</button>` : ""}`;
 }
 /* Relógio do Modo TV, embaixo de "Tela cheia". O setInterval troca só o texto do nó, sem recriar
    o elemento, então não dispara o fitTV. */
@@ -4463,13 +4475,13 @@ function srvButtons() {
   return BOOT && !S.tv ? `${classButton()}${BOOT.admin ? `<a class="ghost" href="${esc(BOOT.admin)}">Cadastro da turma</a>` : ""}${BOOT.sair ? `<a class="ghost" href="${esc(BOOT.sair)}">Sair</a>` : ""}` : "";
 }
 function classButton() {
-  return BOOT && BOOT.trocar ? `<button class="ghost" ${act("changeClass")}>Trocar classe</button>` : "";
+  return BOOT && BOOT.trocar ? `<button class="ghost" ${act("changeClass")}>${ico("swap")}Trocar classe</button>` : "";
 }
 function changeClass() {
   location.href = BOOT.trocar;
 }
 function rankButton() {
-  return BOOT && BOOT.xp ? `<button class="ghost" ${act("openRanking")}>Ranking</button>` : "";
+  return BOOT && BOOT.xp ? `<button class="ghost" ${act("openRanking")}>${ico("trophy")}Ranking</button>` : "";
 }
 function openRanking() {
   V.page = "ranking";
