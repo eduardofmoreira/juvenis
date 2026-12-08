@@ -13,3 +13,5 @@ armazenamento/backup/
 
 # capas das revistas (imagens da editora, só no servidor)
 publico/capas/
+armazenamento/logos/*
+!armazenamento/logos/.gitkeep

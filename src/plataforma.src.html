@@ -22,6 +22,7 @@ h1{font-size:clamp(2.9rem,9vw,5.6rem)}
 h2{font-size:clamp(1.85rem,5vw,2.9rem)}
 h3{font-size:1.7rem}
 .eyebrow{font-family:var(--mono);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--torch)}
+.blogo{height:2.2em;width:auto;max-width:6em;vertical-align:middle;margin-right:.6em;object-fit:contain}
 .lead{font-size:clamp(1.05rem,2.3vw,1.25rem);line-height:1.5;color:var(--muted);max-width:62ch;margin:0}
 .body{font-size:clamp(1.02rem,2.1vw,1.15rem);line-height:1.6;margin:0;max-width:68ch}
 .muted{color:var(--muted)}
@@ -483,7 +484,7 @@ function chunks(text){const w=text.replace(/[“”"]/g,"").trim().split(/\s+/);
 
 /* ---------- estado ---------- */
 const KEY="juvenis-t4-2026";
-const STORE=BOOT?KEY+"-srv"+(BOOT.classe&&BOOT.classe!=="pre"?"-"+BOOT.classe:""):KEY; // cada classe guarda o seu jogo e o seu histórico de sorteio
+const STORE=BOOT?KEY+"-srv"+(BOOT.igreja&&BOOT.igreja.id>1?"-i"+BOOT.igreja.id:"")+(BOOT.classe&&BOOT.classe!=="pre"?"-"+BOOT.classe:""):KEY; // cada igreja e cada classe guardam o seu jogo e o seu histórico de sorteio
 let S;try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
 if(!S||!S.roster)S={roster:START.map(n=>({name:n,on:true})),sound:true,goal:5,game:null,rules:2};
 /* Regras de 2026-11 (acerto +1, Verso e Ordem +2): a escada antiga de 6 degraus ficaria longa demais */
@@ -576,15 +577,18 @@ function tvCard(l,label){return `<section class="tvcard" style="--lc:${l.color}"
 /* Título do trimestre com a última palavra em destaque ("…nos <em>liberta</em>") */
 function lastWordEm(t){const i=String(t).lastIndexOf(" ");return i<0?esc(t):esc(t.slice(0,i+1))+"<em>"+esc(t.slice(i+1))+"</em>"}
 function groupName(){return DATA.capa.group||"Juvenis"}
+/* Igreja em uso (só no servidor): logo e nome da base no lugar de "Escola Sabatina" */
+function baseName(){return BOOT&&BOOT.igreja&&BOOT.igreja.base||"Escola Sabatina"}
+function baseLogo(){return BOOT&&BOOT.igreja&&BOOT.igreja.logo?`<img class="blogo" src="${esc(BOOT.igreja.logo)}" alt="">`:""}
 function coverImg(){return DATA.capa.img?`<img class="cover" src="${esc(DATA.capa.img)}" alt="Capa da lição do trimestre">`:""}
 function renderHome(){
   const cn=currentN(),c=byN(cn);app.style.setProperty("--lc",c.color);
   if(S.tv){const nx=byN(cn+1);
-    app.innerHTML=`<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton()+rankButton()+tvButtons())}</header>
+    app.innerHTML=`<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">${baseLogo()}${esc(baseName())} · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton()+rankButton()+tvButtons())}</header>
     <div class="tvpair ${nx?"":"one"}">${tvCard(c,"Esta semana")}${nx?tvCard(nx,"Próxima semana"):""}</div>`;
     return}
   app.innerHTML=`
-  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
+  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">${baseLogo()}${esc(baseName())} · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
     <div class="heromain">${coverImg()}<div class="herotxt"><h1>${lastWordEm(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></div></div></header>
   <section class="week" style="--lc:${c.color}">
     <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(c.date)}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>

@@ -8,12 +8,19 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 {
     // Nome da classe em uso ao lado da marca (na área do juvenil é a classe dele)
     $classe = nomeDaClasse(classeAtual());
+    // Base e igreja em uso, embaixo da marca
+    $igreja = igrejaAtual() ? dadosDaIgreja(igrejaAtual()) : null;
     if ($menu === null && $usuario) {
         $menu = [
             [$base . './', 'Plataforma'],
             [$base . 'admin/', 'Turma'],
             [$base . 'admin/pontos.php', 'Pontos'],
         ];
+        if (ehAdmin($usuario)) {
+            $menu[] = [$base . 'admin/igrejas.php', 'Igrejas'];
+        } else {
+            $menu[] = [$base . 'admin/base.php', 'Minha base'];
+        }
         if (podeTrocarClasse($usuario)) {
             $menu[] = [$base . 'classe.php', 'Trocar classe'];
         }
@@ -31,7 +38,11 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 </head>
 <body>
 <header class="topo"><div class="wrap">
-  <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>"><?= e($classe !== '' ? $classe : 'Escola Sabatina') ?></a>
+  <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>"><?php
+    $logo = logoDaIgreja($igreja, $base);
+    if ($logo): ?><img class="logo-igreja" src="<?= e($logo) ?>" alt=""><?php endif;
+    ?><span><?= e($classe !== '' ? $classe : 'Escola Sabatina') ?><?php
+    if ($igreja): ?><small><?= e(nomeDaIgreja($igreja)) ?></small><?php endif; ?></span></a>
   <?php if ($menu): ?>
   <nav>
     <?php foreach ($menu as $m): ?><a href="<?= e($m[0]) ?>"><?= e($m[1]) ?></a> <?php endforeach; ?>

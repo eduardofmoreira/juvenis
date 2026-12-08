@@ -80,6 +80,44 @@ if (!temColuna($pdo, 'metas', 'classe')) {
     $pdo->exec("ALTER TABLE metas ADD classe VARCHAR(10) NOT NULL DEFAULT 'pre' FIRST, DROP PRIMARY KEY, ADD PRIMARY KEY (classe, mes)");
     echo "Coluna metas.classe criada.\n";
 }
+// Igrejas (08/12/2026): cada igreja (base) tem seus professores e seus juvenis.
+// Tudo o que existia antes passa a ser da igreja 1, criada aqui se ainda não houver nenhuma.
+if (!(int) $pdo->query('SELECT COUNT(*) FROM igrejas')->fetchColumn()) {
+    $pdo->exec("INSERT INTO igrejas (id, campo, nome, base) VALUES (1, 'ACP', 'Igreja padrão', 'Base padrão')");
+    echo "Igreja 1 criada (\"Igreja padrão\"). Ajuste a ficha em Admin > Igrejas.\n";
+}
+if (!temColuna($pdo, 'usuarios', 'igreja_id')) {
+    $pdo->exec("ALTER TABLE usuarios ADD igreja_id INT UNSIGNED NULL AFTER classe,
+                ADD papel VARCHAR(10) NOT NULL DEFAULT 'professor' AFTER igreja_id,
+                ADD KEY idx_usuarios_igreja (igreja_id),
+                ADD CONSTRAINT fk_usuarios_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id) ON DELETE SET NULL");
+    $pdo->exec('UPDATE usuarios SET igreja_id = 1');
+    echo "Colunas usuarios.igreja_id e usuarios.papel criadas (usuários atuais na igreja 1).\n";
+}
+if (!temColuna($pdo, 'juvenis', 'igreja_id')) {
+    $pdo->exec('ALTER TABLE juvenis ADD igreja_id INT UNSIGNED NOT NULL DEFAULT 1 AFTER id,
+                DROP INDEX uk_juvenis_nome, ADD UNIQUE KEY uk_juvenis_igreja_nome (igreja_id, nome),
+                ADD CONSTRAINT fk_juvenis_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)');
+    $pdo->exec('ALTER TABLE juvenis ALTER igreja_id DROP DEFAULT');
+    echo "Coluna juvenis.igreja_id criada.\n";
+}
+if (!temColuna($pdo, 'visitantes', 'igreja_id')) {
+    $pdo->exec('ALTER TABLE visitantes ADD igreja_id INT UNSIGNED NOT NULL DEFAULT 1 FIRST,
+                DROP INDEX uk_visitantes_data_classe_nome,
+                ADD UNIQUE KEY uk_visitantes_igreja_data_classe_nome (igreja_id, data, classe, nome),
+                ADD CONSTRAINT fk_visitantes_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)');
+    $pdo->exec('ALTER TABLE visitantes ALTER igreja_id DROP DEFAULT');
+    echo "Coluna visitantes.igreja_id criada.\n";
+}
+foreach (['aulas' => 'data', 'metas' => 'mes'] as $tabela => $coluna) {
+    if (!temColuna($pdo, $tabela, 'igreja_id')) {
+        $pdo->exec("ALTER TABLE $tabela ADD igreja_id INT UNSIGNED NOT NULL DEFAULT 1 FIRST,
+                    DROP PRIMARY KEY, ADD PRIMARY KEY (igreja_id, classe, $coluna),
+                    ADD CONSTRAINT fk_{$tabela}_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)");
+        $pdo->exec("ALTER TABLE $tabela ALTER igreja_id DROP DEFAULT");
+        echo "Coluna $tabela.igreja_id criada.\n";
+    }
+}
 echo "Tabelas criadas ou já existentes.\n";
 
 // 3. Lições de cada classe (a pasta de cada uma fica em app/classes.php)
@@ -119,7 +157,9 @@ foreach (CLASSES as $classe => $info) {
 
 $usuarios = (int) $pdo->query('SELECT COUNT(*) FROM usuarios')->fetchColumn();
 if (!$usuarios) {
-    echo "\nAinda não há usuário para entrar. Crie um com:\n  php banco/criar-usuario.php seu-usuario \"Seu nome\"\n";
+    echo "\nAinda não há usuário para entrar. Crie o administrador geral com:\n  php banco/criar-usuario.php seu-usuario \"Seu nome\" --admin\n";
+} elseif (!(int) $pdo->query("SELECT COUNT(*) FROM usuarios WHERE papel = 'admin'")->fetchColumn()) {
+    echo "\nAinda não há administrador geral (quem cadastra as igrejas). Promova um usuário com:\n  php banco/criar-usuario.php seu-usuario \"Seu nome\" --admin\n";
 }
 
 function temColuna(PDO $pdo, $tabela, $coluna)

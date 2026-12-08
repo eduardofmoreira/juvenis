@@ -1,11 +1,11 @@
 <?php
-/* Área administrativa: lista dos juvenis cadastrados na classe em uso. */
+/* Área administrativa: lista dos juvenis cadastrados na igreja e classe em uso. */
 require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
 
-$st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, ativo FROM juvenis WHERE classe = ? ORDER BY ativo DESC, nome');
-$st->execute([classeAtual()]);
+$st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, ativo FROM juvenis WHERE igreja_id = ? AND classe = ? ORDER BY ativo DESC, nome');
+$st->execute([igrejaAtual(), classeAtual()]);
 $juvenis = $st->fetchAll();
 $ativos = 0;
 foreach ($juvenis as $j) {
@@ -17,7 +17,7 @@ $resumos = xpResumoTodos();
 cabecalho('Turma', '../', $usuario);
 ?>
 <div class="barra">
-  <h1><?= e(nomeDaClasse(classeAtual())) ?></h1>
+  <h1><?= e(nomeDaClasse(classeAtual())) ?> <small class="muted"><?= e(nomeDaIgreja(dadosDaIgreja(igrejaAtual()))) ?></small></h1>
   <div><a class="btn alt" href="pontos.php">Pontos do sábado</a><a class="btn" href="juvenil.php">+ Cadastrar</a></div>
 </div>
 <p class="muted"><?= $ativos ?> ativo<?= $ativos === 1 ? '' : 's' ?> na turma. Os ativos aparecem na chamada da plataforma, no sorteio e no jogo.<?php if (podeTrocarClasse($usuario)): ?> Para ver a outra classe, use <a href="../classe.php">Trocar classe</a>.<?php endif; ?></p>

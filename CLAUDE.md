@@ -17,11 +17,27 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 - São **duas classes separadas**: Pré-adolescentes (`pre`, os "Juvenis" de sempre) e Adolescentes (`adol`). A lista fica em `CLASSES`, em `app/classes.php`. Cada classe tem as suas lições, turma, chamada, visitantes, XP, meta e ranking.
 - **Lições:** `data/` é dos Pré-adolescentes (e é o que o `build.py` embute nas versões estáticas) e `data/adolescentes/` é dos Adolescentes, no mesmo formato (`capa.json` + `lNN.json`). `python tools/validar_licoes.py [pasta]` confere o formato do `data/SCHEMA.md`.
-- **Banco:** a coluna `classe` existe em `trimestres` (um ativo por classe), `juvenis`, `visitantes`, `aulas`, `metas` e `usuarios`. `presencas`, `pontuacao` e `compras` seguem o juvenil. O nome do juvenil continua único entre as duas classes.
+- **Banco:** a coluna `classe` existe em `trimestres` (um ativo por classe), `juvenis`, `visitantes`, `aulas`, `metas` e `usuarios`. `presencas`, `pontuacao` e `compras` seguem o juvenil. O nome do juvenil continua único entre as duas classes da mesma igreja.
 - **`classeAtual()`** diz a classe em uso e **toda consulta de turma, XP ou lição filtra por ela**. Professor com `usuarios.classe` preenchida fica preso à sua classe. Com `NULL` ele é das duas: escolhe em `publico/classe.php` e a escolha fica no cookie `juvenis_classe` do aparelho (a TV de cada sala abre na sua classe). Na área do juvenil vale a classe do próprio juvenil (`usarClasse()`).
 - **Capa da revista:** `publico/capas/pre.jpg` e `adol.jpg` (672 px de largura) aparecem na tela inicial via `DATA.capa.img`, só no servidor. Os arquivos ficam fora do Git, porque a capa é da editora. Sem o arquivo, a tela fica sem capa.
 - No JS, `BOOT.classe` muda a chave do `localStorage` (`-srv-adol`), `DATA.capa.group` é o nome da classe e `BOOT.trocar` é o link "Trocar classe".
 - As lições dos Adolescentes vieram do **Auxiliar do professor** (Roteiro Teen, comentário *Os Resgatados*), que não traz o texto do verso, as seções diárias nem a resposta do desafio. O verso é o Texto-Chave na NVI, a mensagem central é a frase do sumário e as seções diárias seguem os nomes do Roteiro Teen. O "Material do PG" ficou de fora.
+
+## Igrejas
+
+- Cada **igreja** (tabela `igrejas`: `campo` como "ACP", `nome`, `base`, `cidade`, `uf`, `responsavel`, `telefone`, `email`, `logo`, `ativo`) tem os seus professores e os seus juvenis, nas duas classes. **As lições são as mesmas para todas.**
+- **Banco:** a coluna `igreja_id` existe em `juvenis` (o nome é único por igreja), `visitantes`, `aulas`, `metas` e `usuarios`. `presencas`, `pontuacao` e `compras` seguem o juvenil.
+- **`igrejaAtual()`** (`app/igrejas.php`) diz a igreja em uso, e **toda consulta de turma, chamada, XP, meta ou ranking filtra por ela, junto com a classe**.
+  - O professor fica preso a `usuarios.igreja_id` e só entra se a igreja estiver ativa.
+  - O administrador geral (`usuarios.papel = 'admin'`) escolhe a igreja em `publico/igreja.php` ou no botão "Entrar" de `admin/igrejas.php`. A escolha fica no cookie `juvenis_igreja`.
+  - Na área do juvenil vale a igreja do próprio juvenil (`usarIgreja()`).
+- **Telas do admin:**
+  - `admin/igrejas.php` (lista);
+  - `admin/igreja.php` (ficha, logo, logins da igreja; só exclui igreja sem juvenis);
+  - `admin/usuario.php` (logins);
+  - `admin/base.php` ("Minha base", ficha só para leitura do professor).
+- **Logo:** é gravada em PNG de até 480 px em `armazenamento/logos/` (`salvarLogo()`) e servida pelo `publico/logo.php?i=ID` (público, porque aparece na TV). O `foto.php` só entrega foto de juvenil da igreja atual.
+- **No JS:** `BOOT.igreja = {id, nome, base, campo, logo}`. O nome da base e a logo (`baseName()`, `baseLogo()`) entram no lugar de "Escola Sabatina" na tela inicial. O `STORE` ganha `-iN` para igrejas diferentes da 1.
 
 ## Arquitetura do `src/plataforma.src.html`
 
@@ -78,7 +94,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 ## Servidor (`publico/`, `app/`, `banco/`)
 
 - **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `equipados`, `codigo_hash`, `ativo`), `presencas` (sem linha = presente), `visitantes` (por dia), `aulas` (sábados registrados), `pontuacao` (o que cada juvenil fez em cada dia), `compras` (itens da loja) e `metas` (meta de XP da turma por mês).
-- `php banco/instalar.php` cria as tabelas, faz as migrações e importa ou atualiza o `data/` e o `data/adolescentes/`. **No `schema.sql`, não use `;` dentro de comentário**: o instalador separa os comandos por `;`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário; `--classe=pre|adol|todas` define a classe do professor).
+- `php banco/instalar.php` cria as tabelas, faz as migrações (a das igrejas põe tudo o que já existia na igreja 1) e importa ou atualiza o `data/` e o `data/adolescentes/`. **No `schema.sql`, não use `;` dentro de comentário**: o instalador separa os comandos por `;`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário; `--classe=pre|adol|todas` define a classe do professor, `--igreja=N` a igreja e `--admin`/`--professor` o papel).
 - `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
 - As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.
 - **Avatares** (`app/avatar.php`): ilustração em SVG montada a partir de um código `genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo`, validado por `avatarLer()`. O `publico/avatar.php?a=` desenha o SVG (público, com cache longo). `imagemDoJuvenil()` decide entre avatar e foto. As roupas são sempre de manga e gola fechada: **mantenha assim ao criar opções novas** (é um software de igreja).
@@ -109,12 +125,13 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
 | `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
-| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida |
+| `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Igrejas: o admin cadastra uma igreja com logo e um professor, que só vê a turma dela. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida e precisa de um admin da igreja 1 |
 
 As capturas de tela ficam em `tests/out/`.
 
 ## Situação atual e pendências
 
+- [ ] **Igrejas:** rodar o `test_servidor.py` com um login de admin, ajustar a ficha da igreja 1 ("Igreja padrão") e cadastrar as igrejas reais. Ideias: relatório por igreja e por campo para o admin, e o líder da base editar a própria ficha.
 - [ ] **Servidor PHP + MySQL:** funciona no WAMP local. Falta publicar no servidor de produção (DocumentRoot em `publico/`, HTTPS) e criar os logins reais.
 - [ ] **XP/loja:**
   - Testar com a turma.

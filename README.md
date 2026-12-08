@@ -60,13 +60,14 @@ Requisitos: PHP 7.4 ou mais novo com `pdo_mysql` e `gd` (e `exif`, opcional, par
 ```bash
 cp config/config.exemplo.php config/config.php          # e ajuste o acesso ao banco
 php banco/instalar.php                                    # cria o banco/tabelas e importa data/*.json
-php banco/criar-usuario.php seu-usuario "Seu nome"        # login da plataforma e da área administrativa
-php banco/criar-usuario.php prof-adol "Nome" --classe=adol  # professor só dos Adolescentes (pre, adol ou todas)
+php banco/criar-usuario.php seu-usuario "Seu nome" --admin  # administrador geral: cadastra igrejas e logins
+php banco/criar-usuario.php prof-adol "Nome" --classe=adol --igreja=2  # professor só dos Adolescentes da igreja 2
 ```
 
 - **No WAMP:** abra `http://localhost/juvenis-projeto/`. O `.htaccess` da raiz manda tudo para `publico/`. Para a TV acessar pela rede, o `httpd-vhosts.conf` precisa liberar a pasta (`Require all granted`), como já é feito para o `task-hub`.
 - **No servidor:** aponte o DocumentRoot para `publico/`. Envie também `app/`, `banco/`, `config/config.php`, `data/` e `dist/plataforma.servidor.html`. A pasta `armazenamento/fotos/` precisa ter permissão de escrita para o PHP. Use HTTPS: os cookies de login viram `Secure` sozinhos.
 - **Duas classes:** Pré-adolescentes e Adolescentes têm lições, turma, chamada, XP, meta e ranking separados. O professor das duas escolhe a classe ao entrar (fica guardada no aparelho) e troca em "Trocar classe". Ao atualizar um servidor antigo, rode `php banco/instalar.php`: ele cria as colunas novas e deixa tudo o que já existia nos Pré-adolescentes.
+- **Igrejas:** cada igreja (base) tem a sua ficha (campo, igreja, base, cidade, líder, telefone, e-mail e logo), os seus professores e os seus adolescentes. A turma, a chamada, o XP, a meta e o ranking são separados por igreja. As lições são as mesmas para todas. O administrador geral cadastra as igrejas e os logins em **Admin > Igrejas** e entra em qualquer igreja ("Entrar"). O professor fica sempre na sua e vê a ficha em "Minha base". Ao atualizar um servidor antigo, `php banco/instalar.php` cria a igreja 1 ("Igreja padrão", campo ACP) com tudo o que já existia. Depois, promova o seu login com `--admin` e ajuste a ficha. A pasta `armazenamento/logos/` precisa de permissão de escrita.
 - **Capa na tela inicial:** coloque a capa da revista em `publico/capas/pre.jpg` e `publico/capas/adol.jpg`. Elas não vão para o Git.
 - **Lições corrigidas em `data/`?** Rode `php banco/instalar.php` de novo: ele atualiza as lições sem mexer nos juvenis nem na chamada.
 - **Mudou o `src/`?** Rode `python3 build.py` e envie o `dist/plataforma.servidor.html` novo. O PHP não precisa de Node nem de Python.

@@ -3,6 +3,25 @@
 
 SET NAMES utf8mb4;
 
+-- Igrejas (bases) que usam a plataforma. Cada uma tem seus professores e seus juvenis.
+-- As lições são as mesmas para todas.
+CREATE TABLE IF NOT EXISTS igrejas (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  campo        VARCHAR(20) NOT NULL DEFAULT '',   -- sigla do campo (ex.: ACP)
+  nome         VARCHAR(120) NOT NULL,             -- nome da igreja
+  base         VARCHAR(120) NOT NULL DEFAULT '',  -- nome da base
+  cidade       VARCHAR(80) NOT NULL DEFAULT '',
+  uf           CHAR(2) NOT NULL DEFAULT '',
+  responsavel  VARCHAR(100) NOT NULL DEFAULT '',  -- líder da base
+  telefone     VARCHAR(30) NOT NULL DEFAULT '',
+  email        VARCHAR(150) NOT NULL DEFAULT '',
+  logo         VARCHAR(64) NULL,                  -- arquivo em armazenamento/logos
+  ativo        TINYINT(1) NOT NULL DEFAULT 1,
+  criado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_igrejas_campo_nome_base (campo, nome, base)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Professores e auxiliares que entram na plataforma e na área administrativa
 CREATE TABLE IF NOT EXISTS usuarios (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -10,9 +29,13 @@ CREATE TABLE IF NOT EXISTS usuarios (
   login       VARCHAR(150) NOT NULL,      -- nome de usuário (ou e-mail) para entrar
   senha_hash  VARCHAR(255) NOT NULL,
   classe      VARCHAR(10) NULL,           -- 'pre' ou 'adol' (NULL = professor das duas classes)
+  igreja_id   INT UNSIGNED NULL,          -- igreja do professor (NULL só para o administrador geral)
+  papel       VARCHAR(10) NOT NULL DEFAULT 'professor', -- 'professor' ou 'admin' (cadastra igrejas e logins)
   criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_usuarios_login (login)
+  UNIQUE KEY uk_usuarios_login (login),
+  KEY idx_usuarios_igreja (igreja_id),
+  CONSTRAINT fk_usuarios_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- "Manter conectado neste aparelho" (a TV fica logada sem digitar a senha toda semana)
@@ -61,6 +84,7 @@ CREATE TABLE IF NOT EXISTS licoes (
 -- Cadastro dos adolescentes e pré-adolescentes
 CREATE TABLE IF NOT EXISTS juvenis (
   id               INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  igreja_id        INT UNSIGNED NOT NULL,
   classe           VARCHAR(10) NOT NULL DEFAULT 'pre',
   nome             VARCHAR(80) NOT NULL,
   data_nascimento  DATE NULL,
@@ -73,9 +97,10 @@ CREATE TABLE IF NOT EXISTS juvenis (
   criado_em        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_juvenis_nome (nome),
+  UNIQUE KEY uk_juvenis_igreja_nome (igreja_id, nome),
   KEY idx_juvenis_classe (classe),
-  UNIQUE KEY uk_juvenis_codigo (codigo_hash)
+  UNIQUE KEY uk_juvenis_codigo (codigo_hash),
+  CONSTRAINT fk_juvenis_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Chamada do dia. Sem linha para o juvenil = presente (a turma começa toda marcada,
@@ -94,21 +119,25 @@ CREATE TABLE IF NOT EXISTS presencas (
 -- Visitantes adicionados na hora, valem só para o dia
 CREATE TABLE IF NOT EXISTS visitantes (
   id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  igreja_id  INT UNSIGNED NOT NULL,
   data       DATE NOT NULL,
   classe     VARCHAR(10) NOT NULL DEFAULT 'pre',
   nome       VARCHAR(80) NOT NULL,
   presente   TINYINT(1) NOT NULL DEFAULT 1,
   criado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uk_visitantes_data_classe_nome (data, classe, nome)
+  UNIQUE KEY uk_visitantes_igreja_data_classe_nome (igreja_id, data, classe, nome),
+  CONSTRAINT fk_visitantes_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Sábados de cada classe registrados pelo professor na tela "Pontos do sábado" (contam presença e sequência)
+-- Sábados de cada igreja e classe registrados pelo professor na tela "Pontos do sábado" (contam presença e sequência)
 CREATE TABLE IF NOT EXISTS aulas (
+  igreja_id      INT UNSIGNED NOT NULL,
   classe         VARCHAR(10) NOT NULL DEFAULT 'pre',
   data           DATE NOT NULL,
   registrado_em  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (classe, data)
+  PRIMARY KEY (igreja_id, classe, data),
+  CONSTRAINT fk_aulas_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- O que cada juvenil fez no sábado. O XP é calculado a partir daqui (ver app/xp.php)
@@ -139,11 +168,13 @@ CREATE TABLE IF NOT EXISTS compras (
   CONSTRAINT fk_compras_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Meta de XP de cada classe em cada mês (mes = AAAA-MM)
+-- Meta de XP de cada igreja e classe em cada mês (mes = AAAA-MM)
 CREATE TABLE IF NOT EXISTS metas (
-  classe  VARCHAR(10) NOT NULL DEFAULT 'pre',
-  mes     CHAR(7) NOT NULL,
-  alvo    INT UNSIGNED NOT NULL,
-  premio  VARCHAR(120) NOT NULL DEFAULT '',
-  PRIMARY KEY (classe, mes)
+  igreja_id  INT UNSIGNED NOT NULL,
+  classe     VARCHAR(10) NOT NULL DEFAULT 'pre',
+  mes        CHAR(7) NOT NULL,
+  alvo       INT UNSIGNED NOT NULL,
+  premio     VARCHAR(120) NOT NULL DEFAULT '',
+  PRIMARY KEY (igreja_id, classe, mes),
+  CONSTRAINT fk_metas_igreja FOREIGN KEY (igreja_id) REFERENCES igrejas (id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

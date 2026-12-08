@@ -57,15 +57,15 @@ function xpTrimestre($data)
     return substr($data, 0, 4) . '-' . (int) ceil((int) substr($data, 5, 2) / 3);
 }
 
-/** Dias de aula da classe em uso (sábados que o professor salvou), em ordem. */
+/** Dias de aula da igreja e classe em uso (sábados que o professor salvou), em ordem. */
 function xpAulas()
 {
-    $st = db()->prepare('SELECT data FROM aulas WHERE classe = ? ORDER BY data');
-    $st->execute([classeAtual()]);
+    $st = db()->prepare('SELECT data FROM aulas WHERE igreja_id = ? AND classe = ? ORDER BY data');
+    $st->execute([igrejaAtual(), classeAtual()]);
     return $st->fetchAll(PDO::FETCH_COLUMN);
 }
 
-/** Linhas de pontuação (de um juvenil ou de todos), já com a presença. */
+/** Linhas de pontuação (de um juvenil ou de todos os da igreja em uso), já com a presença. */
 function xpLinhas($juvenilId = null)
 {
     $sql = 'SELECT p.juvenil_id, p.data, p.biblia, p.dias_estudo, p.verso, p.desafio, p.visitantes, p.acertos,
@@ -76,7 +76,8 @@ function xpLinhas($juvenilId = null)
         $st = db()->prepare($sql . ' WHERE p.juvenil_id = ? ORDER BY p.data');
         $st->execute([$juvenilId]);
     } else {
-        $st = db()->query($sql . ' ORDER BY p.data');
+        $st = db()->prepare($sql . ' JOIN juvenis j ON j.id = p.juvenil_id WHERE j.igreja_id = ? ORDER BY p.data');
+        $st->execute([igrejaAtual()]);
     }
     $porJuvenil = [];
     foreach ($st as $l) {
@@ -85,14 +86,18 @@ function xpLinhas($juvenilId = null)
     return $porJuvenil;
 }
 
-/** Gastos na loja: [juvenil_id => talentos gastos]. */
+/** Gastos na loja (de um juvenil ou dos da igreja em uso): [juvenil_id => talentos gastos]. */
 function xpGastos($juvenilId = null)
 {
     if ($juvenilId !== null) {
         $st = db()->prepare('SELECT juvenil_id, SUM(preco) FROM compras WHERE juvenil_id = ? GROUP BY juvenil_id');
         $st->execute([$juvenilId]);
     } else {
-        $st = db()->query('SELECT juvenil_id, SUM(preco) FROM compras GROUP BY juvenil_id');
+        $st = db()->prepare(
+            'SELECT c.juvenil_id, SUM(c.preco) FROM compras c JOIN juvenis j ON j.id = c.juvenil_id
+              WHERE j.igreja_id = ? GROUP BY c.juvenil_id'
+        );
+        $st->execute([igrejaAtual()]);
     }
     $r = [];
     foreach ($st->fetchAll(PDO::FETCH_NUM) as $l) {
@@ -241,13 +246,13 @@ function xpResumo($juvenilId)
     return xpCalcular(isset($linhas[$juvenilId]) ? $linhas[$juvenilId] : [], isset($gastos[$juvenilId]) ? $gastos[$juvenilId] : 0);
 }
 
-/** Resumo de todos os juvenis da classe em uso: [juvenil_id => resumo]. */
+/** Resumo de todos os juvenis da igreja e classe em uso: [juvenil_id => resumo]. */
 function xpResumoTodos()
 {
     $linhas = xpLinhas();
     $gastos = xpGastos();
-    $st = db()->prepare('SELECT id FROM juvenis WHERE classe = ?');
-    $st->execute([classeAtual()]);
+    $st = db()->prepare('SELECT id FROM juvenis WHERE igreja_id = ? AND classe = ?');
+    $st->execute([igrejaAtual(), classeAtual()]);
     $ids = $st->fetchAll(PDO::FETCH_COLUMN);
     $aulas = xpAulas();
     $r = [];
@@ -259,14 +264,14 @@ function xpResumoTodos()
 }
 
 /**
- * Ranking do trimestre (juvenis ativos da classe em uso), do maior XP para o menor.
+ * Ranking do trimestre (juvenis ativos da igreja e classe em uso), do maior XP para o menor.
  * Cada linha: id, nome, avatar (código com itens), xp_trimestre, xp, nivel, nivel_nome.
  */
 function xpRanking(?array $resumos = null)
 {
     $resumos = $resumos ?: xpResumoTodos();
-    $st = db()->prepare('SELECT id, nome, avatar, equipados, foto, mostrar FROM juvenis WHERE ativo = 1 AND classe = ? ORDER BY nome');
-    $st->execute([classeAtual()]);
+    $st = db()->prepare('SELECT id, nome, avatar, equipados, foto, mostrar FROM juvenis WHERE ativo = 1 AND igreja_id = ? AND classe = ? ORDER BY nome');
+    $st->execute([igrejaAtual(), classeAtual()]);
     $juvenis = $st->fetchAll();
     $lista = [];
     foreach ($juvenis as $j) {
@@ -282,12 +287,12 @@ function xpRanking(?array $resumos = null)
     return $lista;
 }
 
-/** Meta da classe em uso no mês: alvo, prêmio e quanto a turma já somou. */
+/** Meta da igreja e classe em uso no mês: alvo, prêmio e quanto a turma já somou. */
 function xpMeta(?array $resumos = null, $mes = null)
 {
     $mes = $mes ?: substr(hoje(), 0, 7);
-    $st = db()->prepare('SELECT alvo, premio FROM metas WHERE classe = ? AND mes = ?');
-    $st->execute([classeAtual(), $mes]);
+    $st = db()->prepare('SELECT alvo, premio FROM metas WHERE igreja_id = ? AND classe = ? AND mes = ?');
+    $st->execute([igrejaAtual(), classeAtual(), $mes]);
     $m = $st->fetch() ?: ['alvo' => XP_META_PADRAO, 'premio' => ''];
     $resumos = $resumos ?: xpResumoTodos();
     $atual = 0;

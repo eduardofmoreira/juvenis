@@ -7,11 +7,23 @@
 
 const COOKIE_LEMBRAR = 'juvenis_lembrar';
 
-/** Usuário logado (id, nome, login, classe) ou null. classe = null é professor das duas classes. */
+/**
+ * Usuário logado (id, nome, login, classe, igreja_id, papel) ou null.
+ * classe = null é professor das duas classes. papel = 'admin' é o administrador geral.
+ */
 function usuarioLogado()
 {
     iniciarSessao();
     if (!empty($_SESSION['usuario'])) {
+        if (!array_key_exists('papel', $_SESSION['usuario'])) {
+            // Sessão aberta antes das igrejas existirem: recarrega do banco
+            $u = usuarioPeloId($_SESSION['usuario']['id']);
+            if (!$u) {
+                unset($_SESSION['usuario']);
+                return null;
+            }
+            guardarNaSessao($u);
+        }
         return $_SESSION['usuario'];
     }
     $usuario = entrarPeloCookie();
@@ -33,6 +45,9 @@ function exigirLogin($urlEntrar)
     if (!$u) {
         redirecionar($urlEntrar . $volta);
     }
+    if (!igrejaAtual()) {
+        redirecionar(dirname($urlEntrar) . '/igreja.php' . $volta);
+    }
     if (!classeAtual()) {
         redirecionar(dirname($urlEntrar) . '/classe.php' . $volta);
     }
@@ -42,10 +57,10 @@ function exigirLogin($urlEntrar)
 /** Confere usuário e senha. Devolve o usuário ou null. */
 function conferirSenha($login, $senha)
 {
-    $st = db()->prepare('SELECT id, nome, login, classe, senha_hash FROM usuarios WHERE login = ?');
+    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel, senha_hash FROM usuarios WHERE login = ?');
     $st->execute([mb_strtolower(trim($login))]);
     $u = $st->fetch();
-    if (!$u || !password_verify($senha, $u['senha_hash'])) {
+    if (!$u || !password_verify($senha, $u['senha_hash']) || !podeEntrar($u)) {
         return null;
     }
     if (password_needs_rehash($u['senha_hash'], PASSWORD_DEFAULT)) {
@@ -54,6 +69,20 @@ function conferirSenha($login, $senha)
     }
     unset($u['senha_hash']);
     return $u;
+}
+
+/** Professor só entra se a igreja dele existe e está ativa. O administrador entra sempre. */
+function podeEntrar(array $u)
+{
+    return ehAdmin($u) || dadosDaIgreja(isset($u['igreja_id']) ? $u['igreja_id'] : 0);
+}
+
+function usuarioPeloId($id)
+{
+    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel FROM usuarios WHERE id = ?');
+    $st->execute([(int) $id]);
+    $u = $st->fetch();
+    return $u && podeEntrar($u) ? $u : null;
 }
 
 function entrarComo(array $usuario, $lembrar)
@@ -86,6 +115,8 @@ function guardarNaSessao(array $usuario)
         'nome'   => $usuario['nome'],
         'login'  => $usuario['login'],
         'classe' => classeValida(isset($usuario['classe']) ? $usuario['classe'] : null),
+        'igreja_id' => !empty($usuario['igreja_id']) ? (int) $usuario['igreja_id'] : null,
+        'papel'  => isset($usuario['papel']) && $usuario['papel'] === 'admin' ? 'admin' : 'professor',
     ];
 }
 
@@ -108,19 +139,20 @@ function entrarPeloCookie()
     }
     list($seletor, $validador) = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
     $st = db()->prepare(
-        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login, u.classe
+        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login, u.classe, u.igreja_id, u.papel
            FROM acessos_lembrados a JOIN usuarios u ON u.id = a.usuario_id
           WHERE a.seletor = ?'
     );
     $st->execute([$seletor]);
     $linha = $st->fetch();
     if (!$linha || strtotime($linha['expira_em']) < time()
-        || !hash_equals($linha['validador_hash'], hash('sha256', $validador))) {
+        || !hash_equals($linha['validador_hash'], hash('sha256', $validador)) || !podeEntrar($linha)) {
         gravarCookie(COOKIE_LEMBRAR, '', time() - 3600);
         return null;
     }
     session_regenerate_id(true);
-    return ['id' => $linha['id'], 'nome' => $linha['nome'], 'login' => $linha['login'], 'classe' => $linha['classe']];
+    unset($linha['validador_hash'], $linha['expira_em']);
+    return $linha;
 }
 
 function gravarCookie($nome, $valor, $expira)
@@ -182,17 +214,21 @@ function juvenilPeloCodigo($codigo)
     if (strlen($c) !== 8) {
         return null;
     }
-    $st = db()->prepare('SELECT id, nome, classe FROM juvenis WHERE codigo_hash = ? AND ativo = 1');
+    $st = db()->prepare(
+        'SELECT j.id, j.nome, j.classe, j.igreja_id FROM juvenis j JOIN igrejas i ON i.id = j.igreja_id AND i.ativo = 1
+          WHERE j.codigo_hash = ? AND j.ativo = 1'
+    );
     $st->execute([hash('sha256', $c)]);
     return $st->fetch() ?: null;
 }
 
-/** Juvenil logado na área "eu/" ({id, nome, classe}) ou null. */
+/** Juvenil logado na área "eu/" ({id, nome, classe, igreja_id}) ou null. */
 function juvenilLogado()
 {
     $j = juvenilDaSessao();
     if ($j) {
-        usarClasse($j['classe']); // a área do juvenil mostra só a classe dele
+        usarClasse($j['classe']); // a área do juvenil mostra só a classe e a igreja dele
+        usarIgreja($j['igreja_id']);
     }
     return $j;
 }
@@ -201,12 +237,16 @@ function juvenilDaSessao()
 {
     iniciarSessao();
     if (!empty($_SESSION['juvenil_id'])) {
-        $st = db()->prepare('SELECT id, nome, classe, codigo_hash FROM juvenis WHERE id = ? AND ativo = 1');
+        $st = db()->prepare(
+            'SELECT j.id, j.nome, j.classe, j.igreja_id, j.codigo_hash FROM juvenis j
+               JOIN igrejas i ON i.id = j.igreja_id AND i.ativo = 1
+              WHERE j.id = ? AND j.ativo = 1'
+        );
         $st->execute([$_SESSION['juvenil_id']]);
         $j = $st->fetch();
         // Código trocado pelo professor = sai de todos os aparelhos
         if ($j && hash_equals((string) $j['codigo_hash'], (string) (isset($_SESSION['juvenil_codigo']) ? $_SESSION['juvenil_codigo'] : ''))) {
-            return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe']];
+            return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe'], 'igreja_id' => (int) $j['igreja_id']];
         }
         unset($_SESSION['juvenil_id'], $_SESSION['juvenil_codigo']);
     }
@@ -216,7 +256,7 @@ function juvenilDaSessao()
             session_regenerate_id(true);
             $_SESSION['juvenil_id'] = (int) $j['id'];
             $_SESSION['juvenil_codigo'] = hash('sha256', codigoNormalizar($_COOKIE[COOKIE_JUVENIL]));
-            return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe']];
+            return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe'], 'igreja_id' => (int) $j['igreja_id']];
         }
         gravarCookie(COOKIE_JUVENIL, '', time() - 3600);
     }
@@ -252,7 +292,8 @@ function entrarJuvenil($codigo)
     $_SESSION['juvenil_codigo'] = hash('sha256', $c);
     gravarCookie(COOKIE_JUVENIL, $c, time() + 180 * 86400);
     usarClasse($j['classe']);
-    return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe']];
+    usarIgreja($j['igreja_id']);
+    return ['id' => (int) $j['id'], 'nome' => $j['nome'], 'classe' => $j['classe'], 'igreja_id' => (int) $j['igreja_id']];
 }
 
 function sairJuvenil()

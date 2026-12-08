@@ -1,5 +1,5 @@
 <?php
-/* Área administrativa: cadastrar, editar e excluir um juvenil da classe em uso (nome, nascimento, avatar e foto). */
+/* Área administrativa: cadastrar, editar e excluir um juvenil da igreja e classe em uso (nome, nascimento, avatar e foto). */
 require __DIR__ . '/../../app/bootstrap.php';
 
 $usuario = exigirLogin('../entrar.php');
@@ -8,8 +8,8 @@ $id = isset($_REQUEST['id']) ? (int) $_REQUEST['id'] : 0;
 $juvenil = ['id' => 0, 'nome' => '', 'data_nascimento' => '', 'foto' => null, 'avatar' => avatarSortear(), 'mostrar' => 'avatar', 'equipados' => null, 'codigo_hash' => null, 'ativo' => 1, 'classe' => classeAtual()];
 $trocaClasse = podeTrocarClasse($usuario); // só o professor das duas classes passa alguém de uma para a outra
 if ($id) {
-    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, codigo_hash, ativo, classe FROM juvenis WHERE id = ? AND classe = ?');
-    $st->execute([$id, classeAtual()]);
+    $st = db()->prepare('SELECT id, nome, data_nascimento, foto, avatar, mostrar, equipados, codigo_hash, ativo, classe FROM juvenis WHERE id = ? AND igreja_id = ? AND classe = ?');
+    $st->execute([$id, igrejaAtual(), classeAtual()]);
     $juvenil = $st->fetch();
     if (!$juvenil) {
         avisar('Esse juvenil não existe mais.', 'erro');
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!csrfValido(isset($_POST['csrf']) ? $_POST['csrf'] : '')) {
         $erros[] = 'A página ficou aberta tempo demais. Envie de novo.';
     } elseif (isset($_POST['acao']) && $_POST['acao'] === 'excluir' && $id) {
-        db()->prepare('DELETE FROM juvenis WHERE id = ?')->execute([$id]);
+        db()->prepare('DELETE FROM juvenis WHERE id = ? AND igreja_id = ?')->execute([$id, igrejaAtual()]);
         apagarFoto($juvenil['foto']);
         avisar($juvenil['nome'] . ' foi excluído do cadastro.');
         redirecionar('./');
@@ -47,10 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (mb_strlen($juvenil['nome']) < 2) {
             $erros[] = 'Digite o nome do juvenil.';
         } else {
-            $st = db()->prepare('SELECT id FROM juvenis WHERE nome = ? AND id <> ?');
-            $st->execute([$juvenil['nome'], $id]);
+            $st = db()->prepare('SELECT id FROM juvenis WHERE nome = ? AND igreja_id = ? AND id <> ?');
+            $st->execute([$juvenil['nome'], igrejaAtual(), $id]);
             if ($st->fetchColumn()) {
-                $erros[] = 'Já existe alguém com esse nome (nesta ou na outra classe). Acrescente o sobrenome para diferenciar.';
+                $erros[] = 'Já existe alguém com esse nome nesta igreja (nesta ou na outra classe). Acrescente o sobrenome para diferenciar.';
             }
         }
 
@@ -81,11 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $foto = null;
             }
             if ($id) {
-                db()->prepare('UPDATE juvenis SET nome = ?, data_nascimento = ?, foto = ?, avatar = ?, mostrar = ?, ativo = ?, classe = ? WHERE id = ?')
-                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe'], $id]);
+                db()->prepare('UPDATE juvenis SET nome = ?, data_nascimento = ?, foto = ?, avatar = ?, mostrar = ?, ativo = ?, classe = ? WHERE id = ? AND igreja_id = ?')
+                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe'], $id, igrejaAtual()]);
             } else {
-                db()->prepare('INSERT INTO juvenis (nome, data_nascimento, foto, avatar, mostrar, ativo, classe) VALUES (?, ?, ?, ?, ?, ?, ?)')
-                    ->execute([$juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe']]);
+                db()->prepare('INSERT INTO juvenis (igreja_id, nome, data_nascimento, foto, avatar, mostrar, ativo, classe) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+                    ->execute([igrejaAtual(), $juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe']]);
             }
             if ($fotoAntiga && $fotoAntiga !== $foto) {
                 apagarFoto($fotoAntiga);

@@ -7,9 +7,15 @@
  *   php banco/criar-usuario.php usuario "Nome da pessoa" --senha=...
  *   php banco/criar-usuario.php usuario "Nome da pessoa" --renomear=usuario-antigo
  *   php banco/criar-usuario.php usuario "Nome da pessoa" --classe=pre|adol|todas
+ *   php banco/criar-usuario.php usuario "Nome da pessoa" --igreja=2
+ *   php banco/criar-usuario.php usuario "Nome da pessoa" --admin
  *
  * --classe diz de qual classe o professor é: pre (Pré-adolescentes), adol (Adolescentes)
  * ou todas (padrão: ele escolhe a classe em cada aparelho).
+ * --igreja diz de qual igreja ele é (o número aparece em Admin > Igrejas). Um usuário
+ * novo sem --igreja fica na primeira igreja cadastrada.
+ * --admin faz dele o administrador geral, que cadastra as igrejas e os logins
+ * (--professor desfaz).
  *
  * Sem --senha, a senha é pedida no terminal. Trocar a senha desconecta os
  * aparelhos que estavam com "manter conectado".
@@ -24,6 +30,8 @@ $args = array_slice($argv, 1);
 $senha = null;
 $antigo = null;
 $classe = false; // false = não informada: mantém a que o usuário já tem
+$igreja = false;
+$papel = false;
 foreach ($args as $i => $a) {
     if (strpos($a, '--senha=') === 0) {
         $senha = substr($a, 8);
@@ -39,11 +47,23 @@ foreach ($args as $i => $a) {
         }
         $classe = $c === 'todas' ? null : $c;
         unset($args[$i]);
+    } elseif (strpos($a, '--igreja=') === 0) {
+        $igreja = (int) substr($a, 9);
+        $st = db()->prepare('SELECT 1 FROM igrejas WHERE id = ?');
+        $st->execute([$igreja]);
+        if (!$st->fetchColumn()) {
+            fwrite(STDERR, "Igreja $igreja não encontrada.\n");
+            exit(1);
+        }
+        unset($args[$i]);
+    } elseif ($a === '--admin' || $a === '--professor') {
+        $papel = substr($a, 2);
+        unset($args[$i]);
     }
 }
 $args = array_values($args);
 if (count($args) < 2) {
-    fwrite(STDERR, "Uso: php banco/criar-usuario.php usuario \"Nome da pessoa\" [--senha=...] [--renomear=usuario-antigo] [--classe=pre|adol|todas]\n");
+    fwrite(STDERR, "Uso: php banco/criar-usuario.php usuario \"Nome da pessoa\" [--senha=...] [--renomear=usuario-antigo] [--classe=pre|adol|todas] [--igreja=N] [--admin|--professor]\n");
     exit(1);
 }
 $login = mb_strtolower(trim($args[0]));
@@ -81,9 +101,22 @@ if ($antigo !== null) {
 if ($classe !== false) {
     db()->prepare('UPDATE usuarios SET classe = ? WHERE login = ?')->execute([$classe, $login]);
 }
+if ($igreja !== false) {
+    db()->prepare('UPDATE usuarios SET igreja_id = ? WHERE login = ?')->execute([$igreja, $login]);
+}
+if ($papel !== false) {
+    db()->prepare('UPDATE usuarios SET papel = ? WHERE login = ?')->execute([$papel, $login]);
+}
+// Professor sem igreja não consegue entrar: fica na primeira igreja cadastrada
+db()->prepare(
+    "UPDATE usuarios SET igreja_id = (SELECT id FROM igrejas ORDER BY id LIMIT 1)
+      WHERE login = ? AND igreja_id IS NULL AND papel <> 'admin'"
+)->execute([$login]);
 db()->prepare('DELETE a FROM acessos_lembrados a JOIN usuarios u ON u.id = a.usuario_id WHERE u.login = ?')->execute([$login]);
 
-$st = db()->prepare('SELECT classe FROM usuarios WHERE login = ?');
+$st = db()->prepare('SELECT u.classe, u.papel, i.nome AS igreja FROM usuarios u LEFT JOIN igrejas i ON i.id = u.igreja_id WHERE u.login = ?');
 $st->execute([$login]);
-$c = $st->fetchColumn();
-echo "Pronto: $nome entra na plataforma com o usuário \"$login\" (" . ($c ? 'classe ' . nomeDaClasse($c) : 'as duas classes') . ").\n";
+$u = $st->fetch();
+$c = $u['classe'];
+echo "Pronto: $nome entra na plataforma com o usuário \"$login\" (" . ($c ? 'classe ' . nomeDaClasse($c) : 'as duas classes')
+    . ($u['igreja'] ? ', igreja ' . $u['igreja'] : '') . ($u['papel'] === 'admin' ? ', administrador geral' : '') . ").\n";

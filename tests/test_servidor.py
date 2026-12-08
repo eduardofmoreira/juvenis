@@ -1,10 +1,12 @@
 """Teste ponta a ponta da versão com PHP + MySQL.
 
-Precisa do Apache/PHP rodando e de um usuário criado com banco/criar-usuario.php:
+Precisa do Apache/PHP rodando e de um administrador geral da igreja 1, criado com
+banco/criar-usuario.php (--admin --igreja=1):
 
   JUVENIS_URL=http://localhost/juvenis-projeto/ JUVENIS_LOGIN=eduardo JUVENIS_SENHA=... python tests/test_servidor.py
 
-Cria juvenis com nomes "Teste ..." e apaga tudo no fim.
+Cria juvenis com nomes "Teste ...", uma igreja "Teste Igreja" e o login "teste.prof",
+e apaga tudo no fim.
 """
 import asyncio, os, re
 from playwright.async_api import async_playwright
@@ -48,6 +50,125 @@ async def excluir(pg, nome):
     pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
     await pg.click('button:has-text("Excluir do cadastro")')
     await pg.wait_for_load_state()
+
+
+async def igrejas(b, pg, foto):
+    """Igrejas separadas: o admin cadastra uma igreja e um professor, e cada um vê só a sua turma."""
+    ana_id = await pg.evaluate('S.roster.find(r => r.name === "Teste Ana Foto").id')
+    ana_src = await pg.evaluate('(S.roster.find(r => r.name === "Teste Ana Foto").photo || "")')
+    check('foto.php' in ana_src, 'Ana aparece com a foto na plataforma')
+    # sobras de execuções anteriores
+    await pg.goto(URL + 'admin/igrejas.php')
+    sobra = pg.locator('li', has_text='Teste Base').locator('a:has-text("Ficha")')
+    if await sobra.count():
+        await sobra.first.click()
+        pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
+        if await pg.locator('button:has-text("Excluir esta igreja")').count():
+            await pg.click('button:has-text("Excluir esta igreja")')
+            await pg.wait_for_load_state()
+
+    # cadastro da igreja
+    await pg.goto(URL + 'admin/igreja.php')
+    await pg.fill('#campo', 'acp')
+    await pg.fill('#nome', 'Teste Igreja')
+    await pg.click('button:has-text("Cadastrar")')
+    check(await pg.locator('text=Digite o nome da base').count() == 1, 'igreja sem nome da base é recusada')
+    await pg.fill('#base', 'Teste Base')
+    await pg.fill('#cidade', 'Curitiba')
+    await pg.select_option('#uf', 'PR')
+    await pg.fill('#responsavel', 'Teste Líder')
+    await pg.fill('#telefone', '(41) 99999-0000')
+    await pg.fill('#email', 'lider@exemplo.org')
+    await pg.set_input_files('#logo', foto)
+    await pg.click('button:has-text("Cadastrar")')
+    await pg.wait_for_load_state()
+    check(await pg.locator('text=foi cadastrada').count() == 1, 'cadastra a igreja com a ficha completa')
+    igreja_id = int(re.search(r'id=(\d+)', pg.url).group(1))
+    logo = pg.locator('img.logo-ficha')
+    check(await logo.count() == 1 and await logo.evaluate('i => i.complete && i.naturalWidth === 480'), 'logo reduzida para 480px e entregue pelo logo.php')
+    check(await pg.input_value('#campo') == 'ACP' and await pg.input_value('#uf') == 'PR', 'campo em maiúsculas e estado gravados')
+    await pg.screenshot(path='tests/out/srv_igreja_ficha.png', full_page=True)
+
+    # login do professor da igreja nova
+    await pg.click('a:has-text("+ Novo login")')
+    await pg.fill('#nome', 'Teste Professor')
+    await pg.fill('#login', 'teste.prof')
+    await pg.fill('#senha', 'teste-prof-1234')
+    await pg.select_option('#classe', 'pre')
+    check(await pg.input_value('#igreja_id') == str(igreja_id), 'novo login já vem com a igreja escolhida')
+    await pg.click('button:has-text("Criar login")')
+    await pg.wait_for_load_state()
+    check(await pg.locator('text=já pode entrar com o usuário "teste.prof"').count() == 1, 'cria o login do professor')
+    await pg.goto(URL + 'admin/igrejas.php')
+    check(await pg.locator('li', has_text='Teste Base').locator('text=1 login').count() == 1, 'lista das igrejas mostra o professor')
+    await pg.screenshot(path='tests/out/srv_igrejas.png', full_page=True)
+
+    # o professor entra e vê só a igreja dele
+    ctx2 = await b.new_context(viewport={'width': 1280, 'height': 900})
+    pp = await ctx2.new_page()
+    await pp.goto(URL + 'entrar.php')
+    await pp.fill('#login', 'teste.prof')
+    await pp.fill('#senha', 'teste-prof-1234')
+    await pp.click('button:has-text("Entrar")')
+    await pp.wait_for_load_state()
+    check(await pp.evaluate('!!window.BOOT && BOOT.igreja.base === "Teste Base" && BOOT.classe === "pre"'), 'professor entra direto na igreja e na classe dele')
+    blogo = pp.locator('img.blogo')
+    check(await blogo.count() == 1 and await blogo.evaluate('i => i.complete && i.naturalWidth > 0'), 'logo da base na tela inicial')
+    check(await pp.locator('.eyebrow', has_text='Teste Base').count() >= 1, 'nome da base no topo da plataforma')
+    check(await pp.evaluate('S.roster.length === 0 && BOOT.xp.ranking.length === 0'), 'turma e ranking da igreja nova começam vazios')
+    check('-i%d' % igreja_id in await pp.evaluate('STORE'), 'dados salvos no aparelho separados por igreja')
+    await pp.screenshot(path='tests/out/srv_home_igreja2.png', full_page=True)
+    await pp.set_viewport_size({'width': 1920, 'height': 1080})
+    await pp.evaluate('S.tv = true; save(); render()')
+    await pp.wait_for_timeout(400)
+    over = await pp.evaluate('(() => { const a = document.getElementById("app"), d = document.documentElement; return [a.scrollHeight - a.clientHeight, d.scrollWidth - d.clientWidth, d.scrollHeight - d.clientHeight] })()')
+    check(max(over) <= 2, f'tela inicial com logo cabe no Modo TV {over}')
+    await pp.screenshot(path='tests/out/srv_home_igreja2_tv.png')
+    await pp.evaluate('S.tv = false; save(); render()')
+    await pp.set_viewport_size({'width': 1280, 'height': 900})
+
+    await cadastrar(pp, 'Teste Bruno', '2012-03-14')
+    check(await pp.locator('text=Teste Bruno foi cadastrado').count() == 1, 'mesmo nome pode existir em outra igreja')
+    check(await pp.locator('li', has_text='Teste Ana Foto').count() == 0, 'cadastro não lista os juvenis da outra igreja')
+    await pp.goto(URL)
+    check(await pp.evaluate('S.roster.length === 1 && S.roster[0].name === "Teste Bruno"'), 'chamada só com a turma da igreja')
+    check(await pp.evaluate('id => new Promise(ok => api("acerto", {id: id}, () => ok(true), () => ok(false)))', ana_id) is False, 'API recusa acerto de juvenil de outra igreja')
+    r = await pp.request.get(URL + ana_src)
+    check(r.status == 403, 'foto.php recusa foto de juvenil de outra igreja')
+    r = await pp.request.get(URL + 'admin/igrejas.php')
+    check(r.status == 403, 'professor não abre a lista das igrejas')
+    await pp.goto(URL + 'admin/base.php')
+    check(await pp.locator('text=Teste Líder').count() == 1 and await pp.locator('text=Curitiba/PR').count() == 1, '"Minha base" mostra a ficha da igreja')
+    await pp.screenshot(path='tests/out/srv_minha_base.png', full_page=True)
+    await excluir(pp, 'Teste Bruno')
+    await ctx2.close()
+
+    # o admin entra na igreja nova e depois volta para a 1
+    await pg.goto(URL + 'admin/igrejas.php')
+    await pg.locator('li', has_text='Teste Base').locator('button:has-text("Entrar")').click()
+    await pg.wait_for_load_state()
+    check(await pg.locator('.topo small', has_text='Teste Base').count() == 1 and await pg.locator('li', has_text='Teste Ana Foto').count() == 0, 'admin entra na outra igreja pela lista')
+    await pg.goto(URL + 'igreja.php')
+    await pg.click('button[name=igreja][value="1"]')
+    await pg.wait_for_load_state()
+    await pg.goto(URL)
+    check(await pg.evaluate('BOOT.igreja.id === 1 && S.roster.some(r => r.name === "Teste Ana Foto")'), 'admin volta para a igreja 1')
+
+    # igreja sem juvenis pode ser excluída, com os logins dela
+    await pg.goto(URL + 'admin/igreja.php?id=%d' % igreja_id)
+    pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))
+    await pg.click('button:has-text("Excluir esta igreja")')
+    await pg.wait_for_load_state()
+    check(await pg.locator('text=foi excluída').count() == 1 and await pg.locator('li', has_text='Teste Base').count() == 0, 'exclui a igreja de teste')
+    anon = await b.new_context()
+    a2 = await anon.new_page()
+    await a2.goto(URL + 'entrar.php')
+    await a2.fill('#login', 'teste.prof')
+    await a2.fill('#senha', 'teste-prof-1234')
+    await a2.click('button:has-text("Entrar")')
+    check(await a2.locator('text=Usuário ou senha incorretos').count() == 1, 'login do professor some com a igreja')
+    await anon.close()
+    await pg.goto(URL)
 
 
 async def xp_e_loja(b, pg):
@@ -297,7 +418,10 @@ async def main():
         await xp_e_loja(b, pg)
         await pg.goto(URL)
 
-        # 4c. as duas classes ficam separadas
+        # 4c. igrejas separadas
+        await igrejas(b, pg, foto)
+
+        # 4d. as duas classes ficam separadas
         if duas:
             titulo_pre = await pg.evaluate('DATA.lessons[0].title')
             store_pre = await pg.evaluate('STORE')

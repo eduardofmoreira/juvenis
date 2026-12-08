@@ -30,8 +30,22 @@ $boot = [
     'user'   => $usuario['nome'],
     'xp'     => painelXpTv(),
     'classe' => classeAtual(),
+    'igreja' => bootIgreja(),
     'trocar' => podeTrocarClasse($usuario) ? 'classe.php' : null,
 ];
+
+/** Igreja em uso, para o topo da tela inicial: {id, nome, base, campo, logo}. */
+function bootIgreja()
+{
+    $i = dadosDaIgreja(igrejaAtual());
+    return [
+        'id'    => (int) $i['id'],
+        'nome'  => $i['nome'],
+        'base'  => $i['base'] !== '' ? $i['base'] : $i['nome'],
+        'campo' => $i['campo'],
+        'logo'  => logoDaIgreja($i),
+    ];
+}
 
 /** Ranking do trimestre e meta do mês para a tela "Ranking" da plataforma. */
 function painelXpTv()

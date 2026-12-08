@@ -32,6 +32,7 @@ h1{font-size:5.6rem;font-size:clamp(2.9rem,9vw,5.6rem)}
 h2{font-size:2.9rem;font-size:clamp(1.85rem,5vw,2.9rem)}
 h3{font-size:1.7rem}
 .eyebrow{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#ffc94d;color:var(--torch)}
+.blogo{height:2.2em;width:auto;max-width:6em;vertical-align:middle;margin-right:.6em;object-fit:contain}
 .lead{font-size:1.25rem;font-size:clamp(1.05rem,2.3vw,1.25rem);line-height:1.5;color:#b4afd9;color:var(--muted);max-width:62ch;margin:0}
 .body{font-size:1.15rem;font-size:clamp(1.02rem,2.1vw,1.15rem);line-height:1.6;margin:0;max-width:68ch}
 .muted{color:#b4afd9;color:var(--muted)}
@@ -598,7 +599,7 @@ function chunks(text) {
 
 /* ---------- estado ---------- */
 var KEY = "juvenis-t4-2026";
-var STORE = BOOT ? KEY + "-srv" + (BOOT.classe && BOOT.classe !== "pre" ? "-" + BOOT.classe : "") : KEY; // cada classe guarda o seu jogo e o seu histórico de sorteio
+var STORE = BOOT ? KEY + "-srv" + (BOOT.igreja && BOOT.igreja.id > 1 ? "-i" + BOOT.igreja.id : "") + (BOOT.classe && BOOT.classe !== "pre" ? "-" + BOOT.classe : "") : KEY; // cada igreja e cada classe guardam o seu jogo e o seu histórico de sorteio
 var S;
 try {
   S = JSON.parse(localStorage.getItem(STORE));
@@ -898,6 +899,13 @@ function lastWordEm(t) {
 function groupName() {
   return DATA.capa.group || "Juvenis";
 }
+/* Igreja em uso (só no servidor): logo e nome da base no lugar de "Escola Sabatina" */
+function baseName() {
+  return BOOT && BOOT.igreja && BOOT.igreja.base || "Escola Sabatina";
+}
+function baseLogo() {
+  return BOOT && BOOT.igreja && BOOT.igreja.logo ? `<img class="blogo" src="${esc(BOOT.igreja.logo)}" alt="">` : "";
+}
 function coverImg() {
   return DATA.capa.img ? `<img class="cover" src="${esc(DATA.capa.img)}" alt="Capa da lição do trimestre">` : "";
 }
@@ -907,12 +915,12 @@ function renderHome() {
   app.style.setProperty("--lc", c.color);
   if (S.tv) {
     var nx = byN(cn + 1);
-    app.innerHTML = `<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton() + rankButton() + tvButtons())}</header>
+    app.innerHTML = `<header class="tvrow"><div class="heromain">${coverImg()}<div style="display:flex;flex-direction:column;gap:.3rem;min-width:0"><span class="eyebrow">${baseLogo()}${esc(baseName())} · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><h1 class="tvq">${lastWordEm(DATA.capa.quarter)}</h1></div></div>${tvSide(classButton() + rankButton() + tvButtons())}</header>
     <div class="tvpair ${nx ? "" : "one"}">${tvCard(c, "Esta semana")}${nx ? tvCard(nx, "Próxima semana") : ""}</div>`;
     return;
   }
   app.innerHTML = `
-  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">Escola Sabatina · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
+  <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">${baseLogo()}${esc(baseName())} · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
     <div class="heromain">${coverImg()}<div class="herotxt"><h1>${lastWordEm(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></div></div></header>
   <section class="week" style="--lc:${c.color}">
     <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(c.date)}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>

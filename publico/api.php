@@ -21,9 +21,10 @@ if (!csrfValido($token)) {
     responderJson(['ok' => false, 'erro' => 'Recarregue a página e tente de novo.'], 403);
 }
 
+$igreja = igrejaAtual();
 $classe = classeAtual();
-if (!$classe) {
-    responderJson(['ok' => false, 'erro' => 'Escolha a classe e abra a plataforma de novo.'], 409);
+if (!$igreja || !$classe) {
+    responderJson(['ok' => false, 'erro' => 'Escolha a igreja e a classe e abra a plataforma de novo.'], 409);
 }
 
 $acao = isset($_GET['acao']) ? $_GET['acao'] : '';
@@ -36,8 +37,8 @@ try {
             $presente = !empty($_POST['presente']) ? 1 : 0;
             $tipo = isset($_POST['tipo']) ? $_POST['tipo'] : '';
             if ($tipo === 'juvenil') {
-                $st = db()->prepare('SELECT 1 FROM juvenis WHERE id = ? AND ativo = 1 AND classe = ?');
-                $st->execute([$id, $classe]);
+                $st = db()->prepare('SELECT 1 FROM juvenis WHERE id = ? AND ativo = 1 AND igreja_id = ? AND classe = ?');
+                $st->execute([$id, $igreja, $classe]);
                 if (!$st->fetchColumn()) {
                     responderJson(['ok' => false, 'erro' => 'Juvenil não encontrado.'], 404);
                 }
@@ -46,8 +47,8 @@ try {
                      ON DUPLICATE KEY UPDATE presente = VALUES(presente)'
                 )->execute([$dia, $id, $presente]);
             } elseif ($tipo === 'visitante') {
-                $st = db()->prepare('UPDATE visitantes SET presente = ? WHERE id = ? AND data = ? AND classe = ?');
-                $st->execute([$presente, $id, $dia, $classe]);
+                $st = db()->prepare('UPDATE visitantes SET presente = ? WHERE id = ? AND data = ? AND igreja_id = ? AND classe = ?');
+                $st->execute([$presente, $id, $dia, $igreja, $classe]);
             } else {
                 responderJson(['ok' => false, 'erro' => 'Tipo inválido.'], 400);
             }
@@ -59,31 +60,31 @@ try {
             if (mb_strlen($nome) < 2) {
                 responderJson(['ok' => false, 'erro' => 'Digite o nome do visitante.'], 400);
             }
-            $st = db()->prepare('SELECT 1 FROM juvenis WHERE nome = ? AND ativo = 1 AND classe = ?');
-            $st->execute([$nome, $classe]);
+            $st = db()->prepare('SELECT 1 FROM juvenis WHERE nome = ? AND ativo = 1 AND igreja_id = ? AND classe = ?');
+            $st->execute([$nome, $igreja, $classe]);
             if ($st->fetchColumn()) {
                 responderJson(['ok' => false, 'erro' => 'Já existe um juvenil cadastrado com esse nome.'], 409);
             }
-            $st = db()->prepare('SELECT id FROM visitantes WHERE data = ? AND classe = ? AND nome = ?');
-            $st->execute([$dia, $classe, $nome]);
+            $st = db()->prepare('SELECT id FROM visitantes WHERE data = ? AND igreja_id = ? AND classe = ? AND nome = ?');
+            $st->execute([$dia, $igreja, $classe, $nome]);
             $existente = $st->fetchColumn();
             if ($existente) {
                 db()->prepare('UPDATE visitantes SET presente = 1 WHERE id = ?')->execute([$existente]);
                 responderJson(['ok' => true, 'id' => (int) $existente, 'nome' => $nome]);
             }
-            db()->prepare('INSERT INTO visitantes (data, classe, nome) VALUES (?, ?, ?)')->execute([$dia, $classe, $nome]);
+            db()->prepare('INSERT INTO visitantes (igreja_id, data, classe, nome) VALUES (?, ?, ?, ?)')->execute([$igreja, $dia, $classe, $nome]);
             responderJson(['ok' => true, 'id' => (int) db()->lastInsertId(), 'nome' => $nome]);
             break;
 
         case 'visitante_remover':
-            db()->prepare('DELETE FROM visitantes WHERE id = ? AND data = ? AND classe = ?')->execute([$id, $dia, $classe]);
+            db()->prepare('DELETE FROM visitantes WHERE id = ? AND data = ? AND igreja_id = ? AND classe = ?')->execute([$id, $dia, $igreja, $classe]);
             responderJson(['ok' => true]);
             break;
 
         case 'acerto':
             // Acerto no jogo: vale XP para juvenis cadastrados (visitantes não pontuam)
-            $st = db()->prepare('SELECT 1 FROM juvenis WHERE id = ? AND ativo = 1 AND classe = ?');
-            $st->execute([$id, $classe]);
+            $st = db()->prepare('SELECT 1 FROM juvenis WHERE id = ? AND ativo = 1 AND igreja_id = ? AND classe = ?');
+            $st->execute([$id, $igreja, $classe]);
             if (!$st->fetchColumn()) {
                 responderJson(['ok' => false, 'erro' => 'Juvenil não encontrado.'], 404);
             }

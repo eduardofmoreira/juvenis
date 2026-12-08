@@ -58,10 +58,10 @@ function turmaDoDia($data, $prefixoFoto = '')
         'SELECT j.id, j.nome, j.foto, j.avatar, j.mostrar, j.equipados, COALESCE(p.presente, 1) AS presente
            FROM juvenis j
            LEFT JOIN presencas p ON p.juvenil_id = j.id AND p.data = ?
-          WHERE j.ativo = 1 AND j.classe = ?
+          WHERE j.ativo = 1 AND j.igreja_id = ? AND j.classe = ?
           ORDER BY j.nome'
     );
-    $st->execute([$data, classeAtual()]);
+    $st->execute([$data, igrejaAtual(), classeAtual()]);
     $turma = [];
     foreach ($st as $j) {
         $turma[] = [
@@ -72,8 +72,8 @@ function turmaDoDia($data, $prefixoFoto = '')
             'visitor' => false,
         ];
     }
-    $st = db()->prepare('SELECT id, nome, presente FROM visitantes WHERE data = ? AND classe = ? ORDER BY id');
-    $st->execute([$data, classeAtual()]);
+    $st = db()->prepare('SELECT id, nome, presente FROM visitantes WHERE data = ? AND igreja_id = ? AND classe = ? ORDER BY id');
+    $st->execute([$data, igrejaAtual(), classeAtual()]);
     foreach ($st as $v) {
         $turma[] = [
             'id'      => (int) $v['id'],

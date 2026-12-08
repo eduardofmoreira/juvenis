@@ -40,41 +40,9 @@ function apagarFoto($nome)
  */
 function salvarFoto($upload)
 {
-    if (!$upload || !isset($upload['error']) || $upload['error'] === UPLOAD_ERR_NO_FILE) {
-        return [null, null];
-    }
-    if ($upload['error'] === UPLOAD_ERR_INI_SIZE || $upload['error'] === UPLOAD_ERR_FORM_SIZE
-        || (isset($upload['size']) && $upload['size'] > FOTO_MAX_BYTES)) {
-        return [null, 'A foto é grande demais. Envie uma imagem de até 10 MB.'];
-    }
-    if ($upload['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'])) {
-        return [null, 'Não foi possível receber a foto. Tente de novo.'];
-    }
-    if (!function_exists('imagecreatetruecolor')) {
-        return [null, 'O servidor não tem a extensão GD do PHP, que é necessária para tratar as fotos.'];
-    }
-    $info = @getimagesize($upload['tmp_name']);
-    $tipos = [IMAGETYPE_JPEG => 'jpeg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif'];
-    if (defined('IMAGETYPE_WEBP')) {
-        $tipos[IMAGETYPE_WEBP] = 'webp';
-    }
-    if (!$info || !isset($tipos[$info[2]])) {
-        return [null, 'O arquivo não é uma imagem aceita. Use JPG, PNG, GIF ou WEBP.'];
-    }
-    if ($info[0] * $info[1] > 40000000) {
-        return [null, 'A imagem tem resolução alta demais. Envie uma foto menor.'];
-    }
-
-    $memoria = ini_get('memory_limit');
-    ini_set('memory_limit', '512M');
-    $abrir = 'imagecreatefrom' . $tipos[$info[2]];
-    $img = function_exists($abrir) ? @$abrir($upload['tmp_name']) : false;
+    list($img, $erro, $memoria) = abrirImagemEnviada($upload, 'foto');
     if (!$img) {
-        ini_set('memory_limit', $memoria);
-        return [null, 'Não foi possível abrir a imagem. Tente outra foto.'];
-    }
-    if ($info[2] === IMAGETYPE_JPEG) {
-        $img = corrigirOrientacao($img, $upload['tmp_name']);
+        return [null, $erro];
     }
 
     // Recorte quadrado no centro (um pouco acima do meio, onde costuma ficar o rosto)
@@ -96,6 +64,52 @@ function salvarFoto($upload)
         return [null, 'Não foi possível gravar a foto no servidor. Confira a permissão da pasta de fotos.'];
     }
     return [$nome, null];
+}
+
+/**
+ * Abre a imagem de um item de $_FILES (JPG, PNG, GIF ou WEBP) com o GD.
+ * Devolve [imagem, null, memoria_antiga] ou [null, mensagemDeErro|null, null]
+ * (null sem mensagem = nenhum arquivo enviado). Quem chama devolve o memory_limit.
+ */
+function abrirImagemEnviada($upload, $oQue = 'foto')
+{
+    if (!$upload || !isset($upload['error']) || $upload['error'] === UPLOAD_ERR_NO_FILE) {
+        return [null, null, null];
+    }
+    if ($upload['error'] === UPLOAD_ERR_INI_SIZE || $upload['error'] === UPLOAD_ERR_FORM_SIZE
+        || (isset($upload['size']) && $upload['size'] > FOTO_MAX_BYTES)) {
+        return [null, "A $oQue é grande demais. Envie uma imagem de até 10 MB.", null];
+    }
+    if ($upload['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'])) {
+        return [null, "Não foi possível receber a $oQue. Tente de novo.", null];
+    }
+    if (!function_exists('imagecreatetruecolor')) {
+        return [null, 'O servidor não tem a extensão GD do PHP, que é necessária para tratar as imagens.', null];
+    }
+    $info = @getimagesize($upload['tmp_name']);
+    $tipos = [IMAGETYPE_JPEG => 'jpeg', IMAGETYPE_PNG => 'png', IMAGETYPE_GIF => 'gif'];
+    if (defined('IMAGETYPE_WEBP')) {
+        $tipos[IMAGETYPE_WEBP] = 'webp';
+    }
+    if (!$info || !isset($tipos[$info[2]])) {
+        return [null, 'O arquivo não é uma imagem aceita. Use JPG, PNG, GIF ou WEBP.', null];
+    }
+    if ($info[0] * $info[1] > 40000000) {
+        return [null, 'A imagem tem resolução alta demais. Envie uma imagem menor.', null];
+    }
+
+    $memoria = ini_get('memory_limit');
+    ini_set('memory_limit', '512M');
+    $abrir = 'imagecreatefrom' . $tipos[$info[2]];
+    $img = function_exists($abrir) ? @$abrir($upload['tmp_name']) : false;
+    if (!$img) {
+        ini_set('memory_limit', $memoria);
+        return [null, 'Não foi possível abrir a imagem. Tente outra.', null];
+    }
+    if ($info[2] === IMAGETYPE_JPEG) {
+        $img = corrigirOrientacao($img, $upload['tmp_name']);
+    }
+    return [$img, null, $memoria];
 }
 
 /** Fotos de celular vêm deitadas: gira conforme o EXIF, quando a extensão existir. */
