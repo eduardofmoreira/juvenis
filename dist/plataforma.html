@@ -5222,7 +5222,7 @@ function tabApres(L, z) {
       nq = L.questions.filter(q => q.d === d.d).length,
       dd = dayDate(L, s.i);
     h = `<span class="eyebrow">Recapitulando a semana · Dia ${s.i + 1} de ${L.days.length}${dd ? " · " + dd.getDate() + " de " + MNAMES[dd.getMonth()] : ""}</span><h1 style="color:var(--lc)">${esc(d.d)}</h1>
-    <p class="prompt">${esc(d.t)}</p>${rvHTML(d)}${pickerUI(st)}<p class="muted" style="font-weight:700">Quem for sorteado conta o que estudou neste dia.${nq ? ` Depois, ${nq === 1 ? "1 pergunta" : nq + " perguntas"} sobre ele.` : ""}</p>`;
+    <p class="prompt">${linkRefs(d.t)}</p>${rvHTML(d)}${pickerUI(st)}<p class="muted" style="font-weight:700">Quem for sorteado conta o que estudou neste dia.${nq ? ` Depois, ${nq === 1 ? "1 pergunta" : nq + " perguntas"} sobre ele.` : ""}</p>`;
   } else if (s.k === "q") {
     var q = L.questions[s.i],
       a = st.ans[st.slide];
