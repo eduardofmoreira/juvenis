@@ -155,7 +155,7 @@ As capturas de tela e a saída de cada teste (`<teste>.log`) ficam em `tests/out
   - Os versos e as falas do "Quem disse?" foram escritos na NVI de memória. Conferir com a Bíblia.
   - As explicações das afirmações falsas do quiz vieram do que se sabe de *Os Resgatados*, sem o livro em mãos.
   - O título do trimestre em `capa.json` ("Do grande conflito à Terra renovada") e a introdução foram criados aqui, não são da revista.
-  - Conferir as seções diárias com o Roteiro Teen do aluno, quando houver o PDF.
+  - Conferir as seções diárias com o Roteiro Teen do aluno, quando houver o PDF. As lições 10 e 11 já foram refeitas a partir dos PDFs do aluno (`Lições ES/Adolescentes`): verso, dias, resumo, "Meu script com Deus" como desafio da semana e perguntas. Nas outras, os dias ainda vêm do Auxiliar.
   - A lição 6 (anticristo) usa as afirmações do quiz oficial sobre igrejas. Ver se o tom está adequado para a TV.
 - [ ] O Manual dos Juvenis do 4º trimestre (PDF novo em "Lições ES/Pré Adolescentes") ainda não foi comparado com o `data/`.
 - [ ] As versões estáticas (`dist/plataforma.html`, `dist/index.html`) só têm os Pré-adolescentes.
