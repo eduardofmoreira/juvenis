@@ -8,8 +8,8 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - **O servidor é PHP puro + MySQL (PDO), sem framework e sem Composer**, compatível com PHP 7.4+. Fica em `publico/` (raiz da web), `app/`, `banco/` e `config/`.
 - **Edite o `src/`, o `data/` e o PHP.** Os arquivos em `dist/` são gerados pelo `python3 build.py`.
 - **Precisa rodar no Chromium 47** (TV Samsung 2017). Antes de entregar, rode `bash tests/run_all.sh`, que inclui o `tools/check_syntax.js`.
-- No **JS do src** pode usar sintaxe moderna, porque o Babel converte. **Não use APIs novas sem polyfill.** Os polyfills que já existem estão no topo do `<script>`: `padStart`, `toggleAttribute`, `NodeList.forEach`. Evite `Object.entries/values`, `Array.flat`, `replaceAll`, `.at()`, `e.key` puro (use o `KEYS` com `keyCode`), `[...NodeList]` (use `[].slice.call`) e `fetch`.
-- No **CSS do src** pode usar `clamp/min/max/color-mix/var()/inset`, porque o `build.py` cria a alternativa antiga sozinho. Estes recursos precisam de regra manual no bloco `.legacy`: **grid, `gap` em flex, `aspect-ratio`, `display:contents`, `:focus-visible`** e gradientes com duas posições na mesma cor (`cor 0 8px`).
+- No **JS do src** pode usar sintaxe moderna, porque o Babel converte. **Não use APIs novas sem polyfill.** Os polyfills que já existem estão no topo do `<script>`: `padStart`, `toggleAttribute`, `NodeList.forEach`. Evite `Object.entries/values`, `isConnected` (use `document.body.contains`), a tela cheia sem o prefixo `webkit` (use `fsEl()`, `fsOK()` e `toggleFS()`), `Array.flat`, `replaceAll`, `.at()`, `e.key` puro (use o `KEYS` com `keyCode`), `[...NodeList]` (use `[].slice.call`) e `fetch`.
+- No **CSS do src** pode usar `clamp/min/max/color-mix/var()/inset`, porque o `build.py` cria a alternativa antiga sozinho. O `build.py` também expande `padding-block/inline` e `margin-block/inline` em top/right/bottom/left. Estes recursos precisam de regra manual no bloco `.legacy`: **grid, `gap` em flex, `aspect-ratio`, `display:contents`, `:focus-visible`** e gradientes com duas posições na mesma cor (`cor 0 8px`).
 - **Interface em português do Brasil**, para adolescentes de 12 a 14 anos, e legível numa TV a 3 m.
 - **Identidade visual "Passaporte do Céu"** (Filipenses 3:20), igual na plataforma e no `publico/estilo.css`: fundo tinta-índigo `#181634`, painéis `#242150`, texto `#f7f2e8` e ouro `#ffc94d` nas ações. Títulos em Big Shoulders Display, texto em Atkinson Hyperlegible Next e rótulos e datas em Space Mono. As lições são carimbos de visto (moldura dupla na cor da lição, levemente inclinados, com "Concluída" nas que já passaram). Os selos e as peças conquistadas seguem o mesmo carimbo, e o painel do juvenil é a página de identidade do passaporte (`linhaPassaporte()` em `app/layout.php`).
 
@@ -78,7 +78,8 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 **Navegador antigo**
 - O JS detecta navegadores sem `aspect-ratio` e adiciona `class="legacy"` no `<html>`. O bloco `.legacy` do CSS refaz o layout com flex e margens.
-- Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em ouro (`--torch`).
+- Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em ouro (`--torch`). O `paintVars()` também resolve `var(--x)` escrito no `style` dos elementos (pelo ancestral mais próximo ou pelo `:root`) e guarda o `style` original em `el.__st`, porque o 47 reescreve o atributo sem as variáveis quando o JS muda `el.style`.
+- No Modo TV, a escada tem altura fixa. Com mais de 8 jogadores no mesmo degrau, ela ganha a classe `crowd` e as fichas diminuem.
 
 ## Build (`build.py`)
 
@@ -120,14 +121,14 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 |---|---|
 | `test_platform.py` | todas as abas das 13 lições, a apresentação inteira e os desafios do jogo, em 400px e 1280px |
 | `test_tv_mode.py` | Modo TV em 1920×1080, 960×540 e 1366×768: nada transborda e o foco vai para o lugar certo |
-| `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47 |
+| `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47, sem as APIs que ele não tem (tela cheia sem prefixo, `isConnected`): botão Tela cheia, margem do Modo TV, cores do `style` pintadas, "Encerrar jogo" e 14 fichas sem invadir as abas |
 | `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
 | `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
 | `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Igrejas: o admin cadastra uma igreja com logo e um professor, que só vê a turma dela. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida e precisa de um admin da igreja 1 |
 
-As capturas de tela ficam em `tests/out/`.
+As capturas de tela e a saída de cada teste (`<teste>.log`) ficam em `tests/out/`. O `run_all.sh` termina com erro se algum teste falhar.
 
 ## Situação atual e pendências
 

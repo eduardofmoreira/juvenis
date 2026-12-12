@@ -291,6 +291,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 [data-tv] .step{font-size:1rem;border-radius:.4rem .4rem 0 0;padding-bottom:.3rem}
 [data-tv] .toks{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.3rem}
 [data-tv] .tok{width:2.4rem;height:2.4rem;font-size:.85rem}
+/* Muitos jogadores no mesmo degrau: fichas menores, para a pilha não subir por cima das abas */
+[data-tv] .stairs.crowd .tok{width:1.9rem;height:1.9rem;font-size:.7rem}
 [data-tv] .tok.now{outline-width:.2rem;outline-offset:.15rem}
 [data-tv] .flag{font-size:1.5rem}
 [data-tv][data-view="board"] .play{flex:1;min-height:0;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.5vw;align-items:stretch}
@@ -445,8 +447,11 @@ const LEGACY=!(window.CSS&&CSS.supports&&CSS.supports("aspect-ratio","1"));
 if(LEGACY)document.documentElement.classList.add("legacy");
 const NOVARS=!(window.CSS&&CSS.supports&&CSS.supports("--x","0"));
 /* TVs de 2017 (Chromium 47) não têm variáveis CSS: as cores de cada jogador/lição são aplicadas aqui */
-function varOf(el,name){const m=(el.getAttribute("style")||"").match(new RegExp(name+"\\s*:\\s*(#[0-9a-fA-F]{3,8})"));return m?m[1]:null}
+/* O 47 reescreve o atributo style sem as variáveis quando o JS muda el.style: guarda o original em el.__st */
+function styleOf(el){if(el.__st==null)el.__st=el.getAttribute("style")||"";return el.__st}
+function varOf(el,name){const m=styleOf(el).match(new RegExp(name+"\\s*:\\s*(#[0-9a-fA-F]{3,8})"));return m?m[1]:null}
 function paintVars(root){if(!NOVARS||!root||!root.querySelectorAll)return;
+  [].forEach.call(root.querySelectorAll("[style]"),styleOf);if(root.getAttribute)styleOf(root);
   const list=[].slice.call(root.querySelectorAll('[style*="--c"],[style*="--lc"]'));if(root.getAttribute&&/--l?c/.test(root.getAttribute("style")||""))list.push(root);
   list.forEach(el=>{const c=varOf(el,"--c"),lc=varOf(el,"--lc"),cl=el.classList;
     if(c){if(cl.contains("who"))el.style.color=c;
@@ -456,7 +461,14 @@ function paintVars(root){if(!NOVARS||!root||!root.querySelectorAll)return;
     if(lc){if(cl.contains("tvcard")||cl.contains("lcard")||cl.contains("week"))el.style.borderColor=lc;
       [].slice.call(el.querySelectorAll(".eyebrow,h2,.msg,.num,.stamp")).forEach(x=>x.style.color=lc);
       [].slice.call(el.querySelectorAll(".btn.lc")).forEach(x=>x.style.backgroundColor=lc);
-      [].slice.call(el.querySelectorAll(".quote")).forEach(x=>x.style.borderLeftColor=lc)}})}
+      [].slice.call(el.querySelectorAll(".quote")).forEach(x=>x.style.borderLeftColor=lc)}});
+  /* var(--x) escrito no style do elemento (ex.: <h1 style="color:var(--lc)">): pega o valor do ancestral mais próximo ou do :root */
+  const inl=[].slice.call(root.querySelectorAll('[style*="var(--"]'));if(root.getAttribute&&/var\(--/.test(root.getAttribute("style")||""))inl.push(root);
+  inl.forEach(el=>styleOf(el).replace(/(^|;)\s*([a-z][a-z-]*)\s*:\s*var\((--[\w-]+)\)/g,(_,x,prop,name)=>{const v=varVal(el,name);if(v)el.style.setProperty(prop,v)}))}
+const ROOTV={};
+if(NOVARS){const m=[].map.call(document.querySelectorAll("style"),x=>x.textContent.match(/:root\s*\{([^}]*)\}/)).filter(Boolean)[0];
+  if(m)m[1].replace(/(--[\w-]+)\s*:\s*([^;]+)/g,(_,k,v)=>{v=v.trim();if(v.indexOf("var(")<0)ROOTV[k]=v})}
+function varVal(el,name){for(let e=el;e&&e.getAttribute;e=e.parentNode){const v=varOf(e,name);if(v)return v}return ROOTV[name]||""}
 if(NOVARS&&window.MutationObserver)new MutationObserver(ms=>ms.forEach(m=>[].forEach.call(m.addedNodes,n=>{if(n.nodeType===1)paintVars(n)}))).observe(document.documentElement,{childList:true,subtree:true});
 /* No servidor PHP, o index.php define window.BOOT = {data, roster, api, csrf, foto, admin, sair} antes deste script. */
 const BOOT=window.BOOT||null;
@@ -535,7 +547,9 @@ function addKid(e){e.preventDefault();const v=document.getElementById("visitor")
   api("visitante",{nome:v},r=>{S.roster.push({id:r.id,name:r.nome,on:true,photo:null,visitor:true});save();render()})}
 
 /* ---------- modo TV ---------- */
-const fsOK=()=>!!(document.fullscreenEnabled&&document.documentElement.requestFullscreen);
+/* Tela cheia: o Chromium 47 (TV 2017) só tem a API com prefixo webkit */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+const fsOK=()=>{const d=document.documentElement;return !!((document.fullscreenEnabled&&d.requestFullscreen)||(document.webkitFullscreenEnabled&&d.webkitRequestFullscreen))};
 /* Ícones dos botões: SVG em linha (o Chromium 47 entende), na cor do texto do botão */
 const ICONS={
   swap:"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
@@ -544,7 +558,7 @@ const ICONS={
   full:"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
   unfull:"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"};
 function ico(n){return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`}
-function tvButtons(){return `<button class="ghost" ${act("toggleTV")}>${ico("tv")}${S.tv?"Sair do modo TV":"Modo TV"}</button>${S.tv&&fsOK()?`<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement?ico("unfull")+"Sair da tela cheia":ico("full")+"Tela cheia"}</button>`:""}`}
+function tvButtons(){return `<button class="ghost" ${act("toggleTV")}>${ico("tv")}${S.tv?"Sair do modo TV":"Modo TV"}</button>${S.tv&&fsOK()?`<button class="ghost" ${act("toggleFS")}>${fsEl()?ico("unfull")+"Sair da tela cheia":ico("full")+"Tela cheia"}</button>`:""}`}
 /* Relógio do Modo TV, embaixo de "Tela cheia". O setInterval troca só o texto do nó, sem recriar
    o elemento, então não dispara o fitTV. */
 function hhmm(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
@@ -563,8 +577,11 @@ function renderRanking(){const X=BOOT.xp,m=X.meta,R=X.ranking,pct=m.goal?Math.mi
   <section class="panel score rank">${R.length?`<ol class="${R.length>14?"many huge tri":R.length>6?"many":""}">${R.map((r,i)=>`<li><div class="tok" style="--c:${COLORS[i%COLORS.length]}">${r.photo?`<img class="tokpic" src="${esc(r.photo)}" alt="">`:esc(ini(r.name))}</div><div><div class="nm"><span class="rk">${i+1}º</span>${esc(r.name)}</div><div class="sub">Nível ${r.level} · ${esc(r.levelName)}</div></div><div class="pos">${r.xp}<small>XP</small></div></li>`).join("")}</ol>`:`<p class="muted">Nenhum juvenil cadastrado.</p>`}
   <p class="foot">Os pontos do sábado são registrados pelo professor. Cada juvenil vê os seus no celular.</p></section>`}
 function toggleTV(){S.tv=!S.tv;save();render();window.scrollTo(0,0)}
-function toggleFS(){try{const pr=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
-document.addEventListener("fullscreenchange",()=>{if(modal.hidden)render()});
+function toggleFS(){try{const d=document,el=d.documentElement;let pr;
+  if(fsEl())pr=d.exitFullscreen?d.exitFullscreen():d.webkitExitFullscreen();
+  else pr=el.requestFullscreen?el.requestFullscreen():el.webkitRequestFullscreen();
+  if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+["fullscreenchange","webkitfullscreenchange"].forEach(t=>document.addEventListener(t,()=>{if(modal.hidden)render()}));
 
 /* ---------- início ---------- */
 function tvAllowed(n){const cn=currentN();return n===cn||n===cn+1}
@@ -727,13 +744,13 @@ function wheelSVG(SEC,rot){const R=96,c=100,A=360/SEC.length;let g="";
     const mid=i*A+A/2,right=mid>0&&mid<180;
     g+=`<g transform="rotate(${mid} ${c} ${c})"><text x="${c}" y="12" transform="rotate(${right?-90:90} ${c} 12)" text-anchor="${right?"end":"start"}" dominant-baseline="middle" fill="#1a1206" font-family="'Atkinson Hyperlegible Next',sans-serif" font-weight="800" font-size="9">${esc(s.label)}${s.pts?" +"+s.pts:""}</text></g>`});
   return `<svg id="wheel" viewBox="0 0 200 200" aria-label="Roleta de desafios" style="transform:rotate(${rot}deg)"><g>${g}</g><circle cx="100" cy="100" r="16" fill="#181634" stroke="#f7f2e8" stroke-width="3"/></svg>`}
-function gameBoard(L,z){const g=G(),P=g.players,cur=P[g.turn],n=g.goal+1;let cols="";
-  for(let i=0;i<n;i++){const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);
+function gameBoard(L,z){const g=G(),P=g.players,cur=P[g.turn],n=g.goal+1;let cols="",crowd=false;
+  for(let i=0;i<n;i++){const here=P.map((p,k)=>({p,k})).filter(o=>o.p.pos===i);if(here.length>8)crowd=true;
     cols+=`<div class="col">${i===g.goal?`<div class="flag">Topo</div>`:""}<div class="toks">${here.map(o=>`<div class="tok ${o.k===g.turn?"now":""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i===g.goal?"goal":""}" style="height:${S.tv?`calc(2rem + ${(i/g.goal*11).toFixed(2)}vh)`:`${Math.round(22+i/g.goal*150)}px`}">${i===0?"Chão":i}</div></div>`}
   const rank=rankOf(P);
   const tools=`<div class="row gtools" style="justify-content:flex-end"><button class="ghost" ${act("toSetup")}>Jogadores e regras</button><button class="ghost" ${act("toggleSound")}>Som ${S.sound?"ligado":"desligado"}</button><button class="ghost" id="endb" ${act("askEnd")}>Encerrar jogo</button></div>`;
   z.innerHTML=`${S.tv?"":tools}
-  <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
+  <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs${crowd?" crowd":""}" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur,L,g,tools)}
     <div class="panel score"><span class="eyebrow">${g.ending?"Última rodada: alguém chegou ao topo":`Placar · meta ${g.goal} degraus`}</span><ol class="${P.length>10?"many huge":P.length>6?"many":""}">${rank.map(p=>`<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits===1?"":"s"}${p.shield?`<span class="badge">Passaporte</span>`:""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view="board";
@@ -746,7 +763,7 @@ function turnPanel(cur,L,g,tools){
   return S.tv?`<div class="panel turn"><div class="turnL">${eb}${sb}${lg}${tools}</div>${wh}</div>`:`<div class="panel turn">${eb}${wh}${sb}${lg}</div>`}
 function toggleSound(){S.sound=!S.sound;save();render()}
 let endArm=false;
-function askEnd(){const b=document.getElementById("endb");if(!endArm){endArm=true;b.textContent="Toque de novo para encerrar";b.style.color="var(--bad)";setTimeout(()=>{endArm=false;if(b.isConnected){b.textContent="Encerrar jogo";b.style.color=""}},3000);return}endArm=false;G().live=false;G().phase="win";save();render()}
+function askEnd(){const b=document.getElementById("endb");if(!endArm){endArm=true;b.textContent="Toque de novo para encerrar";b.style.color="#ff5d6e";setTimeout(()=>{endArm=false;if(document.body.contains(b)){b.textContent="Encerrar jogo";b.style.color=""}},3000);return}endArm=false;G().live=false;G().phase="win";save();render()}
 let spinning=false;
 function spin(){if(spinning)return;spinning=true;document.getElementById("spin").disabled=true;
   const g=G(),SEC=sectors(byN(g.n)),A=360/SEC.length,i=drawSector(g.players[g.turn],SEC);

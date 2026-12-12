@@ -79,6 +79,13 @@ def lower(v):
             rep = args[2]
         v = v[:m.start()] + rep + v[i:]
 
+LOGICAL = {'padding-block': ('padding-top', 'padding-bottom'), 'padding-inline': ('padding-left', 'padding-right'),
+           'margin-block': ('margin-top', 'margin-bottom'), 'margin-inline': ('margin-left', 'margin-right')}
+def expand_logical(p, v):  # padding-block/inline e margin-block/inline: Chromium 87+
+    parts = split_args(v.replace(' ', ',')) if '(' not in v else [v]
+    a, b = (parts + parts)[:2]
+    return f'{LOGICAL[p][0]}:{a};{LOGICAL[p][1]}:{b}'
+
 def expand_inset(v):
     p = v.split()
     if len(p) == 1: t = r = b = l = p[0]
@@ -87,7 +94,7 @@ def expand_inset(v):
     else: t, r, b, l = p[:4]
     return f'top:{t};right:{r};bottom:{b};left:{l}'
 
-MODERN = re.compile(r'(?<![a-zA-Z-])(clamp|min|max|color-mix|env|var)\(|^\s*(inset|aspect-ratio)\s*:|display\s*:\s*(grid|inline-grid|contents)|text-wrap|place-items')
+MODERN = re.compile(r'(?<![a-zA-Z-])(clamp|min|max|color-mix|env|var)\(|^\s*(inset|aspect-ratio|padding-block|padding-inline|margin-block|margin-inline)\s*:|display\s*:\s*(grid|inline-grid|contents)|text-wrap|place-items')
 
 def process_css(css, sim):
     def body(m):
@@ -100,6 +107,8 @@ def process_css(css, sim):
             p = prop.strip()
             if p == 'inset':
                 out.append(expand_inset(val.strip()))
+            elif p in LOGICAL:
+                out.append(expand_logical(p, lower(subst_vars(val.strip()))))
             else:
                 lv = lower(subst_vars(val))
                 if lv != val and 'env(' not in lv and 'var(' not in lv:

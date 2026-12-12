@@ -25,7 +25,7 @@
 }
 html,body{min-height:100%}
 body{background:radial-gradient(110% 420px at 50% 0%,#2c2866 0%,#181634 100%) no-repeat,#181634;background:radial-gradient(110% 420px at 50% 0%,#2c2866 0%,var(--night) 100%) no-repeat,var(--night);color:#f7f2e8;color:var(--fg);font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;font-family:var(--body);font-size:16px}
-#app{max-width:1150px;margin:0 auto;padding-left:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px;display:flex;flex-direction:column;gap:18px}
+#app{max-width:1150px;margin:0 auto;padding-left:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:16px;padding-bottom:40px;padding-block:16px 40px;display:flex;flex-direction:column;gap:18px}
 h1,h2,h3{font-family:"Big Shoulders Display","Arial Narrow","Arial Black",sans-serif;font-family:var(--display);font-weight:800;margin:0;letter-spacing:.005em;text-wrap:balance;line-height:.98}
 h1{font-size:5.6rem;font-size:clamp(2.9rem,9vw,5.6rem)}
 h2{font-size:2.9rem;font-size:clamp(1.85rem,5vw,2.9rem)}
@@ -90,7 +90,7 @@ input{font:700 1rem "Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans
 .lhead{display:flex;flex-direction:column;gap:12px}
 .lhead .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
 .lh{color:#ffc94d;color:var(--lc);font-size:3.8rem;font-size:clamp(2rem,6.5vw,3.8rem)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#181634;background:var(--night);padding-block:8px;margin-inline:-4px;padding-inline:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#181634;background:var(--night);padding-top:8px;padding-bottom:8px;padding-block:8px;margin-left:-4px;margin-right:-4px;margin-inline:-4px;padding-left:4px;padding-right:4px;padding-inline:4px}
 body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#181634;background:var(--night)}
 .tabs button{font:900 .88rem "Atkinson Hyperlegible Next","Atkinson Hyperlegible",ui-sans-serif,system-ui,sans-serif;font:900 .88rem var(--body);letter-spacing:.04em;color:#b4afd9;color:var(--muted);background:transparent;border:2px solid #3b3772;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
 .tabs button.on{background:#ffc94d;background:var(--lc);color:#1a1206;border-color:#ffc94d;border-color:var(--lc)}
@@ -220,7 +220,7 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 /* ---------- Modo TV: TV de 43" vista a 2–4 m. Tudo escala pela altura da tela (24px de base em 1080p) ---------- */
 :root[data-tv]{font-size:calc(100vh / 45);font-size:max(10px,calc(100vh / 45))}
 [data-tv] body{font-size:1rem}
-[data-tv] #app{max-width:none;padding-left:3.5vw;padding-left:max(3.5vw,env(safe-area-inset-left,0px));padding-right:3.5vw;padding-right:max(3.5vw,env(safe-area-inset-right,0px));padding-block:3vh;gap:1.8vh;box-sizing:border-box}
+[data-tv] #app{max-width:none;padding-left:3.5vw;padding-left:max(3.5vw,env(safe-area-inset-left,0px));padding-right:3.5vw;padding-right:max(3.5vw,env(safe-area-inset-right,0px));padding-top:3vh;padding-bottom:3vh;padding-block:3vh;gap:1.8vh;box-sizing:border-box}
 [data-tv] h1{font-size:3.4rem}
 [data-tv] h2{font-size:2.4rem}
 [data-tv] h3{font-size:1.6rem}
@@ -300,6 +300,8 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 [data-tv] .step{font-size:1rem;border-radius:.4rem .4rem 0 0;padding-bottom:.3rem}
 [data-tv] .toks{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.3rem}
 [data-tv] .tok{width:2.4rem;height:2.4rem;font-size:.85rem}
+/* Muitos jogadores no mesmo degrau: fichas menores, para a pilha não subir por cima das abas */
+[data-tv] .stairs.crowd .tok{width:1.9rem;height:1.9rem;font-size:.7rem}
 [data-tv] .tok.now{outline-width:.2rem;outline-offset:.15rem}
 [data-tv] .flag{font-size:1.5rem}
 [data-tv][data-view="board"] .play{flex:1;min-height:0;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1.5vw;align-items:stretch}
@@ -466,12 +468,19 @@ var LEGACY = !(window.CSS && CSS.supports && CSS.supports("aspect-ratio", "1"));
 if (LEGACY) document.documentElement.classList.add("legacy");
 var NOVARS = !(window.CSS && CSS.supports && CSS.supports("--x", "0"));
 /* TVs de 2017 (Chromium 47) não têm variáveis CSS: as cores de cada jogador/lição são aplicadas aqui */
+/* O 47 reescreve o atributo style sem as variáveis quando o JS muda el.style: guarda o original em el.__st */
+function styleOf(el) {
+  if (el.__st == null) el.__st = el.getAttribute("style") || "";
+  return el.__st;
+}
 function varOf(el, name) {
-  var m = (el.getAttribute("style") || "").match(new RegExp(name + "\\s*:\\s*(#[0-9a-fA-F]{3,8})"));
+  var m = styleOf(el).match(new RegExp(name + "\\s*:\\s*(#[0-9a-fA-F]{3,8})"));
   return m ? m[1] : null;
 }
 function paintVars(root) {
   if (!NOVARS || !root || !root.querySelectorAll) return;
+  [].forEach.call(root.querySelectorAll("[style]"), styleOf);
+  if (root.getAttribute) styleOf(root);
   var list = [].slice.call(root.querySelectorAll('[style*="--c"],[style*="--lc"]'));
   if (root.getAttribute && /--l?c/.test(root.getAttribute("style") || "")) list.push(root);
   list.forEach(el => {
@@ -496,6 +505,28 @@ function paintVars(root) {
       [].slice.call(el.querySelectorAll(".quote")).forEach(x => x.style.borderLeftColor = lc);
     }
   });
+  /* var(--x) escrito no style do elemento (ex.: <h1 style="color:var(--lc)">): pega o valor do ancestral mais próximo ou do :root */
+  var inl = [].slice.call(root.querySelectorAll('[style*="var(--"]'));
+  if (root.getAttribute && /var\(--/.test(root.getAttribute("style") || "")) inl.push(root);
+  inl.forEach(el => styleOf(el).replace(/(^|;)\s*([a-z][a-z-]*)\s*:\s*var\((--[\w-]+)\)/g, (_, x, prop, name) => {
+    var v = varVal(el, name);
+    if (v) el.style.setProperty(prop, v);
+  }));
+}
+var ROOTV = {};
+if (NOVARS) {
+  var m = [].map.call(document.querySelectorAll("style"), x => x.textContent.match(/:root\s*\{([^}]*)\}/)).filter(Boolean)[0];
+  if (m) m[1].replace(/(--[\w-]+)\s*:\s*([^;]+)/g, (_, k, v) => {
+    v = v.trim();
+    if (v.indexOf("var(") < 0) ROOTV[k] = v;
+  });
+}
+function varVal(el, name) {
+  for (var e = el; e && e.getAttribute; e = e.parentNode) {
+    var v = varOf(e, name);
+    if (v) return v;
+  }
+  return ROOTV[name] || "";
 }
 if (NOVARS && window.MutationObserver) new MutationObserver(ms => ms.forEach(m => [].forEach.call(m.addedNodes, n => {
   if (n.nodeType === 1) paintVars(n);
@@ -4450,7 +4481,12 @@ function addKid(e) {
 }
 
 /* ---------- modo TV ---------- */
-var fsOK = () => !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+/* Tela cheia: o Chromium 47 (TV 2017) só tem a API com prefixo webkit */
+var fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+var fsOK = () => {
+  var d = document.documentElement;
+  return !!(document.fullscreenEnabled && d.requestFullscreen || document.webkitFullscreenEnabled && d.webkitRequestFullscreen);
+};
 /* Ícones dos botões: SVG em linha (o Chromium 47 entende), na cor do texto do botão */
 var ICONS = {
   swap: "M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7",
@@ -4463,7 +4499,7 @@ function ico(n) {
   return `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 }
 function tvButtons() {
-  return `<button class="ghost" ${act("toggleTV")}>${ico("tv")}${S.tv ? "Sair do modo TV" : "Modo TV"}</button>${S.tv && fsOK() ? `<button class="ghost" ${act("toggleFS")}>${document.fullscreenElement ? ico("unfull") + "Sair da tela cheia" : ico("full") + "Tela cheia"}</button>` : ""}`;
+  return `<button class="ghost" ${act("toggleTV")}>${ico("tv")}${S.tv ? "Sair do modo TV" : "Modo TV"}</button>${S.tv && fsOK() ? `<button class="ghost" ${act("toggleFS")}>${fsEl() ? ico("unfull") + "Sair da tela cheia" : ico("full") + "Tela cheia"}</button>` : ""}`;
 }
 /* Relógio do Modo TV, embaixo de "Tela cheia". O setInterval troca só o texto do nó, sem recriar
    o elemento, então não dispara o fitTV. */
@@ -4519,13 +4555,16 @@ function toggleTV() {
 }
 function toggleFS() {
   try {
-    var pr = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    var d = document,
+      el = d.documentElement;
+    var pr;
+    if (fsEl()) pr = d.exitFullscreen ? d.exitFullscreen() : d.webkitExitFullscreen();else pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
     if (pr && pr.catch) pr.catch(() => {});
   } catch (e) {}
 }
-document.addEventListener("fullscreenchange", () => {
+["fullscreenchange", "webkitfullscreenchange"].forEach(t => document.addEventListener(t, () => {
   if (modal.hidden) render();
-});
+}));
 
 /* ---------- início ---------- */
 function tvAllowed(n) {
@@ -4995,12 +5034,14 @@ function gameBoard(L, z) {
     P = g.players,
     cur = P[g.turn],
     n = g.goal + 1;
-  var cols = "";
+  var cols = "",
+    crowd = false;
   var _loop = function _loop(i) {
     var here = P.map((p, k) => ({
       p,
       k
     })).filter(o => o.p.pos === i);
+    if (here.length > 8) crowd = true;
     cols += `<div class="col">${i === g.goal ? `<div class="flag">Topo</div>` : ""}<div class="toks">${here.map(o => `<div class="tok ${o.k === g.turn ? "now" : ""}" style="--c:${o.p.color}" title="${esc(o.p.name)}">${tokIn(o.p.name)}</div>`).join("")}</div><div class="step ${i === g.goal ? "goal" : ""}" style="height:${S.tv ? `calc(2rem + ${(i / g.goal * 11).toFixed(2)}vh)` : `${Math.round(22 + i / g.goal * 150)}px`}">${i === 0 ? "Chão" : i}</div></div>`;
   };
   for (var i = 0; i < n; i++) {
@@ -5009,7 +5050,7 @@ function gameBoard(L, z) {
   var rank = rankOf(P);
   var tools = `<div class="row gtools" style="justify-content:flex-end"><button class="ghost" ${act("toSetup")}>Jogadores e regras</button><button class="ghost" ${act("toggleSound")}>Som ${S.sound ? "ligado" : "desligado"}</button><button class="ghost" id="endb" ${act("askEnd")}>Encerrar jogo</button></div>`;
   z.innerHTML = `${S.tv ? "" : tools}
-  <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs" style="--n:${n}">${cols}</div></section>
+  <section class="stairs-wrap" aria-label="Escadaria"><div class="stairs${crowd ? " crowd" : ""}" style="--n:${n}">${cols}</div></section>
   <section class="play">${turnPanel(cur, L, g, tools)}
     <div class="panel score"><span class="eyebrow">${g.ending ? "Última rodada: alguém chegou ao topo" : `Placar · meta ${g.goal} degraus`}</span><ol class="${P.length > 10 ? "many huge" : P.length > 6 ? "many" : ""}">${rank.map(p => `<li><div class="tok" style="--c:${p.color}">${tokIn(p.name)}</div><div><div class="nm">${esc(p.name)}</div><div class="sub">${p.hits} acerto${p.hits === 1 ? "" : "s"}${p.shield ? `<span class="badge">Passaporte</span>` : ""}</div></div><div class="pos">${p.pos}</div></li>`).join("")}</ol></div></section>`;
   document.documentElement.dataset.view = "board";
@@ -5038,10 +5079,10 @@ function askEnd() {
   if (!endArm) {
     endArm = true;
     b.textContent = "Toque de novo para encerrar";
-    b.style.color = "var(--bad)";
+    b.style.color = "#ff5d6e";
     setTimeout(() => {
       endArm = false;
-      if (b.isConnected) {
+      if (document.body.contains(b)) {
         b.textContent = "Encerrar jogo";
         b.style.color = "";
       }
