@@ -5777,6 +5777,7 @@ function openChallenge(sec) {
   if (k === "verse" && C.vmode === "build") drawVerse();
   if (sec.time) startTimer(sec.time);
   sheet.scrollTop = 0;
+  if (S.tv) fitTV(true);
   if (S.tv) setTimeout(() => {
     var b = sheet.querySelector(".opt:not([disabled]),.tile:not([disabled]),#vote .btn");
     if (b) b.focus({
@@ -5865,16 +5866,27 @@ function place(i) {
       if (C && !C.done) {
         C.built = [];
         drawWord();
+        focusTile();
       }
     }, 450);
     return;
   }
   drawWord();
+  focusTile();
 }
 function unplace(i) {
   if (C.done || C.built[i] === undefined) return;
   C.built.splice(i, 1);
   drawWord();
+  focusTile();
+}
+/* No Modo TV o botão tocado some no redesenho: o foco vai para a próxima letra livre, para o controle não se perder. */
+function focusTile() {
+  if (!S.tv || C.done) return;
+  var b = sheet.querySelector("#wordzone .tile:not([disabled])") || sheet.querySelector("#wordzone .btn");
+  if (b) b.focus({
+    preventScroll: true
+  });
 }
 function giveUp() {
   if (C.done) return;
@@ -6180,7 +6192,7 @@ function render() {
   var rk = V.page === "ranking" && !!(BOOT && BOOT.xp);
   r.dataset.view = V.page === "lesson" ? V.tab : rk ? "ranking" : "home";
   if (V.page === "lesson" && byN(V.n)) renderLesson();else if (rk) renderRanking();else renderHome();
-  fitTV();
+  fitTV(true);
 }
 /* Modo TV: tudo precisa caber na janela, seja a TV ou um navegador com abas e barra de endereço.
    Como o Modo TV é todo em rem, se algo transbordar a fonte-base diminui (até 60%) até caber. */
@@ -6196,7 +6208,10 @@ function tvOver() {
   return false;
 }
 var fitting = false;
-function fitTV() {
+/* full: volta a 100% e procura o maior tamanho que cabe (render, janela, desafio novo).
+   Sem full (mudança pequena, como uma letra que sobe no desafio): uma medição só e, se vazou, só diminui.
+   Assim cada toque num desafio não refaz 7 vezes o layout da página inteira (lento na TV de 2017). */
+function fitTV(full) {
   var de = document.documentElement;
   if (fitting) return;
   if (!S.tv) {
@@ -6208,10 +6223,11 @@ function fitTV() {
     set = f => {
       de.style.fontSize = (base * f).toFixed(2) + "px";
     };
-  set(1);
+  var cur = de.style.fontSize ? Math.min(1, parseFloat(de.style.fontSize) / base) : 1;
+  var hi = 1;
+  if (full || !de.style.fontSize) set(1);else hi = cur;
   if (tvOver()) {
-    var lo = .6,
-      hi = 1;
+    var lo = .6;
     for (var k = 0; k < 6; k++) {
       var mid = (lo + hi) / 2;
       set(mid);
@@ -6220,7 +6236,7 @@ function fitTV() {
     set(lo);
   }
   fitting = false;
-  if (fitMO) fitMO.takeRecords(); /* o render() que chamou já foi medido */
+  if (fitMO) fitMO.takeRecords(); /* o que chamou já foi medido */
 }
 /* Reajusta quando o conteúdo muda sem render() (desafios, resultado) e quando a janela muda de tamanho */
 var fitMO = window.MutationObserver ? new MutationObserver(() => {
@@ -6237,13 +6253,13 @@ if (fitMO) {
   });
 }
 window.addEventListener("resize", () => {
-  if (S.tv) fitTV();
+  if (S.tv) fitTV(true);
 });
 window.addEventListener("load", () => {
-  if (S.tv) fitTV();
+  if (S.tv) fitTV(true);
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
-  if (S.tv) fitTV();
+  if (S.tv) fitTV(true);
 });
 var hm = (location.hash || "").match(/^#l(\d{1,2})$/);
 if (hm && byN(+hm[1])) {
