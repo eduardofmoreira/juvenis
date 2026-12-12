@@ -248,3 +248,18 @@ details.dia summary,details.resumo summary{cursor:pointer;font-weight:800}
 .lembrete-ctl .rotulo{margin-bottom:0}
 .lembrete-ctl select{width:auto}
 .erro-txt{color:#ff5d6e;font-weight:700}
+/* Lições anteriores na área do juvenil */
+.licao-nav{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin-top:12px}
+.licao-nav>*{margin:4px 0}
+.revendo{font:700 13px "Space Mono",ui-monospace,Consolas,monospace;color:#ffc94d;margin:8px 0 0}
+.lista-licoes{list-style:none;margin:0;padding:0}
+.lista-licoes li{border-top:2px solid #3b3772}
+.lista-licoes li:first-child{border-top:0}
+.lista-licoes a{display:block;padding:12px 4px;color:#f7f2e8;text-decoration:none}
+.lista-licoes a:focus,.lista-licoes a:hover{background:#2c2862}
+.lista-licoes .n{display:block;font:700 12px "Space Mono",ui-monospace,Consolas,monospace;text-transform:uppercase;color:#ffc94d}
+.lista-licoes .t{display:block;font:800 20px/1.2 "Big Shoulders Display","Arial Narrow",sans-serif;margin:2px 0}
+.lista-licoes .d{display:block;font-size:14px}
+.lista-licoes .atual a{background:#2c2862}
+details.resposta summary{cursor:pointer;font-weight:800;color:#5be3a0}
+.dia h3{margin:14px 0 4px;font-size:16px}

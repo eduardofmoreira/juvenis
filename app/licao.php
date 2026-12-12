@@ -55,21 +55,16 @@ function inicioDaSemana(array $licao, $ano, $estilo)
  */
 function licaoDaSemana($hoje)
 {
-    $dados = dadosDasLicoes();
-    if (!$dados || !$dados['lessons']) {
+    $todas = licoesDoTrimestre();
+    if (!$todas) {
         return null;
     }
-    $ano = $dados['capa']['year'];
-    $estilo = isset($dados['capa']['dates']) ? $dados['capa']['dates'] : 'sabado';
     $dia = new DateTimeImmutable($hoje);
     $escolhida = null;
     $proxima = null;
     $ultima = null;
-    foreach ($dados['lessons'] as $l) {
-        $inicio = inicioDaSemana($l, $ano, $estilo);
-        if (!$inicio) {
-            continue;
-        }
+    foreach ($todas as $item) {
+        list($l, $inicio) = $item;
         $fim = $inicio->modify('+7 days');
         if ($dia >= $inicio && $dia < $fim) {
             $escolhida = [$l, $inicio];
@@ -86,7 +81,39 @@ function licaoDaSemana($hoje)
     }
     list($licao, $inicio) = $escolhida;
     $diff = (int) $inicio->diff($dia)->format('%r%a');
-    return ['licao' => $licao, 'inicio' => $inicio, 'dia' => $diff >= 0 && $diff < 7 ? $diff : null, 'capa' => $dados['capa']];
+    return ['licao' => $licao, 'inicio' => $inicio, 'dia' => $diff >= 0 && $diff < 7 ? $diff : null];
+}
+
+/** Lições do trimestre ativo da classe em uso, em ordem: [[licao, início da semana de estudo], ...] (cache por requisição). */
+function licoesDoTrimestre()
+{
+    static $cache = [];
+    $classe = classeAtual();
+    if (!isset($cache[$classe])) {
+        $cache[$classe] = [];
+        $dados = dadosDasLicoes();
+        if ($dados && $dados['lessons']) {
+            $estilo = isset($dados['capa']['dates']) ? $dados['capa']['dates'] : 'sabado';
+            foreach ($dados['lessons'] as $l) {
+                $inicio = inicioDaSemana($l, $dados['capa']['year'], $estilo);
+                if ($inicio) {
+                    $cache[$classe][] = [$l, $inicio];
+                }
+            }
+        }
+    }
+    return $cache[$classe];
+}
+
+/** Lição de número $n no mesmo formato do licaoDaSemana(), sem o dia de hoje (para rever lições anteriores). */
+function licaoDeNumero($n)
+{
+    foreach (licoesDoTrimestre() as $item) {
+        if ((int) $item[0]['n'] === (int) $n) {
+            return ['licao' => $item[0], 'inicio' => $item[1], 'dia' => null];
+        }
+    }
+    return null;
 }
 
 /** Datas (Y-m-d) em que o juvenil marcou "Estudei hoje", entre $de e $ate (inclusive). */
