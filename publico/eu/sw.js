@@ -3,9 +3,10 @@
  * As páginas (painel, loja) vêm sempre da rede e NÃO ficam guardadas no aparelho: são dados
  * pessoais, e o celular pode ser de outra pessoa. Sem internet, aparece a offline.html.
  * Guardados: o CSS, as fontes, os ícones e as imagens de avatar (atualizados em segundo plano).
+ * Também mostra o lembrete diário de estudo (push sem conteúdo: o texto vem de lembrete.php?texto).
  * Ao mudar algum arquivo de PRECACHE, troque VERSAO para os aparelhos baixarem de novo.
  */
-var VERSAO = 'eu-v1';
+var VERSAO = 'eu-v2';
 var PRECACHE = ['offline.html', '../estilo.css', 'icones/icone-192.png', 'icones/favicon-32.png'];
 
 self.addEventListener('install', function (e) {
@@ -44,5 +45,32 @@ self.addEventListener('fetch', function (e) {
       }).catch(function () { return guardado; });
       return guardado || rede;
     });
+  }));
+});
+
+/* Lembrete diário: o push chega vazio; o texto (lição e dia de hoje) vem de lembrete.php com a sessão do aparelho. */
+self.addEventListener('push', function (e) {
+  var padrao = {titulo: 'Hora de estudar a lição!', corpo: 'Seu estudo de hoje está esperando no Passaporte do Céu.'};
+  e.waitUntil(fetch('lembrete.php?texto=1', {credentials: 'include', cache: 'no-store'})
+    .then(function (r) { return r.ok ? r.json() : padrao; })
+    .catch(function () { return padrao; })
+    .then(function (d) {
+      return self.registration.showNotification(d.titulo || padrao.titulo, {
+        body: d.corpo || padrao.corpo, icon: 'icones/icone-192.png', badge: 'icones/favicon-32.png',
+        tag: 'licao-do-dia', data: {url: 'licao.php'}
+      });
+    }));
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var alvo = new URL('licao.php', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(function (lista) {
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].url.indexOf(self.registration.scope) === 0 && 'focus' in lista[i]) {
+        return lista[i].navigate(alvo).then(function (c) { return (c || lista[i]).focus(); });
+      }
+    }
+    return self.clients.openWindow(alvo);
   }));
 });

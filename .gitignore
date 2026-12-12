@@ -15,3 +15,6 @@ armazenamento/backup/
 publico/capas/
 armazenamento/logos/*
 !armazenamento/logos/.gitkeep
+
+# Chaves do lembrete diário (Web Push): têm a chave privada, nunca vão para o Git
+armazenamento/vapid.json

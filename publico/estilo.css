@@ -243,3 +243,8 @@ details.dia summary,details.resumo summary{cursor:pointer;font-weight:800}
 .biblia-texto .bh{display:block;font-weight:700;opacity:.8;margin:6px 0 2px}
 .biblia .acoes{margin-top:12px}
 .biblia .acoes button{margin:4px 8px 0 0}
+.lembrete-ctl{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.lembrete-ctl>*{margin:6px 10px 6px 0}
+.lembrete-ctl .rotulo{margin-bottom:0}
+.lembrete-ctl select{width:auto}
+.erro-txt{color:#ff5d6e;font-weight:700}

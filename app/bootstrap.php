@@ -23,6 +23,7 @@ require __DIR__ . '/igrejas.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/dados.php';
 require __DIR__ . '/licao.php';
+require __DIR__ . '/lembretes.php';
 require __DIR__ . '/fotos.php';
 require __DIR__ . '/avatar.php';
 require __DIR__ . '/xp.php';

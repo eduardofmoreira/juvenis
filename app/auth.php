@@ -216,6 +216,8 @@ function gerarCodigoJuvenil($juvenilId)
         $st->execute([hash('sha256', $c)]);
     } while ($st->fetchColumn());
     db()->prepare('UPDATE juvenis SET codigo_hash = ? WHERE id = ?')->execute([hash('sha256', $c), $juvenilId]);
+    // Código novo desconecta os aparelhos: os lembretes deles também param
+    db()->prepare('DELETE FROM lembretes WHERE juvenil_id = ?')->execute([$juvenilId]);
     // A loja veste o avatar: quem ainda não tem um ganha um sorteado
     db()->prepare('UPDATE juvenis SET avatar = ? WHERE id = ? AND (avatar IS NULL OR avatar = \'\')')->execute([avatarSortear(), $juvenilId]);
     return substr($c, 0, 4) . '-' . substr($c, 4);

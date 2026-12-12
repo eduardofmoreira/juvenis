@@ -34,4 +34,11 @@ cabecalho('Entrar', '../', null, [], true);
   </form>
   <p class="dica">Este aparelho fica conectado. Se ele for de outra pessoa, toque em "Sair" quando terminar.</p>
 </div>
+<script>
+/* Este aparelho saiu da conta: cancela o lembrete diário (o envio apaga a inscrição quando o serviço responde 410). */
+if ('serviceWorker' in navigator && 'PushManager' in window) {
+  navigator.serviceWorker.getRegistration().then(function (r) { return r && r.pushManager.getSubscription(); })
+    .then(function (s) { if (s) s.unsubscribe(); }).catch(function () {});
+}
+</script>
 <?php rodape();

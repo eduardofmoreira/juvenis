@@ -1,0 +1,6 @@
+# Configuração mínima do OpenSSL para gerar as chaves do lembrete no Windows (app/lembretes.php).
+# No Linux o PHP usa a do sistema e este arquivo não é lido.
+[ req ]
+default_bits = 2048
+distinguished_name = req_dn
+[ req_dn ]

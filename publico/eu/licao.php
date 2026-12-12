@@ -29,6 +29,7 @@ if (!$semana) {
     return;
 }
 
+$chavesPush = lembreteChaves(lembreteSite());
 $L = $semana['licao'];
 $inicio = $semana['inicio'];
 $diaHoje = $semana['dia'];
@@ -120,6 +121,21 @@ $textoDoDia = function (array $d) {
     </details>
   <?php endforeach; ?>
 </section>
+
+<?php if ($chavesPush): ?>
+<section class="painel lembrete" id="lembrete" hidden data-chave="<?= e($chavesPush['publica']) ?>" data-csrf="<?= e(csrfToken()) ?>">
+  <h2>Lembrete diário</h2>
+  <p class="lembrete-msg muted">Receba um aviso no celular na hora de estudar. Se você já tiver estudado, o aviso não vem.</p>
+  <div class="lembrete-ctl">
+    <label for="lembrete-hora" class="rotulo">Hora do aviso</label>
+    <select id="lembrete-hora">
+      <?php foreach (LEMBRETE_HORAS as $h): ?><option value="<?= $h ?>"<?= $h === LEMBRETE_HORA_PADRAO ? ' selected' : '' ?>><?= $h ?>h</option><?php endforeach; ?>
+    </select>
+    <button type="button" class="lembrete-ligar">Ligar lembrete</button>
+    <button type="button" class="alt lembrete-desligar" hidden>Desligar</button>
+  </div>
+</section>
+<?php endif; ?>
 
 <section class="painel">
   <p class="eyebrow">Verso para decorar</p>

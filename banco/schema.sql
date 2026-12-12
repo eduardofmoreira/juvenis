@@ -169,6 +169,22 @@ CREATE TABLE IF NOT EXISTS estudos (
   CONSTRAINT fk_estudos_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Lembrete diário de estudo (Web Push, app/lembretes.php): uma linha por aparelho inscrito.
+-- hora = hora do dia (6 a 21) do aviso. ultimo_envio evita avisar duas vezes no mesmo dia.
+CREATE TABLE IF NOT EXISTS lembretes (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  juvenil_id    INT UNSIGNED NOT NULL,
+  endpoint      VARCHAR(1000) NOT NULL,
+  endpoint_hash CHAR(64) NOT NULL,
+  hora          TINYINT UNSIGNED NOT NULL DEFAULT 19,
+  ultimo_envio  DATE NULL,
+  criado_em     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_lembretes_endpoint (endpoint_hash),
+  KEY idx_lembretes_hora (hora),
+  CONSTRAINT fk_lembretes_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Itens da loja comprados com talentos (o catálogo fica em app/loja.php)
 CREATE TABLE IF NOT EXISTS compras (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,

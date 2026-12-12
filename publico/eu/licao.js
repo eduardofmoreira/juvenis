@@ -106,3 +106,102 @@
     if (r && r.innerHTML.trim()) r.hidden = false;
   });
 })();
+
+/*
+ * Lembrete diário (Web Push): pede a permissão, inscreve o aparelho e manda a inscrição
+ * para lembrete.php com a hora escolhida. Quem envia é o banco/enviar-lembretes.php (cron).
+ */
+(function () {
+  var box = document.getElementById('lembrete');
+  if (!box) return;
+  var msg = box.querySelector('.lembrete-msg'), hora = document.getElementById('lembrete-hora');
+  var ligar = box.querySelector('.lembrete-ligar'), desligar = box.querySelector('.lembrete-desligar');
+  var ctl = box.querySelector('.lembrete-ctl');
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var CHAVE_HORA = 'eu-lembrete-hora';
+
+  function texto(t, erro) { msg.textContent = t; msg.className = 'lembrete-msg ' + (erro ? 'erro-txt' : 'muted'); }
+  function guardarHora(h) { try { localStorage.setItem(CHAVE_HORA, h); } catch (e) {} }
+  function horaGuardada() { try { return localStorage.getItem(CHAVE_HORA); } catch (e) { return null; } }
+
+  box.hidden = false;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    ctl.hidden = true;
+    texto(ios && !instalado
+      ? 'No iPhone, o lembrete funciona com o Passaporte instalado: toque em Compartilhar e em "Adicionar à Tela de Início", e abra pelo ícone.'
+      : 'Este navegador não recebe lembretes. Use o Chrome ou instale o Passaporte no celular.');
+    return;
+  }
+  var h0 = horaGuardada();
+  if (h0) hora.value = h0;
+
+  function chaveBin(b64) {
+    var s = atob((b64 + '==='.slice((b64.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/'));
+    var a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function enviar(acao, sub, cb) {
+    var x = new XMLHttpRequest();
+    x.open('POST', 'lembrete.php');
+    x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    x.setRequestHeader('X-CSRF-Token', box.getAttribute('data-csrf'));
+    x.onload = function () {
+      var d = {};
+      try { d = JSON.parse(x.responseText); } catch (e) {}
+      cb(x.status === 200 && d.ok, d.erro);
+    };
+    x.onerror = function () { cb(false, 'Sem internet agora. Tente de novo.'); };
+    x.send('acao=' + acao + '&hora=' + encodeURIComponent(hora.value) + '&endpoint=' + encodeURIComponent(sub.endpoint));
+  }
+  function mostrar(ligado) {
+    ligar.textContent = ligado ? 'Mudar a hora' : 'Ligar lembrete';
+    desligar.hidden = !ligado;
+    if (ligado) texto('Lembrete ligado: todo dia às ' + hora.value + 'h, se você ainda não tiver estudado.');
+  }
+  function inscricao() {
+    return navigator.serviceWorker.ready.then(function (r) { return r.pushManager.getSubscription().then(function (s) { return [r, s]; }); });
+  }
+  if (Notification.permission === 'denied') {
+    texto('Os avisos estão bloqueados para este site. Libere as notificações nas configurações do navegador.', true);
+  }
+  inscricao().then(function (rs) { if (rs[1]) mostrar(true); });
+
+  ligar.addEventListener('click', function () {
+    ligar.disabled = true;
+    // Navegadores antigos devolvem a resposta pelo callback; os novos, por Promise
+    new Promise(function (ok) {
+      if (Notification.permission === 'granted') return ok('granted');
+      var p = Notification.requestPermission(ok);
+      if (p && p.then) p.then(ok);
+    }).then(function (p) {
+      if (p !== 'granted') throw new Error('Sem permissão para avisos. Toque em "Permitir" quando o celular perguntar.');
+      return inscricao();
+    }).then(function (rs) {
+      return rs[1] || rs[0].pushManager.subscribe({userVisibleOnly: true, applicationServerKey: chaveBin(box.getAttribute('data-chave'))});
+    }).then(function (sub) {
+      enviar('ligar', sub, function (ok, erro) {
+        ligar.disabled = false;
+        if (ok) { guardarHora(hora.value); mostrar(true); } else texto(erro || 'Não foi possível ligar o lembrete.', true);
+      });
+    }).catch(function (e) {
+      ligar.disabled = false;
+      texto(e && e.message && /permiss/i.test(e.message) ? e.message : 'Não foi possível ligar o lembrete neste celular.', true);
+    });
+  });
+
+  desligar.addEventListener('click', function () {
+    desligar.disabled = true;
+    inscricao().then(function (rs) {
+      if (!rs[1]) { mostrar(false); desligar.disabled = false; return; }
+      enviar('desligar', rs[1], function () {
+        rs[1].unsubscribe().then(function () {
+          desligar.disabled = false;
+          mostrar(false);
+          texto('Lembrete desligado.');
+        });
+      });
+    });
+  });
+})();
