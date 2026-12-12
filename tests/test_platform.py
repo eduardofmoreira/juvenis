@@ -20,12 +20,12 @@ async def main():
                 await pg.evaluate(f'setTab("{tab}")')
             # deck walk
             await pg.evaluate('setTab("apres")')
-            for i in range(25):
+            for i in range(32):
                 if await vis(pg,'.opt:not([disabled])'): await pg.locator('.opt').first.click()
                 if await vis(pg,'text=Revelar'): await pg.click('text=Revelar')
                 if await vis(pg,'.deck >> text=Mostrar resposta'): await pg.click('.deck >> text=Mostrar resposta')
                 await pg.evaluate('slideGo(1)')
-        await pg.evaluate('openLesson(4,"apres")'); await pg.evaluate('t(4).slide=1;render()')
+        await pg.evaluate('openLesson(4,"apres")'); await pg.evaluate('t(4).slide=deck(byN(4)).findIndex(s=>s.k==="q");render()')
         await pg.click('text=Sortear juvenil'); await pg.wait_for_timeout(1300)
         await pg.screenshot(path='tests/out/l4q.png')
         # game on lessons 1 and 9 (L9 has fewest verse chunks)

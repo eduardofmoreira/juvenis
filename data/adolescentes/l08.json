@@ -48,16 +48,7 @@
   },
   "questions": [
     {
-      "q": "Por que Daniel se destacou entre os outros líderes do reino?",
-      "o": [
-        "Por ser o mais velho da corte",
-        "Por suas grandes qualidades",
-        "Por ser parente do rei"
-      ],
-      "a": 1,
-      "r": "Daniel 6:3"
-    },
-    {
+      "d": "Domingo",
       "q": "O que o rei planejava fazer com Daniel?",
       "o": [
         "Colocá-lo à frente de todo o reino",
@@ -68,16 +59,7 @@
       "r": "Daniel 6:3"
     },
     {
-      "q": "O que os rivais descobriram ao investigar o trabalho de Daniel?",
-      "o": [
-        "Desvio de dinheiro do reino",
-        "Preguiça e atrasos",
-        "Nenhuma falta: ele era fiel"
-      ],
-      "a": 2,
-      "r": "Daniel 6:4"
-    },
-    {
+      "d": "Domingo",
       "q": "Segundo os rivais, onde estaria o único motivo para acusar Daniel?",
       "o": [
         "Na família dele",
@@ -88,16 +70,7 @@
       "r": "Daniel 6:5"
     },
     {
-      "q": "Por quanto tempo valeria o decreto que proibia orar a outro que não fosse o rei?",
-      "o": [
-        "Trinta dias",
-        "Sete dias",
-        "Um ano"
-      ],
-      "a": 0,
-      "r": "Daniel 6:7"
-    },
-    {
+      "d": "Domingo",
       "q": "Qual era o castigo para quem desobedecesse ao decreto?",
       "o": [
         "Perder o cargo",
@@ -108,16 +81,7 @@
       "r": "Daniel 6:7"
     },
     {
-      "q": "Quantas vezes por dia Daniel orava?",
-      "o": [
-        "Três",
-        "Uma",
-        "Sete"
-      ],
-      "a": 0,
-      "r": "Daniel 6:10"
-    },
-    {
+      "d": "Domingo",
       "q": "As janelas do quarto de Daniel ficavam abertas na direção de qual cidade?",
       "o": [
         "Babilônia",
@@ -128,16 +92,18 @@
       "r": "Daniel 6:10"
     },
     {
-      "q": "Segundo Êxodo 20:11, por que o sétimo dia é especial?",
+      "d": "Domingo",
+      "q": "Segundo Êxodo 20:9, quantos dias da semana são para o trabalho?",
       "o": [
-        "Porque era dia de feira em Israel",
-        "Porque Moisés escolheu esse dia",
-        "Porque Deus fez tudo em seis dias e descansou no sétimo"
+        "Cinco",
+        "Sete",
+        "Seis"
       ],
       "a": 2,
-      "r": "Êxodo 20:11"
+      "r": "Êxodo 20:9"
     },
     {
+      "d": "Segunda",
       "q": "No Salmo 119:11, para que o salmista guarda a Palavra de Deus no coração?",
       "o": [
         "Para vencer discussões",
@@ -146,6 +112,50 @@
       ],
       "a": 1,
       "r": "Salmo 119:11"
+    },
+    {
+      "d": "Terça",
+      "q": "O que Daniel nunca usou como desculpa para deixar de orar?",
+      "o": [
+        "A agenda cheia",
+        "A falta de um templo",
+        "O barulho do palácio"
+      ],
+      "a": 0,
+      "r": "Lição 8 (Making of)"
+    },
+    {
+      "d": "Quarta",
+      "q": "Segundo Mateus 6:27, o que a preocupação acrescenta à vida?",
+      "o": [
+        "Muitos anos",
+        "Nada, nem uma hora",
+        "Um pouco de paz"
+      ],
+      "a": 1,
+      "r": "Mateus 6:27"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a Panorâmica, o que protege quem quer ficar firme?",
+      "o": [
+        "A própria força de vontade",
+        "Seguir a maioria",
+        "A Bíblia"
+      ],
+      "a": 2,
+      "r": "Os Resgatados, cap. 37"
+    },
+    {
+      "d": "Sexta",
+      "q": "Em Jeremias 17:8, o que a árvore faz no ano da seca?",
+      "o": [
+        "Continua dando fruto",
+        "Perde todas as folhas",
+        "Seca até a raiz"
+      ],
+      "a": 0,
+      "r": "Jeremias 17:8"
     }
   ],
   "tf": [

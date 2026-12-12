@@ -48,26 +48,18 @@
   },
   "questions": [
     {
-      "q": "Quantos anos Noé tinha quando as águas do Dilúvio vieram sobre a terra?",
+      "d": "Domingo",
+      "q": "Segundo Gênesis 7:9, como os animais entraram na arca?",
       "o": [
-        "Quinhentos",
-        "Seiscentos",
-        "Novecentos e cinquenta"
-      ],
-      "a": 1,
-      "r": "Gênesis 7:6"
-    },
-    {
-      "q": "Quem entrou na arca com Noé?",
-      "o": [
-        "Sua mulher, seus filhos e suas noras",
-        "Apenas seus três filhos",
-        "Os vizinhos que ajudaram na construção"
+        "De dois em dois",
+        "Em grupos de dez",
+        "Um de cada espécie, sozinho"
       ],
       "a": 0,
-      "r": "Gênesis 7:7"
+      "r": "Gênesis 7:9, 15"
     },
     {
+      "d": "Domingo",
       "q": "Quantos dias se passaram até que as águas do Dilúvio viessem sobre a terra?",
       "o": [
         "Três",
@@ -78,56 +70,29 @@
       "r": "Gênesis 7:10"
     },
     {
-      "q": "Quem fechou a porta da arca?",
+      "d": "Segunda",
+      "q": "Gênesis 7:23 lista os que morreram: os homens, os animais e quem mais?",
       "o": [
-        "Noé",
-        "O Senhor",
-        "Sem, o filho de Noé"
+        "Os peixes do mar",
+        "As aves do céu",
+        "Os animais da arca"
       ],
       "a": 1,
-      "r": "Gênesis 7:16"
-    },
-    {
-      "q": "Por quanto tempo a chuva caiu sobre a terra?",
-      "o": [
-        "Quarenta dias e quarenta noites",
-        "Sete dias e sete noites",
-        "Cem dias e cem noites"
-      ],
-      "a": 0,
-      "r": "Gênesis 7:12"
-    },
-    {
-      "q": "Até onde as águas subiram?",
-      "o": [
-        "Até a porta da arca",
-        "Até a metade das montanhas",
-        "Acima das montanhas mais altas"
-      ],
-      "a": 2,
-      "r": "Gênesis 7:19, 20"
-    },
-    {
-      "q": "Quem sobreviveu ao Dilúvio?",
-      "o": [
-        "Só Noé e os que estavam com ele na arca",
-        "Noé e os moradores das montanhas",
-        "Todos os que se arrependeram quando a chuva começou"
-      ],
-      "a": 0,
       "r": "Gênesis 7:23"
     },
     {
-      "q": "Na visão de Daniel 7:10, o que acontece quando o tribunal inicia o julgamento?",
+      "d": "Terça",
+      "q": "Segundo a lição, quem participava do Dia da Expiação?",
       "o": [
-        "As portas são trancadas",
-        "Os livros são abertos",
-        "As trombetas tocam"
+        "Quem tinha confessado os pecados",
+        "Quem levava mais ofertas",
+        "Só os moradores de Jerusalém"
       ],
-      "a": 1,
-      "r": "Daniel 7:10"
+      "a": 0,
+      "r": "Levítico 16:29-31"
     },
     {
+      "d": "Terça",
       "q": "Segundo Apocalipse 14:7, que hora chegou?",
       "o": [
         "A hora do descanso",
@@ -138,10 +103,55 @@
       "r": "Apocalipse 14:7"
     },
     {
+      "d": "Quarta",
+      "q": "Em Gênesis 6:22, como Noé respondeu às ordens de Deus?",
+      "o": [
+        "Pediu mais tempo",
+        "Fez só uma parte",
+        "Fez tudo como Deus ordenou"
+      ],
+      "a": 2,
+      "r": "Gênesis 6:22"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em 1 Reis 18, em que monte Elias chamou o povo a decidir quem seguir?",
+      "o": [
+        "No monte Sinai",
+        "No monte Carmelo",
+        "No monte das Oliveiras"
+      ],
+      "a": 1,
+      "r": "1 Reis 18:19-21"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Jeremias 36, o que o rei fez com o rolo da mensagem de Deus?",
+      "o": [
+        "Cortou e queimou no fogo",
+        "Guardou no templo",
+        "Pendurou na porta da cidade"
+      ],
+      "a": 0,
+      "r": "Jeremias 36:23"
+    },
+    {
+      "d": "Quinta",
+      "q": "Na visão de Daniel 7:10, o que acontece quando o tribunal inicia o julgamento?",
+      "o": [
+        "As portas são trancadas",
+        "Os livros são abertos",
+        "As trombetas tocam"
+      ],
+      "a": 1,
+      "r": "Daniel 7:10"
+    },
+    {
+      "d": "Sexta",
       "q": "Segundo a lição, quem Deus declara “inocente” no julgamento?",
       "o": [
         "Quem nunca errou",
-        "Quem confessa os pecados e confia no sangue de Cristo",
+        "Quem confessa os pecados e confia em Cristo",
         "Quem fez mais coisas boas do que ruins"
       ],
       "a": 1,

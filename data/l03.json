@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Use seus dons", "how": "Um verso bíblico está escrito em código, com as letras agrupadas de forma embaralhada e a letra X separando as palavras. Decifre-o para descobrir como usar seus dons.", "answer": "Procurem acima de tudo ter os dons que fazem com que a igreja cresça espiritualmente (1 Coríntios 14:12, NTLH)."},
   "questions": [
-    {"q": "Quantos dias Paulo ficou com os discípulos em Tiro?", "o": ["Três dias", "Sete dias", "Um mês"], "a": 1, "r": "Atos 21:4"},
-    {"q": "Por que o navio parou em Tiro?", "o": ["Para descarregar a carga", "Para fugir de uma tempestade", "Para buscar novos soldados"], "a": 0, "r": "Atos 21:3"},
-    {"q": "O que os discípulos de Tiro fizeram na praia, na despedida?", "o": ["Cantaram e dançaram", "Fizeram uma refeição", "Ajoelharam-se e oraram"], "a": 2, "r": "Atos 21:5"},
-    {"q": "Na casa de quem Paulo se hospedou em Cesareia?", "o": ["Filipe, o evangelista", "Pedro, o pescador", "Cornélio, o centurião"], "a": 0, "r": "Atos 21:8"},
-    {"q": "Filipe era um dos sete escolhidos para ajudar os apóstolos. Quantas filhas profetisas ele tinha?", "o": ["Duas", "Três", "Quatro"], "a": 2, "r": "Atos 21:9"},
-    {"q": "Que objeto de Paulo o profeta Ágabo usou para amarrar as mãos e os pés?", "o": ["Uma corda do navio", "O cinto de Paulo", "Um pergaminho"], "a": 1, "r": "Atos 21:11"},
-    {"q": "Segundo Ágabo, para quem os judeus entregariam Paulo?", "o": ["Aos samaritanos", "Ao sumo sacerdote", "Aos gentios"], "a": 2, "r": "Atos 21:11"},
-    {"q": "O que Paulo respondeu aos amigos que choravam pedindo que ele não fosse?", "o": ["Que estava pronto até para morrer pelo nome de Jesus", "Que voltaria para Tiro", "Que mandaria Silas em seu lugar"], "a": 0, "r": "Atos 21:13"},
-    {"q": "De onde era Mnasom, o antigo discípulo que hospedou Paulo e seus companheiros?", "o": ["De Roma", "De Chipre", "Do Egito"], "a": 1, "r": "Atos 21:16"},
-    {"q": "Como os irmãos de Jerusalém receberam Paulo quando ele chegou?", "o": ["Com desconfiança", "Com alegria", "Com uma prisão"], "a": 1, "r": "Atos 21:17"}
+    {"d": "Domingo", "q": "Segundo o verso, para que devemos usar o dom que Deus nos deu?", "o": ["Para ficar famosos", "Para ganhar dinheiro", "Para servir uns aos outros"], "a": 2, "r": "1 Pedro 4:10"},
+    {"d": "Segunda", "q": "Quantos dias Paulo ficou com os discípulos em Tiro?", "o": ["Três dias", "Sete dias", "Um mês"], "a": 1, "r": "Atos 21:4"},
+    {"d": "Segunda", "q": "Por que o navio parou em Tiro?", "o": ["Para descarregar a carga", "Para fugir de uma tempestade", "Para buscar novos soldados"], "a": 0, "r": "Atos 21:3"},
+    {"d": "Terça", "q": "Na casa de quem Paulo se hospedou em Cesareia?", "o": ["Filipe, o evangelista", "Pedro, o pescador", "Cornélio, o centurião"], "a": 0, "r": "Atos 21:8"},
+    {"d": "Terça", "q": "Que objeto de Paulo o profeta Ágabo usou para amarrar as mãos e os pés?", "o": ["Uma corda do navio", "O cinto de Paulo", "Um pergaminho"], "a": 1, "r": "Atos 21:11"},
+    {"d": "Terça", "q": "O que Paulo respondeu aos amigos que choravam pedindo que ele não fosse?", "o": ["Que estava pronto até para morrer pelo nome de Jesus", "Que voltaria para Tiro", "Que mandaria Silas em seu lugar"], "a": 0, "r": "Atos 21:13"},
+    {"d": "Quarta", "q": "De onde era Mnasom, o antigo discípulo que hospedou Paulo e seus companheiros?", "o": ["De Roma", "De Chipre", "Do Egito"], "a": 1, "r": "Atos 21:16"},
+    {"d": "Quarta", "q": "Como os irmãos de Jerusalém receberam Paulo quando ele chegou?", "o": ["Com desconfiança", "Com alegria", "Com uma prisão"], "a": 1, "r": "Atos 21:17"},
+    {"d": "Quinta", "q": "Em 1 Coríntios 12:28, quem Deus pôs em primeiro lugar na igreja?", "o": ["Os mestres", "Os profetas", "Os apóstolos"], "a": 2, "r": "1 Coríntios 12:28"},
+    {"d": "Sexta", "q": "Que dom Filipe e Mnasom usaram ao receber Paulo em casa?", "o": ["Hospitalidade", "Falar em línguas", "Curar doentes"], "a": 0, "r": "Atos 21:8, 16"}
   ],
   "tf": [
     {"t": "Os discípulos de Tiro, guiados pelo Espírito, avisaram Paulo para não subir a Jerusalém.", "a": true, "x": "", "r": "Atos 21:4"},

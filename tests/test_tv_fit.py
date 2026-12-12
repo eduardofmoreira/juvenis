@@ -30,7 +30,7 @@ async def run(b,PATH,LAB):
             worst=0
             for n in range(1,14):
                 await pg.evaluate(f'openLesson({n},"apres")')
-                for i in range(25):
+                for i in range(32):
                     r=await pg.evaluate(CHK)
                     if r and worst<4: worst+=1;res.append(f'slide L{n}#{i}: {r}');await pg.screenshot(path=f'{OUT}/tvfit_{LAB}_{W}x{H}_slide{n}_{i}.png')
                     await pg.evaluate('slideGo(1)')

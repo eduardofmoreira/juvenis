@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Cristo é um grande Amigo", "how": "Copie as palavras dos retângulos seguindo a ordem dos números para montar um verso que ensina a confiar em Deus mesmo quando tudo dá errado.", "answer": "Ainda que as figueiras não produzam frutas, e as parreiras não deem uvas; ainda que não haja azeitonas para apanhar, nem trigo para colher; ainda que não haja mais ovelhas nos campos, nem gado nos currais, mesmo assim eu darei graças ao Senhor e louvarei a Deus, o meu Salvador. (Habacuque 3:17, 18, NTLH)"},
   "questions": [
-    {"q": "Qual nação inimiga estava ameaçando conquistar Judá?", "o": ["Egito", "Babilônia", "Grécia"], "a": 1, "r": "Habacuque 1:6"},
-    {"q": "O que Habacuque fez quando não entendeu o que estava acontecendo?", "o": ["Pediu ao Senhor que falasse sobre Seus planos", "Fugiu para o deserto", "Juntou um exército"], "a": 0, "r": "Habacuque 1:2-4"},
-    {"q": "Como Deus reagiu às perguntas de Habacuque, segundo a lição?", "o": ["Ficou com raiva dele", "Ignorou o profeta", "Ouviu com paciência"], "a": 2, "r": "Habacuque 2:1-3"},
-    {"q": "Na visão, de qual monte vinha o Santo Deus?", "o": ["Monte Parã", "Monte Carmelo", "Monte das Oliveiras"], "a": 0, "r": "Habacuque 3:3"},
-    {"q": "O que saltava da mão de Deus, segundo Habacuque 3:4?", "o": ["Água", "Raios de luz", "Pombas"], "a": 1, "r": "Habacuque 3:4"},
-    {"q": "O que acontece quando Deus para, em Habacuque 3:6?", "o": ["O mar seca", "Chove fogo", "A Terra treme"], "a": 2, "r": "Habacuque 3:6"},
-    {"q": "Habacuque lembrou dos escritos de Moisés sobre o poder de Deus em qual monte?", "o": ["Sinai", "Sião", "Ararate"], "a": 0, "r": "Êxodo 19:16-18"},
-    {"q": "O que deixou de brilhar ao ver o brilho das flechas de Deus?", "o": ["As estrelas e os relâmpagos", "O sol e a lua", "As tochas do templo"], "a": 1, "r": "Habacuque 3:11"},
-    {"q": "Mesmo sem frutos, colheita ou rebanhos, o que Habacuque decidiu fazer?", "o": ["Mudar de país", "Reclamar com o rei", "Alegrar-se no Senhor"], "a": 2, "r": "Habacuque 3:17, 18"},
-    {"q": "Com o andar de qual animal Habacuque compara a firmeza que Deus lhe dá?", "o": ["Corça", "Leão", "Águia"], "a": 0, "r": "Habacuque 3:19"}
+    {"d": "Domingo", "q": "Qual nação inimiga estava ameaçando conquistar Judá?", "o": ["Egito", "Babilônia", "Grécia"], "a": 1, "r": "Habacuque 1:6"},
+    {"d": "Domingo", "q": "O que Habacuque fez quando não entendeu o que estava acontecendo?", "o": ["Pediu ao Senhor que falasse sobre Seus planos", "Fugiu para o deserto", "Juntou um exército"], "a": 0, "r": "Habacuque 1:2-4"},
+    {"d": "Segunda", "q": "Na visão, de qual monte vinha o Santo Deus?", "o": ["Monte Parã", "Monte Carmelo", "Monte das Oliveiras"], "a": 0, "r": "Habacuque 3:3"},
+    {"d": "Segunda", "q": "O que acontece quando Deus para, em Habacuque 3:6?", "o": ["O mar seca", "Chove fogo", "A Terra treme"], "a": 2, "r": "Habacuque 3:6"},
+    {"d": "Terça", "q": "No verso para decorar, Habacuque vai exultar no Deus de quê?", "o": ["Da minha salvação", "Do meu templo", "Dos meus pais"], "a": 0, "r": "Habacuque 3:18"},
+    {"d": "Terça", "q": "No verso para decorar, o que acontece com os rebanhos?", "o": ["Fogem para o deserto", "São vendidos no mercado", "Morrem nos campos"], "a": 2, "r": "Habacuque 3:17"},
+    {"d": "Quarta", "q": "O que deixou de brilhar ao ver o brilho das flechas de Deus?", "o": ["As estrelas e os relâmpagos", "O sol e a lua", "As tochas do templo"], "a": 1, "r": "Habacuque 3:11"},
+    {"d": "Quarta", "q": "Além das flechas, que arma de Deus brilhava como relâmpago?", "o": ["A espada", "O escudo", "A lança"], "a": 2, "r": "Habacuque 3:11"},
+    {"d": "Quinta", "q": "Segundo o Salmo 121, o que não fará mal a você durante o dia?", "o": ["O sol", "A chuva", "O vento"], "a": 0, "r": "Salmo 121:6"},
+    {"d": "Sexta", "q": "Na descrição da glória de Deus, o que saía da mão Dele?", "o": ["Água", "Raios brilhantes", "Pombas"], "a": 1, "r": "Habacuque 3:4"}
   ],
   "tf": [
     {"t": "Deus avisou Habacuque que as coisas iriam piorar para Judá.", "a": true, "x": "", "r": "Habacuque 1:5, 6"},

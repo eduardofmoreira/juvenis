@@ -48,86 +48,7 @@
   },
   "questions": [
     {
-      "q": "Para qual cidade Paulo e Barnabé foram no início de Atos 14?",
-      "o": [
-        "Listra",
-        "Icônio",
-        "Derbe"
-      ],
-      "a": 1,
-      "r": "Atos 14:1"
-    },
-    {
-      "q": "Onde eles começaram a pregar na cidade?",
-      "o": [
-        "Na sinagoga judaica",
-        "No templo de Júpiter",
-        "No teatro da cidade"
-      ],
-      "a": 0,
-      "r": "Atos 14:1"
-    },
-    {
-      "q": "Quem creu depois da pregação deles?",
-      "o": [
-        "Ninguém da cidade",
-        "Apenas os chefes da sinagoga",
-        "Muitos judeus e gregos"
-      ],
-      "a": 2,
-      "r": "Atos 14:1"
-    },
-    {
-      "q": "O que fizeram os judeus que não creram?",
-      "o": [
-        "Pediram para ser batizados",
-        "Agitaram os gentios contra os irmãos",
-        "Ofereceram dinheiro aos apóstolos"
-      ],
-      "a": 1,
-      "r": "Atos 14:2"
-    },
-    {
-      "q": "Como Deus confirmava a mensagem de Paulo e Barnabé?",
-      "o": [
-        "Com sinais e maravilhas",
-        "Com um terremoto",
-        "Com fogo descendo do céu"
-      ],
-      "a": 0,
-      "r": "Atos 14:3"
-    },
-    {
-      "q": "Como Paulo e Barnabé agiram durante o tempo em Icônio?",
-      "o": [
-        "Ficaram escondidos e calados",
-        "Foram embora no mesmo dia",
-        "Ficaram bastante tempo falando com coragem"
-      ],
-      "a": 2,
-      "r": "Atos 14:3"
-    },
-    {
-      "q": "O que aconteceu com o povo da cidade?",
-      "o": [
-        "Todos aceitaram Jesus",
-        "A população ficou dividida",
-        "O povo expulsou os líderes judeus"
-      ],
-      "a": 1,
-      "r": "Atos 14:4"
-    },
-    {
-      "q": "O que os inimigos planejavam fazer com os apóstolos?",
-      "o": [
-        "Coroá-los como reis",
-        "Mandá-los presos para Roma",
-        "Maltratá-los e apedrejá-los"
-      ],
-      "a": 2,
-      "r": "Atos 14:5"
-    },
-    {
+      "d": "Domingo",
       "q": "Na história, quem avisou Paulo e Barnabé sobre o plano?",
       "o": [
         "Amigos dos apóstolos",
@@ -138,6 +59,95 @@
       "r": "Atos 14:6"
     },
     {
+      "d": "Segunda",
+      "q": "Para qual cidade Paulo e Barnabé foram no início de Atos 14?",
+      "o": [
+        "Listra",
+        "Icônio",
+        "Derbe"
+      ],
+      "a": 1,
+      "r": "Atos 14:1"
+    },
+    {
+      "d": "Segunda",
+      "q": "Onde eles começaram a pregar na cidade?",
+      "o": [
+        "Na sinagoga judaica",
+        "No templo de Júpiter",
+        "No teatro da cidade"
+      ],
+      "a": 0,
+      "r": "Atos 14:1"
+    },
+    {
+      "d": "Terça",
+      "q": "O que fizeram os judeus que não creram?",
+      "o": [
+        "Pediram para ser batizados",
+        "Agitaram os gentios contra os irmãos",
+        "Ofereceram dinheiro aos apóstolos"
+      ],
+      "a": 1,
+      "r": "Atos 14:2"
+    },
+    {
+      "d": "Terça",
+      "q": "O que aconteceu com o povo da cidade?",
+      "o": [
+        "Todos aceitaram Jesus",
+        "A população ficou dividida",
+        "O povo expulsou os líderes judeus"
+      ],
+      "a": 1,
+      "r": "Atos 14:4"
+    },
+    {
+      "d": "Terça",
+      "q": "O que os inimigos planejavam fazer com os apóstolos?",
+      "o": [
+        "Coroá-los como reis",
+        "Mandá-los presos para Roma",
+        "Maltratá-los e apedrejá-los"
+      ],
+      "a": 2,
+      "r": "Atos 14:5"
+    },
+    {
+      "d": "Quarta",
+      "q": "Como Deus confirmava a mensagem de Paulo e Barnabé?",
+      "o": [
+        "Com sinais e maravilhas",
+        "Com um terremoto",
+        "Com fogo descendo do céu"
+      ],
+      "a": 0,
+      "r": "Atos 14:3"
+    },
+    {
+      "d": "Quarta",
+      "q": "Como Paulo e Barnabé agiram durante o tempo em Icônio?",
+      "o": [
+        "Ficaram escondidos e calados",
+        "Foram embora no mesmo dia",
+        "Ficaram bastante tempo falando com coragem"
+      ],
+      "a": 2,
+      "r": "Atos 14:3"
+    },
+    {
+      "d": "Quinta",
+      "q": "Em Listra, quem chegou de Antioquia e Icônio e virou o povo contra Paulo?",
+      "o": [
+        "Soldados romanos",
+        "Sacerdotes de Zeus",
+        "Judeus dessas cidades"
+      ],
+      "a": 2,
+      "r": "Atos 14:19"
+    },
+    {
+      "d": "Sexta",
       "q": "Para onde eles fugiram?",
       "o": [
         "Jerusalém e Roma",

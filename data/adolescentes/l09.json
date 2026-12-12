@@ -48,16 +48,7 @@
   },
   "questions": [
     {
-      "q": "Como João descreve o anjo que desce do céu em Apocalipse 18:1?",
-      "o": [
-        "Tinha uma espada de fogo na mão",
-        "Tinha grande autoridade, e a terra foi iluminada por seu esplendor",
-        "Vinha em silêncio, sem ser notado"
-      ],
-      "a": 1,
-      "r": "Apocalipse 18:1"
-    },
-    {
+      "d": "Domingo",
       "q": "O que o anjo brada com voz poderosa?",
       "o": [
         "Caiu! Caiu a grande Babilônia!",
@@ -68,56 +59,7 @@
       "r": "Apocalipse 18:2"
     },
     {
-      "q": "Segundo Apocalipse 18:2, em que Babilônia se tornou?",
-      "o": [
-        "Refúgio para os fiéis",
-        "Cidade de justiça e paz",
-        "Habitação de demônios"
-      ],
-      "a": 2,
-      "r": "Apocalipse 18:2"
-    },
-    {
-      "q": "O que a voz do céu pede ao povo de Deus?",
-      "o": [
-        "Que lute para governar Babilônia",
-        "Que saia de Babilônia",
-        "Que fique nela e aproveite o luxo"
-      ],
-      "a": 1,
-      "r": "Apocalipse 18:4"
-    },
-    {
-      "q": "Por que o povo de Deus deve sair de Babilônia?",
-      "o": [
-        "Para não participar dos seus pecados nem ser atingido pelas suas pragas",
-        "Para encontrar uma cidade ainda mais rica",
-        "Para não ter que pagar impostos"
-      ],
-      "a": 0,
-      "r": "Apocalipse 18:4"
-    },
-    {
-      "q": "Até onde se acumularam os pecados de Babilônia?",
-      "o": [
-        "Até os muros da cidade",
-        "Até o fundo do mar",
-        "Até o céu"
-      ],
-      "a": 2,
-      "r": "Apocalipse 18:5"
-    },
-    {
-      "q": "O que Babilônia dizia com orgulho em seu coração?",
-      "o": [
-        "Estou sentada como rainha e jamais terei tristeza",
-        "Preciso mudar de vida depressa",
-        "Não sou digna de ser lembrada"
-      ],
-      "a": 0,
-      "r": "Apocalipse 18:7"
-    },
-    {
+      "d": "Domingo",
       "q": "Quem chora e se lamenta ao ver a fumaça do incêndio de Babilônia?",
       "o": [
         "Os anjos do céu",
@@ -128,16 +70,40 @@
       "r": "Apocalipse 18:9"
     },
     {
-      "q": "Por que os negociantes da terra choram por Babilônia?",
+      "d": "Segunda",
+      "q": "Por que o povo de Deus deve sair de Babilônia?",
       "o": [
-        "Porque perderam a família",
-        "Porque se arrependeram dos pecados",
-        "Porque ninguém mais compra a sua mercadoria"
+        "Para não participar dos seus pecados nem ser atingido pelas suas pragas",
+        "Para encontrar uma cidade ainda mais rica",
+        "Para não ter que pagar impostos"
       ],
-      "a": 2,
-      "r": "Apocalipse 18:11"
+      "a": 0,
+      "r": "Apocalipse 18:4"
     },
     {
+      "d": "Segunda",
+      "q": "Até onde se acumularam os pecados de Babilônia?",
+      "o": [
+        "Até os muros da cidade",
+        "Até o fundo do mar",
+        "Até o céu"
+      ],
+      "a": 2,
+      "r": "Apocalipse 18:5"
+    },
+    {
+      "d": "Terça",
+      "q": "Segundo o Making of, por que Babilônia engana tanta gente?",
+      "o": [
+        "Porque usa a força das armas",
+        "Porque fala muitas línguas",
+        "Porque parece luxuosa e atraente"
+      ],
+      "a": 2,
+      "r": "Lição 9 (Making of); Apocalipse 17:4"
+    },
+    {
+      "d": "Terça",
       "q": "Na lição, o que Babilônia representa?",
       "o": [
         "Apenas uma cidade antiga que não existe mais",
@@ -146,6 +112,50 @@
       ],
       "a": 1,
       "r": "Lição 9 (Sinopse)"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Apocalipse 14:7, a quem o primeiro anjo manda adorar?",
+      "o": [
+        "Ao rei da terra",
+        "Ao Criador do céu, da terra e do mar",
+        "Aos anjos do céu"
+      ],
+      "a": 1,
+      "r": "Apocalipse 14:7"
+    },
+    {
+      "d": "Quarta",
+      "q": "Segundo Apocalipse 14:12, o que os santos guardam?",
+      "o": [
+        "As riquezas de Babilônia",
+        "As tradições dos reis",
+        "Os mandamentos de Deus e a fé em Jesus"
+      ],
+      "a": 2,
+      "r": "Apocalipse 14:12"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, quem dará poder para levar o último aviso ao mundo?",
+      "o": [
+        "O Espírito Santo",
+        "Os reis da terra",
+        "Os negociantes ricos"
+      ],
+      "a": 0,
+      "r": "Lição 9; Os Resgatados, cap. 38"
+    },
+    {
+      "d": "Sexta",
+      "q": "Segundo o Off, o que Deus dá a cada pessoa antes do fim?",
+      "o": [
+        "Uma vida sem problemas",
+        "Muito dinheiro",
+        "A chance de ser salva"
+      ],
+      "a": 2,
+      "r": "Lição 9 (Off)"
     }
   ],
   "tf": [

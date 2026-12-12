@@ -556,6 +556,7 @@ var MONTHS = {
   novembro: 10,
   dezembro: 11
 };
+var MNAMES = Object.keys(MONTHS);
 var DAYNAMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 function lDate(l) {
   var m = l.date.match(/(\d+)\s+de\s+([a-zç]+)/i);
@@ -1070,31 +1071,51 @@ function peek(i) {
   t(V.n).hidden.delete(i);
   render();
 }
+/* Os 7 dias da lição são estudados na semana ANTES da aula: o Sábado é 7 dias antes da data da lição,
+   e na aula a turma recapitula essa semana. */
+function dayDate(L, i) {
+  var base = lDate(L);
+  if (!base) return null;
+  var d = new Date(base);
+  d.setDate(base.getDate() - 7 + i);
+  return d;
+}
 function tabSemana(L, z) {
-  var base = lDate(L),
-    today = new Date();
+  var today = new Date();
   today.setHours(0, 0, 0, 0);
   z.innerHTML = `<div class="days">${L.days.map((d, i) => {
-    var isToday = false;
-    if (base) {
-      var dd = new Date(base);
-      dd.setDate(base.getDate() + i);
-      isToday = +dd === +today;
-    }
+    var dd = dayDate(L, i),
+      isToday = !!dd && +dd === +today;
     return `<div class="day ${isToday ? "today" : ""}"><b>${esc(d.d)}${isToday ? " · hoje" : ""}</b><p>${esc(d.t)}</p></div>`;
   }).join("")}</div>
     ${L.study ? `<p class="foot">Leitura da semana: ${esc(L.study)}</p>` : ""}`;
 }
 
 /* ---------- apresentação ---------- */
+/* Capa; cada dia da semana seguido das suas perguntas ("d" na pergunta); perguntas sem dia vão depois dos dias. */
 function deck(L) {
   var s = [{
-    k: "cover"
-  }];
-  L.questions.forEach((q, i) => s.push({
-    k: "q",
-    i
-  }));
+      k: "cover"
+    }],
+    days = L.days || [];
+  days.forEach((d, j) => {
+    s.push({
+      k: "day",
+      i: j
+    });
+    L.questions.forEach((q, i) => {
+      if (q.d === d.d) s.push({
+        k: "q",
+        i
+      });
+    });
+  });
+  L.questions.forEach((q, i) => {
+    if (!days.some(d => d.d === q.d)) s.push({
+      k: "q",
+      i
+    });
+  });
   s.push({
     k: "wintro"
   });
@@ -1161,10 +1182,16 @@ function tabApres(L, z) {
     h = `<span class="eyebrow" style="color:var(--lc)">Lição ${L.n} · ${esc(L.date)}</span><h1 style="color:var(--lc)">${esc(L.title)}</h1><p class="lead">${esc(L.subtitle)}</p>
     <p class="quote">“${esc(L.verse.text)}”<br><span class="ref" style="font-size:.7em">${esc(L.verse.ref)}</span></p><p class="msg">${esc(L.msg)}</p>
     <p class="muted" style="font-weight:700">${present().length} presentes no sorteio: ${present().map(esc).join(", ") || "ninguém marcado"}</p>`;
+  } else if (s.k === "day") {
+    var d = L.days[s.i],
+      nq = L.questions.filter(q => q.d === d.d).length,
+      dd = dayDate(L, s.i);
+    h = `<span class="eyebrow">Recapitulando a semana · Dia ${s.i + 1} de ${L.days.length}${dd ? " · " + dd.getDate() + " de " + MNAMES[dd.getMonth()] : ""}</span><h1 style="color:var(--lc)">${esc(d.d)}</h1>
+    <p class="prompt">${esc(d.t)}</p>${pickerUI(st)}<p class="muted" style="font-weight:700">Quem for sorteado conta o que estudou neste dia.${nq ? ` Depois, ${nq === 1 ? "1 pergunta" : nq + " perguntas"} sobre ele.` : ""}</p>`;
   } else if (s.k === "q") {
     var q = L.questions[s.i],
       a = st.ans[st.slide];
-    h = `<div class="qgrid"><div class="qside"><span class="eyebrow">Pergunta ${s.i + 1} de ${L.questions.length} · ${esc(q.r)}</span><p class="prompt">${esc(q.q)}</p>${pickerUI(st)}
+    h = `<div class="qgrid"><div class="qside"><span class="eyebrow">Pergunta ${s.i + 1} de ${L.questions.length}${q.d ? " · " + esc(q.d) : ""} · ${esc(q.r)}</span><p class="prompt">${esc(q.q)}</p>${pickerUI(st)}
     <div class="row qrow">${a === undefined ? `<button class="btn alt small" ${act("answer", -1)}>Mostrar resposta</button>` : `<span class="fb ${a === q.a ? "ok" : "bad"}">${a === q.a ? "Isso mesmo!" : a === -1 ? "Resposta: alternativa " + ABC[q.a] : "Quase! A certa é a " + ABC[q.a] + "."}</span>`}</div></div>
     <div class="opts">${q.o.map((o, k) => {
       var c = "";
@@ -1208,10 +1235,11 @@ function slideGo(d) {
   });
 }
 function answer(k) {
-  var st = t(V.n);
-  if (st.ans[st.slide] !== undefined) return;
+  var st = t(V.n),
+    s = deck(byN(V.n))[st.slide];
+  if (!s || s.k !== "q" || st.ans[st.slide] !== undefined) return;
   st.ans[st.slide] = k;
-  var q = byN(V.n).questions[deck(byN(V.n))[st.slide].i];
+  var q = byN(V.n).questions[s.i];
   if (k >= 0) (k === q.a ? sGood : sBad)();
   render();
 }

@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Adoramos a Deus com alegria", "how": "Resolva uma cruzadinha de três palavras (começando com G, P e D) e use as respostas para completar as lacunas de Colossenses 1:10-12.", "answer": "dando graças ao Pai"},
   "questions": [
-    {"q": "Quem mandou fazer o recenseamento em todo o império?", "o": ["O rei Herodes", "César Augusto", "Pôncio Pilatos"], "a": 1, "r": "Lucas 2:1"},
-    {"q": "Por que José precisou ir justamente para Belém?", "o": ["Porque era descendente de Davi", "Porque tinha uma marcenaria lá", "Porque Maria tinha nascido lá"], "a": 0, "r": "Lucas 2:4"},
-    {"q": "Onde Maria deitou o bebê Jesus depois de enrolá-Lo em panos?", "o": ["Num cesto de vime", "Num berço de madeira", "Numa manjedoura"], "a": 2, "r": "Lucas 2:7"},
-    {"q": "O que os pastores estavam fazendo quando o anjo apareceu?", "o": ["Vigiando os rebanhos durante a noite", "Dormindo no templo", "Viajando para o censo"], "a": 0, "r": "Lucas 2:8"},
-    {"q": "Qual foi a primeira coisa que o anjo disse aos pastores?", "o": ["\"Vamos a Belém!\"", "\"Não tenham medo\"", "\"Hosana nas alturas\""], "a": 1, "r": "Lucas 2:10"},
-    {"q": "Qual sinal ajudaria os pastores a reconhecer o Salvador?", "o": ["Uma estrela parada sobre a casa", "Uma criança envolta em panos, deitada numa manjedoura", "Um anjo esperando na porta"], "a": 1, "r": "Lucas 2:12"},
-    {"q": "O que a multidão de anjos cantou?", "o": ["\"Glória a Deus nas maiores alturas, e paz na terra\"", "\"Hosana ao Filho de Davi\"", "\"Santo, santo, santo é o Senhor\""], "a": 0, "r": "Lucas 2:14"},
-    {"q": "Como os pastores foram até Belém?", "o": ["Só no dia seguinte", "Levando todas as ovelhas", "Depressa"], "a": 2, "r": "Lucas 2:16"},
-    {"q": "O que Maria fazia com tudo o que estava acontecendo?", "o": ["Contava para toda a cidade", "Guardava e pensava nessas coisas no coração", "Escrevia tudo num pergaminho"], "a": 1, "r": "Lucas 2:19"},
-    {"q": "Como os pastores voltaram para os campos?", "o": ["Com medo e calados", "Tristes por deixar o Bebê", "Glorificando e louvando a Deus"], "a": 2, "r": "Lucas 2:20"}
+    {"d": "Domingo", "q": "Segundo o verso, como os pastores voltaram para os campos?", "o": ["Com medo e calados", "Tristes por deixar o Bebê", "Glorificando e louvando a Deus"], "a": 2, "r": "Lucas 2:20"},
+    {"d": "Segunda", "q": "Quem mandou fazer o recenseamento em todo o império?", "o": ["O rei Herodes", "César Augusto", "Pôncio Pilatos"], "a": 1, "r": "Lucas 2:1"},
+    {"d": "Segunda", "q": "Por que José precisou ir justamente para Belém?", "o": ["Porque era descendente de Davi", "Porque tinha uma marcenaria lá", "Porque Maria tinha nascido lá"], "a": 0, "r": "Lucas 2:4"},
+    {"d": "Segunda", "q": "Onde Maria deitou o bebê Jesus depois de enrolá-Lo em panos?", "o": ["Num cesto de vime", "Num berço de madeira", "Numa manjedoura"], "a": 2, "r": "Lucas 2:7"},
+    {"d": "Terça", "q": "O que os pastores estavam fazendo quando o anjo apareceu?", "o": ["Vigiando os rebanhos durante a noite", "Dormindo no templo", "Viajando para o censo"], "a": 0, "r": "Lucas 2:8"},
+    {"d": "Terça", "q": "Qual sinal ajudaria os pastores a reconhecer o Salvador?", "o": ["Uma estrela parada sobre a casa", "Um bebê em panos, numa manjedoura", "Um anjo esperando na porta"], "a": 1, "r": "Lucas 2:12"},
+    {"d": "Terça", "q": "O que a multidão de anjos dizia, louvando a Deus?", "o": ["\"Glória a Deus nas maiores alturas\"", "\"Hosana ao Filho de Davi\"", "\"Santo, santo, santo é o Senhor\""], "a": 0, "r": "Lucas 2:14"},
+    {"d": "Quarta", "q": "Como os pastores foram até Belém?", "o": ["Só no dia seguinte", "Levando todas as ovelhas", "Depressa"], "a": 2, "r": "Lucas 2:16"},
+    {"d": "Quinta", "q": "Segundo Isaías 52:7, o que é belo em quem anuncia boas-novas?", "o": ["Os pés", "As mãos", "A voz"], "a": 0, "r": "Isaías 52:7"},
+    {"d": "Sexta", "q": "O que Maria fazia com tudo o que estava acontecendo?", "o": ["Contava para toda a cidade", "Guardava e pensava nessas coisas no coração", "Escrevia tudo num pergaminho"], "a": 1, "r": "Lucas 2:19"}
   ],
   "tf": [
     {"t": "O censo foi ordenado por César Augusto.", "a": true, "x": "", "r": "Lucas 2:1"},

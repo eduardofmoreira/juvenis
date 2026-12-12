@@ -48,16 +48,7 @@
   },
   "questions": [
     {
-      "q": "Segundo 2 Pedro 3:9, por que Deus parece demorar?",
-      "o": [
-        "Porque Se esqueceu da promessa",
-        "Porque ainda não decidiu o que fazer",
-        "Porque é paciente e não quer que ninguém pereça"
-      ],
-      "a": 2,
-      "r": "2 Pedro 3:9"
-    },
-    {
+      "d": "Domingo",
       "q": "Em Apocalipse 20:1, o que o anjo que desce do céu traz na mão?",
       "o": [
         "A chave do Abismo e uma grande corrente",
@@ -68,6 +59,7 @@
       "r": "Apocalipse 20:1"
     },
     {
+      "d": "Domingo",
       "q": "Segundo Apocalipse 20:4, o que os salvos fazem durante os mil anos?",
       "o": [
         "Dormem no pó da terra",
@@ -78,6 +70,7 @@
       "r": "Apocalipse 20:4"
     },
     {
+      "d": "Domingo",
       "q": "Segundo Apocalipse 20:6, o que não tem poder sobre quem participa da primeira ressurreição?",
       "o": [
         "A voz do arcanjo",
@@ -88,6 +81,7 @@
       "r": "Apocalipse 20:6"
     },
     {
+      "d": "Domingo",
       "q": "O que João viu em Apocalipse 20:11?",
       "o": [
         "Um grande trono branco",
@@ -98,26 +92,51 @@
       "r": "Apocalipse 20:11"
     },
     {
-      "q": "Além dos outros livros, que livro é aberto em Apocalipse 20:12?",
+      "d": "Segunda",
+      "q": "Segundo 2 Pedro 3:9, por que Deus parece demorar?",
       "o": [
-        "O livro dos reis",
-        "O livro dos Salmos",
-        "O livro da vida"
+        "Porque Se esqueceu da promessa",
+        "Porque ainda não decidiu o que fazer",
+        "Porque é paciente e não quer que ninguém pereça"
       ],
       "a": 2,
-      "r": "Apocalipse 20:12"
+      "r": "2 Pedro 3:9"
     },
     {
-      "q": "Como Apocalipse 20:14 chama o lago de fogo?",
+      "d": "Terça",
+      "q": "Segundo o Making of, as ideias erradas sobre o inferno distorcem o quê?",
       "o": [
-        "O Abismo",
-        "A grande tribulação",
-        "A segunda morte"
+        "A data da volta de Jesus",
+        "O número dos salvos",
+        "A imagem de Deus"
       ],
       "a": 2,
-      "r": "Apocalipse 20:14"
+      "r": "Lição 12 (Making of)"
     },
     {
+      "d": "Quarta",
+      "q": "Em Lucas 16:29, quem Abraão diz que os irmãos do rico devem ouvir?",
+      "o": [
+        "Moisés e os Profetas",
+        "Um morto que voltasse",
+        "Os anjos do céu"
+      ],
+      "a": 0,
+      "r": "Lucas 16:29"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Mateus 18:12, quantas ovelhas o pastor deixa para buscar a perdida?",
+      "o": [
+        "Dez",
+        "Cinquenta",
+        "Noventa e nove"
+      ],
+      "a": 2,
+      "r": "Mateus 18:12"
+    },
+    {
+      "d": "Quinta",
       "q": "Segundo a lição, para que servirão os mil anos para os salvos?",
       "o": [
         "Para esquecer tudo o que viveram",
@@ -128,16 +147,7 @@
       "r": "Lição 12"
     },
     {
-      "q": "Segundo a lição, qual será a única lembrança do pecado na eternidade?",
-      "o": [
-        "As cicatrizes nas mãos de Jesus",
-        "As ruínas das cidades antigas",
-        "Um livro com a lista dos erros de cada um"
-      ],
-      "a": 0,
-      "r": "Lição 12"
-    },
-    {
+      "d": "Sexta",
       "q": "O que a lição ensina com a frase \"Estive lendo o regulamento. Você não precisa ir\"?",
       "o": [
         "Regras servem só para os senadores",

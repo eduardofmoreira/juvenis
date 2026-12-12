@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Coração novo", "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.", "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26)."},
   "questions": [
-    {"q": "Em que cidade Jesus nasceu?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 0, "r": "Lucas 2:4-7"},
-    {"q": "Por que Belém estava lotada quando Jesus nasceu?", "o": ["Por causa da festa da Páscoa", "Por causa de uma guerra", "Por causa do censo de César Augusto"], "a": 2, "r": "Lucas 2:1-3"},
-    {"q": "Por que Jerusalém estava cheia de gente quando Jesus morreu?", "o": ["Por causa de um censo", "Por causa da Páscoa", "Por causa da coroação de um rei"], "a": 1, "r": "João 19:14"},
-    {"q": "O que significa o nome Belém?", "o": ["Casa de Pão", "Cidade de Davi", "Casa de Oração"], "a": 0, "r": "Lição 13"},
-    {"q": "Como Jesus chamou a Si mesmo, ligando-se ao nome de Belém?", "o": ["Luz do Mundo", "Bom Pastor", "Pão da Vida"], "a": 2, "r": "João 6:35"},
-    {"q": "O que é uma manjedoura?", "o": ["Uma cama de hospedaria", "O lugar onde os animais comem", "Um tipo de berço de madeira do templo"], "a": 1, "r": "Lucas 2:7"},
-    {"q": "Onde Jesus e os discípulos fizeram a última ceia?", "o": ["Num salão emprestado", "No templo de Jerusalém", "Na casa de Pedro"], "a": 0, "r": "Lucas 22:11-12"},
-    {"q": "Quem ajudou a envolver o corpo de Jesus em panos depois que Ele morreu?", "o": ["Pedro", "José de Arimateia", "Zaqueu"], "a": 1, "r": "Lucas 23:50-53"},
-    {"q": "Segundo o Prof. Tiago, o que Jesus mais quer receber de nós?", "o": ["Muitas ofertas", "Presentes de Natal", "O nosso coração"], "a": 2, "r": "Lição 13"},
-    {"q": "Segundo Jeremias 29:13, quando encontraremos a Deus?", "o": ["Quando formos perfeitos", "Quando O buscarmos de todo o coração", "Quando formos ao templo uma vez por ano"], "a": 1, "r": "Jeremias 29:13"}
+    {"d": "Domingo", "q": "Como Jesus chamou a Si mesmo, ligando-se ao nome de Belém?", "o": ["Luz do Mundo", "Bom Pastor", "Pão da Vida"], "a": 2, "r": "João 6:35"},
+    {"d": "Domingo", "q": "Quem ajudou a envolver o corpo de Jesus em panos depois que Ele morreu?", "o": ["Pedro", "José de Arimateia", "Zaqueu"], "a": 1, "r": "Lucas 23:50-53"},
+    {"d": "Domingo", "q": "Segundo o Prof. Tiago, o que Jesus mais quer receber de nós?", "o": ["Muitas ofertas", "Presentes de Natal", "O nosso coração"], "a": 2, "r": "Lição 13"},
+    {"d": "Segunda", "q": "Segundo João 3:16, o que não vai acontecer com quem crê em Jesus?", "o": ["Não vai perecer", "Não vai ficar doente", "Não vai ter problemas"], "a": 0, "r": "João 3:16"},
+    {"d": "Segunda", "q": "Em João 3:16, como é chamado o Filho que Deus deu?", "o": ["Primogênito", "Unigênito", "Escolhido"], "a": 1, "r": "João 3:16"},
+    {"d": "Terça", "q": "Relembrando o trimestre: em que cidade Jesus nasceu?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 0, "r": "Lucas 2:4-7"},
+    {"d": "Terça", "q": "Relembrando o trimestre: o que é uma manjedoura?", "o": ["Uma cama de hospedaria", "O lugar onde os animais comem", "Um berço de madeira do templo"], "a": 1, "r": "Lucas 2:7"},
+    {"d": "Quarta", "q": "Segundo Jeremias 29:13, quando encontraremos a Deus?", "o": ["Quando formos perfeitos", "Quando O buscarmos de todo o coração", "Quando formos ao templo uma vez por ano"], "a": 1, "r": "Jeremias 29:13"},
+    {"d": "Quinta", "q": "Segundo Jeremias 29:11, Deus planeja nos dar o quê?", "o": ["Fama e riqueza", "Uma vida sem trabalho", "Um futuro e uma esperança"], "a": 2, "r": "Jeremias 29:11"},
+    {"d": "Sexta", "q": "Em Jeremias 29:14, Deus diz: \"Serei ___ por vocês.\" Qual palavra falta?", "o": ["Achado", "Esquecido", "Julgado"], "a": 0, "r": "Jeremias 29:14"}
   ],
   "tf": [
     {"t": "O nome Belém significa \"Casa de Pão\".", "a": true, "x": "", "r": "Lição 13"},

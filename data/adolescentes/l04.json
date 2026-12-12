@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Em que região Jesus desembarcou no começo de Marcos 5?",
       "o": [
         "Na região de Cafarnaum",
@@ -58,36 +59,18 @@
       "r": "Marcos 5:1"
     },
     {
-      "q": "Onde vivia o homem que veio ao encontro de Jesus?",
+      "d": "Domingo",
+      "q": "Segundo Marcos 5:5, o que o homem fazia noite e dia?",
       "o": [
-        "Nos sepulcros",
-        "Na sinagoga da cidade",
-        "Num barco de pesca"
-      ],
-      "a": 0,
-      "r": "Marcos 5:2, 3"
-    },
-    {
-      "q": "O que acontecia quando tentavam prender esse homem?",
-      "o": [
-        "Ele dormia por vários dias",
-        "Ele pedia para ser solto",
-        "Ele arrebentava as correntes"
+        "Pescava no mar",
+        "Cuidava dos porcos",
+        "Gritava e se cortava com pedras"
       ],
       "a": 2,
-      "r": "Marcos 5:4"
+      "r": "Marcos 5:5"
     },
     {
-      "q": "O que o homem fez quando viu Jesus de longe?",
-      "o": [
-        "Correu e prostrou-se diante Dele",
-        "Escondeu-se entre os sepulcros",
-        "Jogou pedras no barco"
-      ],
-      "a": 0,
-      "r": "Marcos 5:6"
-    },
-    {
+      "d": "Domingo",
       "q": "Como o homem possesso chamou Jesus?",
       "o": [
         "Profeta de Nazaré",
@@ -98,54 +81,81 @@
       "r": "Marcos 5:7"
     },
     {
-      "q": "Por que o espírito disse que se chamava “Legião”?",
+      "d": "Segunda",
+      "q": "Em Marcos 5:15, quem tinha mudado a vida daquele homem?",
       "o": [
-        "Porque tinha sido soldado romano",
-        "Porque era o nome da cidade",
-        "Porque eram muitos"
-      ],
-      "a": 2,
-      "r": "Marcos 5:9"
-    },
-    {
-      "q": "Para onde os espíritos pediram para ser mandados?",
-      "o": [
-        "Para o deserto",
-        "Para os porcos",
-        "Para o outro lado do mar"
-      ],
-      "a": 1,
-      "r": "Marcos 5:12"
-    },
-    {
-      "q": "Como o povo encontrou o homem depois que Jesus o libertou?",
-      "o": [
-        "Assentado, vestido e em perfeito juízo",
-        "Dormindo dentro do barco",
-        "Correndo pelas colinas"
+        "Jesus",
+        "Os cuidadores dos porcos",
+        "Os moradores da cidade"
       ],
       "a": 0,
       "r": "Marcos 5:15"
     },
     {
-      "q": "O que o povo da região pediu a Jesus depois do milagre?",
+      "d": "Terça",
+      "q": "Segundo a lição, que língua os gerasenos falavam?",
       "o": [
-        "Que curasse os outros doentes",
-        "Que ensinasse na praça",
-        "Que saísse do território deles"
-      ],
-      "a": 2,
-      "r": "Marcos 5:17"
-    },
-    {
-      "q": "Que missão Jesus deu ao homem libertado?",
-      "o": [
-        "Seguir viagem com os discípulos",
-        "Ir para casa e contar o que o Senhor fez por ele",
-        "Ficar em silêncio sobre o que aconteceu"
+        "Hebraico",
+        "Grego",
+        "Egípcio"
       ],
       "a": 1,
-      "r": "Marcos 5:19"
+      "r": "Marcos 5:1, 20"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Atos 12:7, o que aconteceu com as correntes de Pedro?",
+      "o": [
+        "Caíram das mãos dele",
+        "Ficaram mais apertadas",
+        "Os guardas as tiraram"
+      ],
+      "a": 0,
+      "r": "Atos 12:7"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em 1 Reis 19:8, quanto tempo Elias andou com a força daquela comida?",
+      "o": [
+        "Sete dias",
+        "Quarenta dias e quarenta noites",
+        "Três dias"
+      ],
+      "a": 1,
+      "r": "1 Reis 19:8"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em 2 Reis 6:16, o que Eliseu disse ao servo assustado?",
+      "o": [
+        "“Vamos fugir para o monte”",
+        "“Volte para casa sozinho”",
+        "“Os que estão conosco são mais numerosos”"
+      ],
+      "a": 2,
+      "r": "2 Reis 6:16"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, como são as forças do bem e do mal nessa guerra?",
+      "o": [
+        "Não têm a mesma força",
+        "São exatamente iguais",
+        "O mal é mais forte"
+      ],
+      "a": 0,
+      "r": "Os Resgatados, cap. 31 e 32"
+    },
+    {
+      "d": "Sexta",
+      "q": "Segundo a lição, como Deus conquista as pessoas?",
+      "o": [
+        "Com medo e ameaças",
+        "Com truques e enganos",
+        "Com amor e convite"
+      ],
+      "a": 2,
+      "r": "Jeremias 31:3"
     }
   ],
   "tf": [

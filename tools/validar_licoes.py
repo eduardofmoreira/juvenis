@@ -81,6 +81,16 @@ def validar(arquivo):
     if not (isinstance(w, dict) and texto(w.get('title')) and texto(w.get('how')) and isinstance(w.get('answer'), str)):
         erros.append('"weekly" precisa de "title", "how" e "answer" (pode ser "")')
     qs = perguntas(l.get('questions'), 'questions', 10, erros, avisos)
+    if isinstance(l.get('questions'), list):
+        ds = [q.get('d') for q in l['questions'] if isinstance(q, dict)]
+        if any(x not in DIAS for x in ds):
+            erros.append('questions: cada pergunta precisa de "d" com o dia (Sábado a Sexta)')
+        else:
+            if ds != sorted(ds, key=DIAS.index):
+                erros.append('questions: as perguntas precisam estar na ordem dos dias')
+            falta = [x for x in DIAS[1:] if x not in ds]
+            if falta:
+                erros.append(f'questions: nenhuma pergunta de {", ".join(falta)} (de Domingo a Sexta, pelo menos 1 por dia)')
     qg = perguntas(l.get('questions_game'), 'questions_game', 10, erros, avisos)
     ts = afirmacoes(l.get('tf'), 'tf', 8, erros, avisos)
     tg = afirmacoes(l.get('tf_game'), 'tf_game', 6, erros, avisos)

@@ -54,6 +54,8 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 **Renderização**
 - `render()` define `data-tv` e `data-view` no `<html>` e redesenha o `#app` inteiro com template strings.
 - As telas são `renderHome` e `renderLesson`. As abas são `tabGeral`, `tabVerso`, `tabSemana`, `tabApres` e `tabJogo`; o jogo se divide em `gameSetup`, `gameBoard` e `gameWin`.
+- **Semana da lição:** os 7 dias (Sábado a Sexta) são estudados na semana ANTES da aula, e a aula de sábado recapitula essa semana. `dayDate(L,i)` dá a data de cada dia (Sábado = data da lição − 7).
+- **Apresentação** (`deck()`): capa; depois cada dia num slide (com sorteio de quem conta o que estudou), seguido das perguntas daquele dia (`questions[].d`); depois as palavras embaralhadas, o desafio da semana e a próxima lição. Pergunta sem `d` vai depois dos dias.
 
 **Eventos**
 - Não há `onclick` no HTML. Os botões usam `data-on="nomeDaFuncao(args JSON)"`, gerado por `act(fn,...args)`.
@@ -146,6 +148,7 @@ As capturas de tela e a saída de cada teste (`<teste>.log`) ficam em `tests/out
 - [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.
 - [ ] Confirmar se o GitHub Pages está ativo (Settings > Pages > Branch `main` / root).
 - [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
+- [ ] **Revisar as perguntas da apresentação** (`questions`, nas 26 lições). Em 2026-12 foram redistribuídas pelos dias da semana (campo `d`), com perguntas novas sobre os textos de cada dia, escritas sem a revista em mãos.
 - [ ] **Revisar as perguntas extras do jogo** (`questions_game` e `tf_game` nas 13 lições). Foram escritas a partir do `data/` e dos textos bíblicos e ainda não foram conferidas com a revista.
 - [ ] Testar com a turma as regras novas do jogo (2026-11) e ver se 5 degraus cabem no tempo da aula.
 - [ ] **Revisar as lições dos Adolescentes** (`data/adolescentes/`):

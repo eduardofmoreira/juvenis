@@ -48,16 +48,7 @@
   },
   "questions": [
     {
-      "q": "O que Lúcifer exigia na reunião do Céu?",
-      "o": [
-        "Ser o chefe dos querubins",
-        "Ser igual a Deus",
-        "Ir morar na Terra"
-      ],
-      "a": 1,
-      "r": "Isaías 14:14"
-    },
-    {
+      "d": "Domingo",
       "q": "Quem respondeu às acusações de Lúcifer no lugar de Deus?",
       "o": [
         "Miguel, o Filho de Deus",
@@ -68,6 +59,7 @@
       "r": "Guerra no Céu (história da lição)"
     },
     {
+      "d": "Domingo",
       "q": "De quais reuniões Lúcifer reclamava que estava sendo excluído?",
       "o": [
         "Das reuniões dos reis da Terra",
@@ -78,16 +70,18 @@
       "r": "Guerra no Céu (história da lição)"
     },
     {
-      "q": "Que parte dos anjos Lúcifer conseguiu levar para o lado dele?",
+      "d": "Domingo",
+      "q": "Como Êxodo 34:6, 7 descreve Deus?",
       "o": [
-        "Metade",
-        "Um terço",
-        "Quase todos"
+        "Bravo e vingativo",
+        "Compassivo e bondoso, que perdoa",
+        "Distante e sem interesse"
       ],
       "a": 1,
-      "r": "Apocalipse 12:4"
+      "r": "Êxodo 34:6, 7"
     },
     {
+      "d": "Segunda",
       "q": "Em Ezequiel 28, Lúcifer é descrito por meio de qual personagem?",
       "o": [
         "O faraó do Egito",
@@ -98,6 +92,7 @@
       "r": "Ezequiel 28:12"
     },
     {
+      "d": "Terça",
       "q": "Segundo Ezequiel 28:17, o que encheu o coração de Lúcifer de orgulho?",
       "o": [
         "A sua beleza",
@@ -108,6 +103,29 @@
       "r": "Ezequiel 28:17"
     },
     {
+      "d": "Quarta",
+      "q": "O que Lúcifer exigia na reunião do Céu?",
+      "o": [
+        "Ser o chefe dos querubins",
+        "Ser igual a Deus",
+        "Ir morar na Terra"
+      ],
+      "a": 1,
+      "r": "Isaías 14:14"
+    },
+    {
+      "d": "Quinta",
+      "q": "Que parte dos anjos Lúcifer conseguiu levar para o lado dele?",
+      "o": [
+        "Metade",
+        "Um terço",
+        "Quase todos"
+      ],
+      "a": 1,
+      "r": "Apocalipse 12:4"
+    },
+    {
+      "d": "Quinta",
       "q": "Como termina a batalha de Apocalipse 12?",
       "o": [
         "Os rebeldes tomam o trono",
@@ -118,6 +136,7 @@
       "r": "Apocalipse 12:8, 9"
     },
     {
+      "d": "Quinta",
       "q": "Qual destes NÃO é um nome do dragão em Apocalipse 12:9?",
       "o": [
         "Diabo",
@@ -128,24 +147,15 @@
       "r": "Apocalipse 12:9"
     },
     {
-      "q": "Segundo Miguel, para que servem as leis de Deus?",
+      "d": "Sexta",
+      "q": "Em Isaías 9:6, o governo está sobre os ombros de quem?",
       "o": [
-        "Para proteger do mal e da infelicidade",
-        "Para transformar os anjos em escravos",
-        "Para favorecer só o Filho"
+        "Do Menino que nos nasceu",
+        "Do rei de Tiro",
+        "De Lúcifer"
       ],
       "a": 0,
-      "r": "Guerra no Céu (história da lição)"
-    },
-    {
-      "q": "Como Êxodo 34:6, 7 descreve Deus?",
-      "o": [
-        "Bravo e vingativo",
-        "Compassivo e bondoso, que perdoa",
-        "Distante e sem interesse"
-      ],
-      "a": 1,
-      "r": "Êxodo 34:6, 7"
+      "r": "Isaías 9:6"
     }
   ],
   "tf": [

@@ -15,7 +15,10 @@ Escreva JSON válido (UTF-8, sem comentários). Todo texto em português do Bras
   "days": [ {"d": "Sábado", "t": "..."}, {"d": "Domingo", "t": "..."}, ... até "Sexta" ],
            // atividade de cada dia, parafraseada e curta (até ~30 palavras cada). Inclua o texto bíblico a ler.
   "weekly": {"title": "nome da atividade da semana", "how": "como funciona, em 1-2 frases", "answer": "resposta, se for possível deduzir com segurança; senão \"\""},
-  "questions": [ {"q": "pergunta", "o": ["opção", "opção", "opção"], "a": 0, "r": "Atos 14:3"} ],   // EXATAMENTE 10
+  "questions": [ {"d": "Segunda", "q": "pergunta", "o": ["opção", "opção", "opção"], "a": 0, "r": "Atos 14:3"} ],   // EXATAMENTE 10
+           // "d": o dia da semana de estudo a que a pergunta se refere (o texto bíblico ou a parte da história daquele dia).
+           // Na ordem dos dias, pelo menos 1 de Domingo a Sexta (o Sábado é opcional). Na apresentação, cada dia
+           // aparece num slide, seguido das suas perguntas. A aula de sábado recapitula a semana anterior.
            // 3 opções cada; "a" é o índice da correta — VARIE a posição da correta (0,1,2) entre as perguntas.
            // Distratores plausíveis mas claramente errados para quem leu. Tudo verificável na lição ou na Bíblia.
   "tf": [ {"t": "afirmação", "a": true, "x": "explicação curta quando for falsa (ou \"\")", "r": "ref"} ],   // EXATAMENTE 8, mistura de V e F

@@ -396,7 +396,7 @@ async def main():
 
         # 4. foto no sorteio, em Modo TV 1920x1080, sem transbordar
         await pg.set_viewport_size({'width': 1920, 'height': 1080})
-        await pg.evaluate('S.roster.forEach(r => { r.on = r.name === "Teste Ana Foto" }); S.tv = true; save(); openLesson(5, "apres"); t(5).slide = 1; render()')
+        await pg.evaluate('S.roster.forEach(r => { r.on = r.name === "Teste Ana Foto" }); S.tv = true; save(); openLesson(5, "apres"); t(5).slide = deck(byN(5)).findIndex(s => s.k === "q"); render()')
         await pg.click('text=Sortear juvenil')
         await pg.wait_for_timeout(1400)
         check(await pg.locator('img.whoPic').count() == 1, 'foto aparece em "Quem responde"')

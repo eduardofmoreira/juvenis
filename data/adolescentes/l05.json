@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Como Gênesis 3:1 descreve a serpente?",
       "o": [
         "O mais astuto dos animais selvagens",
@@ -58,6 +59,7 @@
       "r": "Gênesis 3:1"
     },
     {
+      "d": "Domingo",
       "q": "Como a serpente começou a conversa com Eva?",
       "o": [
         "Elogiando a beleza do jardim",
@@ -68,84 +70,92 @@
       "r": "Gênesis 3:1"
     },
     {
-      "q": "Segundo Eva, o que Deus disse que aconteceria se comessem do fruto do meio do jardim?",
+      "d": "Domingo",
+      "q": "Segundo Eva, de que árvore Deus tinha proibido comer?",
       "o": [
-        "Ficariam doentes",
-        "Morreriam",
-        "Perderiam a memória"
-      ],
-      "a": 1,
-      "r": "Gênesis 3:3"
-    },
-    {
-      "q": "O que a serpente respondeu a Eva?",
-      "o": [
-        "“Certamente não morrerão!”",
-        "“Deus perdoará vocês!”",
-        "“Ninguém ficará sabendo!”"
+        "Da árvore no meio do jardim",
+        "De todas as árvores",
+        "Da árvore mais alta"
       ],
       "a": 0,
-      "r": "Gênesis 3:4"
+      "r": "Gênesis 3:2, 3"
     },
     {
-      "q": "O que a serpente prometeu a quem comesse do fruto?",
+      "d": "Domingo",
+      "q": "Isaías 38 traz o cântico de que rei, depois de curado de uma doença?",
       "o": [
-        "Que governaria os animais",
-        "Que nunca mais sentiria fome",
-        "Que seria como Deus, conhecedor do bem e do mal"
-      ],
-      "a": 2,
-      "r": "Gênesis 3:5"
-    },
-    {
-      "q": "Segundo o Salmo 146:4, o que acontece com os planos de uma pessoa no dia em que ela morre?",
-      "o": [
-        "Passam para os filhos",
-        "Acabam",
-        "Continuam no Céu"
+        "Davi",
+        "Ezequias",
+        "Salomão"
       ],
       "a": 1,
-      "r": "Salmo 146:4"
+      "r": "Isaías 38:9"
     },
     {
-      "q": "Segundo Isaías 38:18, 19, quem louva a Deus?",
+      "d": "Segunda",
+      "q": "Eclesiastes 9:6 cita três sentimentos que acabam na morte. Quais?",
       "o": [
-        "Os vivos",
-        "Os que estão na sepultura",
-        "Somente os anjos"
+        "Medo, raiva e tristeza",
+        "Alegria, paz e saudade",
+        "Amor, ódio e inveja"
+      ],
+      "a": 2,
+      "r": "Eclesiastes 9:6"
+    },
+    {
+      "d": "Terça",
+      "q": "Segundo 1 Timóteo 6:16, onde habita o único que é imortal?",
+      "o": [
+        "No fundo do mar",
+        "Em luz inacessível",
+        "Numa nuvem escura"
+      ],
+      "a": 1,
+      "r": "1 Timóteo 6:16"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Jó 7:21, onde Jó diz que logo vai se deitar?",
+      "o": [
+        "No pó",
+        "No templo",
+        "Num palácio"
       ],
       "a": 0,
-      "r": "Isaías 38:18, 19"
+      "r": "Jó 7:21"
     },
     {
-      "q": "Em Apocalipse 16:13, os três espíritos imundos são semelhantes a quê?",
+      "d": "Quarta",
+      "q": "Segundo 1 Coríntios 15:17, como seria a fé se Cristo não tivesse ressuscitado?",
       "o": [
-        "Gafanhotos",
-        "Serpentes",
-        "Rãs"
+        "Mais forte",
+        "Igual a antes",
+        "Inútil"
       ],
       "a": 2,
-      "r": "Apocalipse 16:13"
+      "r": "1 Coríntios 15:17"
     },
     {
-      "q": "Segundo Apocalipse 16:14, para que esses espíritos vão aos reis de todo o mundo?",
+      "d": "Quinta",
+      "q": "Segundo a lição, onde a primeira mentira do Éden é repetida hoje?",
       "o": [
-        "Para anunciar o evangelho",
-        "Para reuni-los para a batalha do grande dia de Deus",
-        "Para promover a paz entre as nações"
+        "Só em livros muito antigos",
+        "Em filmes, músicas e crenças",
+        "Em lugar nenhum"
       ],
       "a": 1,
-      "r": "Apocalipse 16:14"
+      "r": "Os Resgatados, cap. 33 e 34"
     },
     {
-      "q": "Segundo a lição, o que é uma “alma” na Bíblia?",
+      "d": "Sexta",
+      "q": "Segundo a lição, quem dá a vida eterna?",
       "o": [
-        "Uma parte invisível que vive fora do corpo",
-        "A memória que os outros guardam de alguém",
-        "A pessoa inteira: corpo mais fôlego de vida"
+        "Jesus",
+        "A tradição",
+        "A própria alma"
       ],
-      "a": 2,
-      "r": "Gênesis 2:7"
+      "a": 0,
+      "r": "João 3:16"
     }
   ],
   "tf": [

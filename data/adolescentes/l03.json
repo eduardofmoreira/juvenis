@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Como Isaías 14:12 chama aquele que caiu dos céus?",
       "o": [
         "Rei do norte",
@@ -58,26 +59,7 @@
       "r": "Isaías 14:12"
     },
     {
-      "q": "Em Isaías 14:13, onde ele queria erguer o seu trono?",
-      "o": [
-        "Acima das estrelas de Deus",
-        "No fundo do mar",
-        "No palácio de Tiro"
-      ],
-      "a": 0,
-      "r": "Isaías 14:13"
-    },
-    {
-      "q": "Qual era a maior ambição de Lúcifer, segundo Isaías 14:14?",
-      "o": [
-        "Servir melhor aos outros anjos",
-        "Governar a Babilônia",
-        "Ser como o Altíssimo"
-      ],
-      "a": 2,
-      "r": "Isaías 14:14"
-    },
-    {
+      "d": "Domingo",
       "q": "Em Ezequiel 28:14, que função Deus havia dado a ele?",
       "o": [
         "Mensageiro dos profetas",
@@ -88,36 +70,18 @@
       "r": "Ezequiel 28:14"
     },
     {
-      "q": "Segundo Ezequiel 28:17, o que deixou o coração dele orgulhoso?",
+      "d": "Domingo",
+      "q": "De que ele se encheu, segundo Ezequiel 28:16?",
       "o": [
-        "A sua beleza",
-        "A sua força na guerra",
-        "O número de seus seguidores"
+        "De violência",
+        "De humildade",
+        "De gratidão"
       ],
       "a": 0,
-      "r": "Ezequiel 28:17"
+      "r": "Ezequiel 28:16"
     },
     {
-      "q": "Em Apocalipse 12:7, quem lutou contra o dragão?",
-      "o": [
-        "Gabriel e os profetas",
-        "Os reis da terra",
-        "Miguel e seus anjos"
-      ],
-      "a": 2,
-      "r": "Apocalipse 12:7"
-    },
-    {
-      "q": "Como terminou a guerra no Céu?",
-      "o": [
-        "O dragão e seus anjos perderam o lugar no Céu",
-        "Os dois lados fizeram uma trégua",
-        "O dragão ficou com uma parte do Céu"
-      ],
-      "a": 0,
-      "r": "Apocalipse 12:8, 9"
-    },
-    {
+      "d": "Segunda",
       "q": "Qual destes NÃO é um nome do dragão em Apocalipse 12:9?",
       "o": [
         "Diabo",
@@ -128,20 +92,66 @@
       "r": "Apocalipse 12:9"
     },
     {
+      "d": "Terça",
+      "q": "Segundo a lição, como Isaías e Ezequiel escrevem esses textos?",
+      "o": [
+        "Em forma de lei",
+        "Em forma de carta",
+        "Em poesia"
+      ],
+      "a": 2,
+      "r": "Isaías 14:12-14; Ezequiel 28:11-17"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Gênesis 3, que animal o inimigo usou para enganar Eva?",
+      "o": [
+        "Um leão",
+        "Uma águia",
+        "Uma serpente"
+      ],
+      "a": 2,
+      "r": "Gênesis 3:1"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Jó 1:9, 10, o que Satanás insinuou sobre Jó?",
+      "o": [
+        "Que servia a Deus só pelo que recebia",
+        "Que nunca orava",
+        "Que não tinha filhos"
+      ],
+      "a": 0,
+      "r": "Jó 1:9, 10"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Mateus 4, como Jesus respondeu a cada tentação?",
+      "o": [
+        "Com “Está escrito”, citando a Palavra",
+        "Com um milagre",
+        "Ficando em silêncio"
+      ],
+      "a": 0,
+      "r": "Mateus 4:4, 7, 10"
+    },
+    {
+      "d": "Quinta",
       "q": "Segundo a lição, por que foi possível o pecado surgir?",
       "o": [
         "Porque Deus criou os anjos com defeito",
         "Porque Deus não percebeu o que acontecia",
-        "Porque Deus deu às Suas criaturas o poder de escolha"
+        "Porque Deus deu às criaturas o poder de escolha"
       ],
       "a": 2,
       "r": "Os Resgatados, cap. 29"
     },
     {
+      "d": "Sexta",
       "q": "Segundo 2 Pedro 3:9, por que o Senhor parece demorar?",
       "o": [
         "Porque Se esqueceu da promessa",
-        "Porque é paciente e quer que todos cheguem ao arrependimento",
+        "Porque é paciente e quer que todos se arrependam",
         "Porque ainda não tem poder para vencer o mal"
       ],
       "a": 1,

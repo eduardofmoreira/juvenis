@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Ainda há tempo", "how": "Num relógio com palavras no lugar das horas, comece em \"Fale\" e some (sentido horário) ou subtraia (anti-horário) as horas indicadas para encontrar cada palavra seguinte e formar uma frase.", "answer": "Fale sobre Jesus aos outros enquanto há tempo."},
   "questions": [
-    {"q": "Quem Paulo e seus companheiros visitaram logo depois de chegar a Jerusalém?", "o": ["O sumo sacerdote", "Tiago e os presbíteros", "O governador romano"], "a": 1, "r": "Atos 21:18"},
-    {"q": "Onde Paulo estava quando foi reconhecido e agarrado pelos judeus?", "o": ["No templo", "Na casa de Mnasom", "No mercado"], "a": 0, "r": "Atos 21:27"},
-    {"q": "Que acusação falsa fizeram contra Paulo?", "o": ["Que tinha roubado o tesouro do templo", "Que queria ser rei", "Que tinha levado gregos para dentro do templo"], "a": 2, "r": "Atos 21:28-29"},
-    {"q": "Por que os soldados carregaram Paulo nas escadas?", "o": ["Porque ele estava doente", "Por causa da violência da multidão", "Porque ele se recusou a andar"], "a": 1, "r": "Atos 21:35"},
-    {"q": "Em que língua Paulo falou com o comandante romano?", "o": ["Latim", "Aramaico", "Grego"], "a": 2, "r": "Atos 21:37"},
-    {"q": "Com quem o comandante confundiu Paulo?", "o": ["Um egípcio que liderou 4.000 rebeldes", "Um ladrão de Jericó", "Um espião de Roma"], "a": 0, "r": "Atos 21:38"},
-    {"q": "Em que língua Paulo falou ao povo, fazendo todos ficarem em silêncio? (a Almeida diz \"hebraico\")", "o": ["Grego", "Aramaico", "Egípcio"], "a": 1, "r": "Atos 21:40; 22:2"},
-    {"q": "Aos pés de qual mestre Paulo foi educado em Jerusalém?", "o": ["Gamaliel", "Nicodemos", "Caifás"], "a": 0, "r": "Atos 22:3"},
-    {"q": "Em que momento a multidão voltou a gritar contra Paulo?", "o": ["Quando ele falou de Damasco", "Quando disse que nasceu em Tarso", "Quando contou que Deus o enviou aos gentios"], "a": 2, "r": "Atos 22:21-22"},
-    {"q": "O que livrou Paulo de ser açoitado?", "o": ["Uma carta de Tiago", "Ser cidadão romano de nascimento", "Um terremoto"], "a": 1, "r": "Atos 22:25-29"}
+    {"d": "Domingo", "q": "Quem Paulo e seus companheiros visitaram logo depois de chegar a Jerusalém?", "o": ["O sumo sacerdote", "Tiago e os presbíteros", "O governador romano"], "a": 1, "r": "Atos 21:18"},
+    {"d": "Domingo", "q": "Que acusação falsa fizeram contra Paulo?", "o": ["Que tinha roubado o tesouro do templo", "Que queria ser rei", "Que tinha levado gregos para dentro do templo"], "a": 2, "r": "Atos 21:28-29"},
+    {"d": "Domingo", "q": "O que livrou Paulo de ser açoitado?", "o": ["Uma carta de Tiago", "Ser cidadão romano de nascimento", "Um terremoto"], "a": 1, "r": "Atos 22:25-29"},
+    {"d": "Segunda", "q": "Em que língua Paulo falou com o comandante romano?", "o": ["Latim", "Aramaico", "Grego"], "a": 2, "r": "Atos 21:37"},
+    {"d": "Segunda", "q": "Com quem o comandante confundiu Paulo?", "o": ["Um egípcio que liderou 4.000 rebeldes", "Um ladrão de Jericó", "Um espião de Roma"], "a": 0, "r": "Atos 21:38"},
+    {"d": "Segunda", "q": "Em que língua Paulo falou ao povo, fazendo todos ficarem em silêncio? (a Almeida diz \"hebraico\")", "o": ["Grego", "Aramaico", "Egípcio"], "a": 1, "r": "Atos 21:40; 22:2"},
+    {"d": "Terça", "q": "Aos pés de qual mestre Paulo foi educado em Jerusalém?", "o": ["Gamaliel", "Nicodemos", "Caifás"], "a": 0, "r": "Atos 22:3"},
+    {"d": "Quarta", "q": "Na estrada de Damasco, como Jesus Se apresentou a Paulo?", "o": ["Eu sou o anjo do Senhor", "Eu sou Jesus, o Nazareno", "Eu sou o Deus de Abraão"], "a": 1, "r": "Atos 22:8"},
+    {"d": "Quinta", "q": "Em que momento a multidão voltou a gritar contra Paulo?", "o": ["Quando ele falou de Damasco", "Quando disse que nasceu em Tarso", "Quando contou que Deus o enviou aos gentios"], "a": 2, "r": "Atos 22:21-22"},
+    {"d": "Sexta", "q": "Em 1 Coríntios 9:23, Paulo diz que faz tudo por causa de quê?", "o": ["Do evangelho", "Da própria fama", "Da lei de Moisés"], "a": 0, "r": "1 Coríntios 9:23"}
   ],
   "tf": [
     {"t": "Paulo contou a Tiago e aos presbíteros o que Deus tinha feito entre os gentios.", "a": true, "x": "", "r": "Atos 21:19"},

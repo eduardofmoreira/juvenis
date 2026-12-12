@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Quem era o rei de Israel quando o povo vivia rico, mas esquecido de Deus?",
       "o": [
         "Acabe",
@@ -58,46 +59,7 @@
       "r": "Oseias 1:1"
     },
     {
-      "q": "Qual era o nome da esposa de Oseias?",
-      "o": [
-        "Gômer",
-        "Jezabel",
-        "Rute"
-      ],
-      "a": 0,
-      "r": "Oseias 1:3"
-    },
-    {
-      "q": "Que nome Deus escolheu para o primeiro filho de Oseias?",
-      "o": [
-        "Lo-Ami",
-        "Jezreel",
-        "Samuel"
-      ],
-      "a": 1,
-      "r": "Oseias 1:4"
-    },
-    {
-      "q": "O que significa o nome Lo-Ruama?",
-      "o": [
-        "Filha da alegria",
-        "Não amada",
-        "Princesa de Deus"
-      ],
-      "a": 1,
-      "r": "Oseias 1:6"
-    },
-    {
-      "q": "O que significa o nome Lo-Ami?",
-      "o": [
-        "Vocês não são o Meu povo",
-        "Deus é bom",
-        "Presente do Céu"
-      ],
-      "a": 0,
-      "r": "Oseias 1:9"
-    },
-    {
+      "d": "Domingo",
       "q": "Qual era a capital do reino de Israel naquela época?",
       "o": [
         "Jerusalém",
@@ -108,26 +70,29 @@
       "r": "O profeta da graça (história da lição)"
     },
     {
-      "q": "Quanto Oseias pagou para resgatar Gômer?",
+      "d": "Segunda",
+      "q": "Qual era o nome da esposa de Oseias?",
       "o": [
-        "Quinze peças de prata e cevada",
-        "Mil moedas de ouro",
-        "Um rebanho de ovelhas"
+        "Gômer",
+        "Jezabel",
+        "Rute"
       ],
       "a": 0,
-      "r": "Oseias 3:2"
+      "r": "Oseias 1:3"
     },
     {
-      "q": "Por que Oseias trouxe a esposa de volta?",
+      "d": "Segunda",
+      "q": "O que significa o nome Lo-Ami?",
       "o": [
-        "Porque ela pagou uma multa",
-        "Porque o rei mandou",
-        "Porque Deus mandou amá-la, como Ele ama Israel"
+        "Vocês não são o Meu povo",
+        "Deus é bom",
+        "Presente do Céu"
       ],
-      "a": 2,
-      "r": "Oseias 3:1"
+      "a": 0,
+      "r": "Oseias 1:9"
     },
     {
+      "d": "Segunda",
       "q": "Segundo Oseias 1:10, como o povo será chamado?",
       "o": [
         "Servos do rei",
@@ -138,6 +103,51 @@
       "r": "Oseias 1:10"
     },
     {
+      "d": "Terça",
+      "q": "Em Oseias 2:7, a mulher infiel decide voltar para quem?",
+      "o": [
+        "Para a casa do pai",
+        "Para o primeiro marido",
+        "Para o Egito"
+      ],
+      "a": 1,
+      "r": "Oseias 2:7"
+    },
+    {
+      "d": "Quarta",
+      "q": "Por que Oseias trouxe a esposa de volta?",
+      "o": [
+        "Porque ela pagou uma multa",
+        "Porque o rei mandou",
+        "Porque Deus mandou amá-la, como Ele ama Israel"
+      ],
+      "a": 2,
+      "r": "Oseias 3:1"
+    },
+    {
+      "d": "Quinta",
+      "q": "Em Oseias 2:13, a quem o povo queimava incenso, esquecendo-se de Deus?",
+      "o": [
+        "Aos reis de Judá",
+        "Aos baalins",
+        "Aos profetas de Deus"
+      ],
+      "a": 1,
+      "r": "Oseias 2:13"
+    },
+    {
+      "d": "Sexta",
+      "q": "Quanto Oseias pagou para resgatar Gômer?",
+      "o": [
+        "Quinze peças de prata e cevada",
+        "Mil moedas de ouro",
+        "Um rebanho de ovelhas"
+      ],
+      "a": 0,
+      "r": "Oseias 3:2"
+    },
+    {
+      "d": "Sexta",
       "q": "Que verso a lição usa para mostrar o preço que Deus pagou para nos resgatar?",
       "o": [
         "Oseias 1:2",

@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Eu confiarei Nele", "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.", "answer": "O Senhor é bom e conhece os que Nele se refugiam."},
   "questions": [
-    {"q": "Qual era a profissão de José na história?", "o": ["Pescador", "Pastor de ovelhas", "Carpinteiro"], "a": 2, "r": "Mateus 13:55"},
-    {"q": "Quanto tempo Maria ficou fora visitando a prima?", "o": ["Três meses", "Uma semana", "Seis meses"], "a": 0, "r": "Lucas 1:56"},
-    {"q": "Que tipo de homem a Bíblia diz que José era?", "o": ["Rico e famoso", "Justo", "Sacerdote do templo"], "a": 1, "r": "Mateus 1:19"},
-    {"q": "O que José decidiu fazer ao saber da gravidez?", "o": ["Contar tudo para as autoridades", "Mudar-se com Maria para o Egito", "Desfazer o noivado em segredo"], "a": 2, "r": "Mateus 1:19"},
-    {"q": "Como o anjo falou com José?", "o": ["Por meio de um sonho", "No templo, durante o culto", "Por uma carta de Maria"], "a": 0, "r": "Mateus 1:20"},
-    {"q": "Segundo o anjo, quem concebeu a criança que Maria esperava?", "o": ["Um anjo do céu", "O Espírito Santo", "Ninguém sabia"], "a": 1, "r": "Mateus 1:20"},
-    {"q": "Por que o bebê deveria se chamar Jesus?", "o": ["Porque salvaria o povo de seus pecados", "Porque era o nome do avô", "Porque seria rei de Roma"], "a": 0, "r": "Mateus 1:21"},
-    {"q": "O que significa o nome Emanuel?", "o": ["Príncipe da paz", "Deus conosco", "Filho de Davi"], "a": 1, "r": "Mateus 1:23"},
-    {"q": "O que José fez quando acordou do sonho?", "o": ["Foi embora da cidade", "Pediu outro sinal", "Fez o que o anjo mandou e recebeu Maria"], "a": 2, "r": "Mateus 1:24"},
-    {"q": "Qual profeta anunciou que a virgem daria à luz um filho?", "o": ["Isaías", "Jonas", "Elias"], "a": 0, "r": "Isaías 7:14"}
+    {"d": "Domingo", "q": "Qual era a profissão de José na história?", "o": ["Pescador", "Pastor de ovelhas", "Carpinteiro"], "a": 2, "r": "Mateus 13:55"},
+    {"d": "Domingo", "q": "Como o anjo falou com José?", "o": ["Por meio de um sonho", "No templo, durante o culto", "Por uma carta de Maria"], "a": 0, "r": "Mateus 1:20"},
+    {"d": "Domingo", "q": "No verso para decorar, quando queremos ouvir do amor de Deus?", "o": ["Só no sábado", "A cada manhã", "Só quando estamos tristes"], "a": 1, "r": "Salmo 143:8"},
+    {"d": "Segunda", "q": "Que tipo de homem a Bíblia diz que José era?", "o": ["Rico e famoso", "Justo", "Sacerdote do templo"], "a": 1, "r": "Mateus 1:19"},
+    {"d": "Segunda", "q": "O que José decidiu fazer ao saber da gravidez?", "o": ["Contar tudo às autoridades", "Mudar-se com Maria para o Egito", "Desfazer o noivado em segredo"], "a": 2, "r": "Mateus 1:19"},
+    {"d": "Terça", "q": "Que nome o anjo mandou dar ao bebê, tanto para Maria quanto para José?", "o": ["Jesus", "Emanuel", "João"], "a": 0, "r": "Lucas 1:31; Mateus 1:21"},
+    {"d": "Terça", "q": "Por obra de quem o bebê seria concebido, segundo o anjo?", "o": ["De um anjo do céu", "Do Espírito Santo", "Ninguém sabia"], "a": 1, "r": "Lucas 1:35; Mateus 1:20"},
+    {"d": "Quarta", "q": "Quando José fez o que o anjo tinha mandado?", "o": ["Depois de falar com o sacerdote", "Um ano depois", "Assim que acordou"], "a": 2, "r": "Mateus 1:24"},
+    {"d": "Quinta", "q": "Segundo Provérbios 3:6, o que Deus faz quando O reconhecemos em tudo?", "o": ["Endireita os nossos caminhos", "Tira todos os problemas", "Nos deixa ricos"], "a": 0, "r": "Provérbios 3:6"},
+    {"d": "Sexta", "q": "Em Salmo 32:8, o que Deus promete fazer?", "o": ["Dar tudo o que pedirmos", "Ensinar o caminho a seguir", "Nunca nos corrigir"], "a": 1, "r": "Salmo 32:8"}
   ],
   "tf": [
     {"t": "Maria contou a novidade a José na marcenaria onde ele trabalhava.", "a": true, "x": "", "r": "Mateus 1:18"},

@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Em Apocalipse 15:2, onde estavam os vencedores?",
       "o": [
         "Escondidos numa caverna",
@@ -58,6 +59,7 @@
       "r": "Apocalipse 15:2"
     },
     {
+      "d": "Domingo",
       "q": "O que João viu em Apocalipse 21:1?",
       "o": [
         "Um novo céu e uma nova terra",
@@ -68,26 +70,7 @@
       "r": "Apocalipse 21:1"
     },
     {
-      "q": "O que a voz do trono anuncia em Apocalipse 21:3?",
-      "o": [
-        "Que a cidade ficará vazia",
-        "Que os anjos partirão para longe",
-        "Que Deus vai morar com as pessoas"
-      ],
-      "a": 2,
-      "r": "Apocalipse 21:3"
-    },
-    {
-      "q": "Quem diz \"Estou fazendo novas todas as coisas!\" em Apocalipse 21:5?",
-      "o": [
-        "Aquele que estava assentado no trono",
-        "Um dos vencedores",
-        "O apóstolo João"
-      ],
-      "a": 0,
-      "r": "Apocalipse 21:5"
-    },
-    {
+      "d": "Domingo",
       "q": "Segundo Apocalipse 21:21, de que são feitas as doze portas da cidade?",
       "o": [
         "De ferro e bronze",
@@ -98,26 +81,7 @@
       "r": "Apocalipse 21:21"
     },
     {
-      "q": "Por que a nova Jerusalém não precisa de sol nem de lua?",
-      "o": [
-        "Porque ali é sempre noite",
-        "Porque há tochas em todas as ruas",
-        "Porque a glória de Deus a ilumina"
-      ],
-      "a": 2,
-      "r": "Apocalipse 21:23"
-    },
-    {
-      "q": "De onde sai o rio da água da vida em Apocalipse 22:1?",
-      "o": [
-        "De uma montanha distante",
-        "Do trono de Deus e do Cordeiro",
-        "Do antigo rio Jordão"
-      ],
-      "a": 1,
-      "r": "Apocalipse 22:1"
-    },
-    {
+      "d": "Domingo",
       "q": "Segundo Apocalipse 22:2, quantas vezes por ano a árvore da vida dá fruto?",
       "o": [
         "Doze, uma por mês",
@@ -128,16 +92,7 @@
       "r": "Apocalipse 22:2"
     },
     {
-      "q": "Na história do cisne e da garça, o que a garça preferiu ao Céu?",
-      "o": [
-        "As ruas de ouro",
-        "O rio de cristal",
-        "As lesmas"
-      ],
-      "a": 2,
-      "r": "Lição 13"
-    },
-    {
+      "d": "Domingo",
       "q": "Com que pedido termina o livro de Apocalipse?",
       "o": [
         "\"Guarda-nos do mar!\"",
@@ -146,6 +101,61 @@
       ],
       "a": 1,
       "r": "Apocalipse 22:20"
+    },
+    {
+      "d": "Segunda",
+      "q": "O que a voz do trono anuncia em Apocalipse 21:3?",
+      "o": [
+        "Que a cidade ficará vazia",
+        "Que os anjos partirão para longe",
+        "Que Deus vai morar com as pessoas"
+      ],
+      "a": 2,
+      "r": "Apocalipse 21:3"
+    },
+    {
+      "d": "Terça",
+      "q": "Segundo o Making of, o que havia no jardim do Éden?",
+      "o": [
+        "Um leão",
+        "Uma serpente",
+        "Um lobo"
+      ],
+      "a": 1,
+      "r": "Lição 13 (Making of); Gênesis 3:1"
+    },
+    {
+      "d": "Quarta",
+      "q": "Segundo 1 Coríntios 2:9, para quem Deus preparou o que ninguém imaginou?",
+      "o": [
+        "Só para os anjos",
+        "Para os mais famosos",
+        "Para os que O amam"
+      ],
+      "a": 2,
+      "r": "1 Coríntios 2:9"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, o que os salvos farão na eternidade?",
+      "o": [
+        "Aprender, construir e conviver com Jesus",
+        "Só descansar, sem fazer nada",
+        "Viver como se vive hoje"
+      ],
+      "a": 0,
+      "r": "Lição 13; Os Resgatados, cap. 42"
+    },
+    {
+      "d": "Sexta",
+      "q": "Segundo o Off, o que os salvos poderão conhecer na eternidade?",
+      "o": [
+        "Só a própria cidade",
+        "Apenas o jardim do Éden",
+        "Outros mundos"
+      ],
+      "a": 2,
+      "r": "Lição 13 (Off)"
     }
   ],
   "tf": [

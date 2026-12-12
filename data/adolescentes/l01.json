@@ -48,6 +48,7 @@
   },
   "questions": [
     {
+      "d": "Domingo",
       "q": "Em que vale os exércitos de Israel e dos filisteus ficaram frente a frente?",
       "o": [
         "No vale de Jezreel",
@@ -58,26 +59,7 @@
       "r": "1 Samuel 17:2"
     },
     {
-      "q": "Por quantos dias Golias desafiou Israel, de manhã e à tarde?",
-      "o": [
-        "Quarenta dias",
-        "Sete dias",
-        "Doze dias"
-      ],
-      "a": 0,
-      "r": "1 Samuel 17:16"
-    },
-    {
-      "q": "O que Jessé mandou Davi levar aos irmãos no acampamento?",
-      "o": [
-        "Espadas e escudos novos",
-        "Uma carta do rei",
-        "Grãos tostados e pães"
-      ],
-      "a": 2,
-      "r": "1 Samuel 17:17"
-    },
-    {
+      "d": "Domingo",
       "q": "Qual irmão ficou irritado ao ver Davi conversando com os soldados?",
       "o": [
         "Abinadabe",
@@ -88,6 +70,7 @@
       "r": "1 Samuel 17:28"
     },
     {
+      "d": "Domingo",
       "q": "Como Davi reagiu à bronca do irmão mais velho?",
       "o": [
         "Respondeu com calma e seguiu em frente",
@@ -98,36 +81,7 @@
       "r": "1 Samuel 17:29, 30"
     },
     {
-      "q": "Que animais Davi já tinha enfrentado para defender as ovelhas?",
-      "o": [
-        "Um lobo e uma cobra",
-        "Uma águia e um chacal",
-        "Um leão e um urso"
-      ],
-      "a": 2,
-      "r": "1 Samuel 17:34-36"
-    },
-    {
-      "q": "Por que Davi tirou a armadura de Saul?",
-      "o": [
-        "Porque não estava acostumado a ela",
-        "Porque ela pertencia a Golias",
-        "Porque Saul a pediu de volta"
-      ],
-      "a": 0,
-      "r": "1 Samuel 17:39"
-    },
-    {
-      "q": "Quantas pedras lisas Davi escolheu no riacho?",
-      "o": [
-        "Três",
-        "Cinco",
-        "Sete"
-      ],
-      "a": 1,
-      "r": "1 Samuel 17:40"
-    },
-    {
+      "d": "Segunda",
       "q": "Em nome de quem Davi disse que enfrentava Golias?",
       "o": [
         "Do rei Saul",
@@ -138,14 +92,70 @@
       "r": "1 Samuel 17:45"
     },
     {
-      "q": "Segundo a lição, qual foi a primeira vitória de Davi naquele dia?",
+      "d": "Segunda",
+      "q": "Segundo 1 Samuel 17:45, com que armas Golias vinha contra Davi?",
       "o": [
-        "Derrubar Golias com a funda",
-        "Controlar as emoções diante do insulto do irmão",
-        "Ganhar a confiança dos soldados"
+        "Espada, lança e dardo",
+        "Arco, flechas e escudo",
+        "Funda, pedras e cajado"
+      ],
+      "a": 0,
+      "r": "1 Samuel 17:45"
+    },
+    {
+      "d": "Terça",
+      "q": "Que animais Davi já tinha enfrentado para defender as ovelhas?",
+      "o": [
+        "Um lobo e uma cobra",
+        "Uma águia e um chacal",
+        "Um leão e um urso"
+      ],
+      "a": 2,
+      "r": "1 Samuel 17:34-36"
+    },
+    {
+      "d": "Quarta",
+      "q": "Na parábola de Lucas 18, quem voltou para casa justificado diante de Deus?",
+      "o": [
+        "O fariseu",
+        "O sacerdote",
+        "O publicano"
+      ],
+      "a": 2,
+      "r": "Lucas 18:14"
+    },
+    {
+      "d": "Quarta",
+      "q": "Segundo Romanos 4:5, o que é creditado como justiça a quem confia em Deus?",
+      "o": [
+        "As suas boas obras",
+        "A sua fé",
+        "A sua fama"
       ],
       "a": 1,
-      "r": "1 Samuel 17:28-30"
+      "r": "Romanos 4:5"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo 1 Tessalonicenses 4:3, qual é a vontade de Deus para nós?",
+      "o": [
+        "Que sejamos santificados",
+        "Que sejamos famosos",
+        "Que nunca tenhamos problemas"
+      ],
+      "a": 0,
+      "r": "1 Tessalonicenses 4:3"
+    },
+    {
+      "d": "Sexta",
+      "q": "Segundo Mateus 7:16, como as pessoas são reconhecidas?",
+      "o": [
+        "Pelas roupas que usam",
+        "Pelo que dizem de si",
+        "Pelos seus frutos"
+      ],
+      "a": 2,
+      "r": "Mateus 7:16"
     }
   ],
   "tf": [

@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Ele nos amou primeiro", "how": "Encontre no caça-palavras o verso de 1 João 4:19 (ARA); cada palavra começa logo depois da última letra da anterior, formando uma linha contínua.", "answer": "Nós amamos porque Ele nos amou primeiro."},
   "questions": [
-    {"q": "Em que cidade Maria morava quando o anjo a visitou?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 1, "r": "Lucas 1:26"},
-    {"q": "Qual era o nome do anjo enviado a Maria?", "o": ["Gabriel", "Miguel", "Rafael"], "a": 0, "r": "Lucas 1:26"},
-    {"q": "Com quem Maria estava noiva?", "o": ["Zacarias", "Simeão", "José"], "a": 2, "r": "Lucas 1:27"},
-    {"q": "Como Maria reagiu quando o anjo apareceu?", "o": ["Ficou com medo e assustada", "Saiu correndo para chamar José", "Pediu um sinal do céu"], "a": 0, "r": "Lucas 1:29"},
-    {"q": "Que nome o anjo disse que Maria deveria dar ao bebê?", "o": ["Emanuel", "João", "Jesus"], "a": 2, "r": "Lucas 1:31"},
-    {"q": "De quem seria o trono que Deus daria ao Filho de Maria?", "o": ["De Davi", "De Salomão", "De Moisés"], "a": 0, "r": "Lucas 1:32"},
-    {"q": "Há quantos meses Isabel estava grávida quando o anjo falou com Maria?", "o": ["Três", "Seis", "Nove"], "a": 1, "r": "Lucas 1:36"},
-    {"q": "O que aconteceu com o bebê de Isabel quando Maria chegou?", "o": ["Ele nasceu na mesma hora", "Ele pulou de alegria na barriga", "Ele ficou quietinho"], "a": 1, "r": "Lucas 1:41, 44"},
-    {"q": "Como é chamado em latim o cântico de Maria?", "o": ["Aleluia", "Hosana", "Magnificat"], "a": 2, "r": "Lucas 1:46-55"},
-    {"q": "Quanto tempo Maria ficou com Isabel?", "o": ["Cerca de três meses", "Uma semana", "Um ano inteiro"], "a": 0, "r": "Lucas 1:56"}
+    {"d": "Domingo", "q": "No verso para decorar, como Maria chama a si mesma?", "o": ["Filha de Davi", "Profetisa de Deus", "Serva do Senhor"], "a": 2, "r": "Lucas 1:38"},
+    {"d": "Segunda", "q": "Qual era o nome do anjo enviado a Maria?", "o": ["Gabriel", "Miguel", "Rafael"], "a": 0, "r": "Lucas 1:26"},
+    {"d": "Segunda", "q": "Em que cidade Maria morava quando o anjo a visitou?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 1, "r": "Lucas 1:26"},
+    {"d": "Segunda", "q": "Que nome o anjo disse que Maria deveria dar ao bebê?", "o": ["Emanuel", "João", "Jesus"], "a": 2, "r": "Lucas 1:31"},
+    {"d": "Terça", "q": "Há quantos meses Isabel estava grávida quando o anjo falou com Maria?", "o": ["Três", "Seis", "Nove"], "a": 1, "r": "Lucas 1:36"},
+    {"d": "Terça", "q": "Depois de falar de Isabel, o que o anjo disse sobre Deus?", "o": ["Para Deus nada é impossível", "Deus ajuda quem se ajuda", "Deus só fala aos sacerdotes"], "a": 0, "r": "Lucas 1:37"},
+    {"d": "Quarta", "q": "O que aconteceu com o bebê de Isabel quando Maria chegou?", "o": ["Ele nasceu na mesma hora", "Ele pulou de alegria na barriga", "Ele ficou quietinho"], "a": 1, "r": "Lucas 1:41, 44"},
+    {"d": "Quinta", "q": "No começo do cântico, o que Maria diz que sua alma faz?", "o": ["Pede socorro", "Engrandece o Senhor", "Tem medo do futuro"], "a": 1, "r": "Lucas 1:46"},
+    {"d": "Quinta", "q": "Como é chamado em latim o cântico de Maria?", "o": ["Aleluia", "Hosana", "Magnificat"], "a": 2, "r": "Lucas 1:46-55"},
+    {"d": "Sexta", "q": "Quanto tempo Maria ficou com Isabel?", "o": ["Cerca de três meses", "Uma semana", "Um ano inteiro"], "a": 0, "r": "Lucas 1:56"}
   ],
   "tf": [
     {"t": "O anjo disse a Maria que Deus estava muito contente com ela.", "a": true, "x": "", "r": "Lucas 1:28, 30"},

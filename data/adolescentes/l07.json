@@ -48,26 +48,7 @@
   },
   "questions": [
     {
-      "q": "Em Apocalipse 12:17, contra quem o dragão sai para guerrear?",
-      "o": [
-        "Contra os anjos do céu",
-        "Contra o restante da descendência da mulher",
-        "Contra os reis da terra"
-      ],
-      "a": 1,
-      "r": "Apocalipse 12:17"
-    },
-    {
-      "q": "Quais são as duas marcas dos descendentes da mulher em Apocalipse 12:17?",
-      "o": [
-        "Obedecem aos mandamentos de Deus e são fiéis ao testemunho de Jesus",
-        "São ricos e têm muita influência no mundo",
-        "Sabem a data exata da volta de Jesus"
-      ],
-      "a": 0,
-      "r": "Apocalipse 12:17"
-    },
-    {
+      "d": "Domingo",
       "q": "Como Paulo descreve os últimos dias em 2 Timóteo 3:1?",
       "o": [
         "Tempos de paz no mundo inteiro",
@@ -78,26 +59,18 @@
       "r": "2 Timóteo 3:1"
     },
     {
-      "q": "Segundo 2 Timóteo 3:5, como seria a religião de muita gente nos últimos dias?",
+      "d": "Domingo",
+      "q": "Segundo 2 Pedro 3:5, como os céus e a terra passaram a existir?",
       "o": [
-        "Não existiria mais nenhuma religião",
-        "Aparência de piedade, mas negando o seu poder",
-        "Fé simples e sincera em todos"
-      ],
-      "a": 1,
-      "r": "2 Timóteo 3:5"
-    },
-    {
-      "q": "O que os zombadores de 2 Pedro 3 perguntam?",
-      "o": [
-        "O que houve com a promessa da vinda Dele?",
-        "Quem criou os céus e a terra?",
-        "Por que existem tantas igrejas?"
+        "Pela palavra de Deus",
+        "Por acaso",
+        "Pela força dos anjos"
       ],
       "a": 0,
-      "r": "2 Pedro 3:3, 4"
+      "r": "2 Pedro 3:5"
     },
     {
+      "d": "Domingo",
       "q": "Segundo 2 Pedro 3:8, para o Senhor um dia é como quanto tempo?",
       "o": [
         "Uma hora",
@@ -108,36 +81,29 @@
       "r": "2 Pedro 3:8"
     },
     {
-      "q": "Segundo 2 Pedro 3:9, por que a volta de Jesus parece demorar?",
+      "d": "Segunda",
+      "q": "Em Apocalipse 12:17, contra quem o dragão sai para guerrear?",
       "o": [
-        "Porque o Senhor é paciente e não quer que ninguém se perca",
-        "Porque a data ainda não foi decidida",
-        "Porque a promessa foi esquecida"
+        "Contra os anjos do céu",
+        "Contra o restante da descendência da mulher",
+        "Contra os reis da terra"
       ],
-      "a": 0,
-      "r": "2 Pedro 3:9"
+      "a": 1,
+      "r": "Apocalipse 12:17"
     },
     {
-      "q": "Com o que Pedro compara a chegada do dia do Senhor?",
+      "d": "Terça",
+      "q": "Segundo a lição, que som a palavra grega para “estrondo” lembra?",
       "o": [
-        "Com um rei anunciado meses antes",
-        "Com um ladrão",
-        "Com uma chuva fraca"
+        "Um trovão distante",
+        "A espada cortando o ar",
+        "O canto dos anjos"
       ],
       "a": 1,
       "r": "2 Pedro 3:10"
     },
     {
-      "q": "O que esperamos, de acordo com a promessa citada em 2 Pedro 3:13?",
-      "o": [
-        "Um mundo consertado pelos governos",
-        "Uma vida sem fim nesta Terra como ela está",
-        "Novos céus e nova terra, onde habita a justiça"
-      ],
-      "a": 2,
-      "r": "2 Pedro 3:13"
-    },
-    {
+      "d": "Quarta",
       "q": "Em 1 Pedro 4:7-10, que três atitudes Pedro pede a quem espera a volta de Jesus?",
       "o": [
         "Fugir, esconder-se e calar",
@@ -146,6 +112,50 @@
       ],
       "a": 1,
       "r": "1 Pedro 4:7-10"
+    },
+    {
+      "d": "Quarta",
+      "q": "Segundo 1 Pedro 4:9, como devemos ser hospitaleiros?",
+      "o": [
+        "Só com os amigos",
+        "Em troca de favores",
+        "Sem reclamar"
+      ],
+      "a": 2,
+      "r": "1 Pedro 4:9"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Mateus 24:43, o que faria o dono da casa se soubesse a hora do ladrão?",
+      "o": [
+        "Ficaria de guarda",
+        "Dormiria tranquilo",
+        "Mudaria de cidade"
+      ],
+      "a": 0,
+      "r": "Mateus 24:43"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, o que protege a mente contra os enganos?",
+      "o": [
+        "Conhecer bem aquilo em que se crê",
+        "Evitar fazer perguntas",
+        "Seguir a maioria"
+      ],
+      "a": 0,
+      "r": "Os Resgatados, cap. 36"
+    },
+    {
+      "d": "Sexta",
+      "q": "Em João 14:1, o que Jesus pede aos discípulos?",
+      "o": [
+        "Que calculem a data da volta",
+        "Que não se perturbe o coração deles",
+        "Que fiquem sempre com medo"
+      ],
+      "a": 1,
+      "r": "João 14:1"
     }
   ],
   "tf": [

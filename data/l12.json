@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Confiança total em Jesus", "how": "Use a quantidade de letras de cada palavra de um banco de palavras para completar dois versos bíblicos que dão ânimo para seguir o plano de Deus.", "answer": "\"Não se turbe o vosso coração; credes em Deus, crede também em Mim\" (João 14:1) e \"No mundo, passais por aflições; mas tende bom ânimo; Eu venci o mundo\" (João 16:33)."},
   "questions": [
-    {"q": "De onde vieram os magos que procuravam Jesus?", "o": ["Do Oriente", "Do Egito", "De Roma"], "a": 0, "r": "Mateus 2:1"},
-    {"q": "Em que cidade os magos perguntaram pelo Rei dos Judeus?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 2, "r": "Mateus 2:1, 2"},
-    {"q": "Como Herodes reagiu à pergunta dos magos?", "o": ["Ficou muito alegre", "Ficou perturbado", "Foi adorar junto com eles"], "a": 1, "r": "Mateus 2:3"},
-    {"q": "Segundo a profecia, onde o Cristo deveria nascer?", "o": ["Em Belém da Judeia", "Em Jerusalém", "Em Nazaré"], "a": 0, "r": "Mateus 2:5, 6"},
-    {"q": "Quem Herodes reuniu para descobrir onde o Cristo nasceria?", "o": ["Os soldados romanos", "Os principais sacerdotes e escribas", "Os pastores de Belém"], "a": 1, "r": "Mateus 2:4"},
-    {"q": "O que Herodes pediu aos magos?", "o": ["Que ficassem morando em Belém", "Que trouxessem presentes para ele", "Que voltassem para avisá-lo onde estava o menino"], "a": 2, "r": "Mateus 2:8"},
-    {"q": "Quais presentes os magos deram a Jesus?", "o": ["Ouro, incenso e mirra", "Prata, perfume e pão", "Ouro, linho e azeite"], "a": 0, "r": "Mateus 2:11"},
-    {"q": "Como Deus avisou os magos para não voltarem a Herodes?", "o": ["Por um anjo no palácio", "Em sonho", "Fazendo a estrela sumir"], "a": 1, "r": "Mateus 2:12"},
-    {"q": "Para onde José levou Maria e Jesus para fugir de Herodes?", "o": ["Babilônia", "Damasco", "Egito"], "a": 2, "r": "Mateus 2:13, 14"},
-    {"q": "Onde a estrela parou?", "o": ["Sobre o templo de Jerusalém", "Sobre o lugar onde estava o menino", "Sobre o palácio de Herodes"], "a": 1, "r": "Mateus 2:9"}
+    {"d": "Domingo", "q": "No verso para decorar, Deus diz que vocês serão como o quê?", "o": ["Uma árvore no deserto", "Um rio que secou", "Um jardim bem regado"], "a": 2, "r": "Isaías 58:11"},
+    {"d": "Segunda", "q": "De onde vieram os magos que procuravam Jesus?", "o": ["Do Oriente", "Do Egito", "De Roma"], "a": 0, "r": "Mateus 2:1"},
+    {"d": "Segunda", "q": "Em que cidade os magos perguntaram pelo Rei dos Judeus?", "o": ["Belém", "Nazaré", "Jerusalém"], "a": 2, "r": "Mateus 2:1, 2"},
+    {"d": "Terça", "q": "Quem Herodes reuniu para descobrir onde o Cristo nasceria?", "o": ["Os soldados romanos", "Os principais sacerdotes e escribas", "Os pastores de Belém"], "a": 1, "r": "Mateus 2:4"},
+    {"d": "Terça", "q": "Segundo a profecia, onde o Cristo deveria nascer?", "o": ["Em Belém da Judeia", "Em Jerusalém", "Em Nazaré"], "a": 0, "r": "Mateus 2:5, 6"},
+    {"d": "Quarta", "q": "Onde a estrela parou?", "o": ["Sobre o templo de Jerusalém", "Sobre o lugar onde estava o menino", "Sobre o palácio de Herodes"], "a": 1, "r": "Mateus 2:9"},
+    {"d": "Quarta", "q": "Quais presentes os magos deram a Jesus?", "o": ["Ouro, incenso e mirra", "Prata, perfume e pão", "Ouro, linho e azeite"], "a": 0, "r": "Mateus 2:11"},
+    {"d": "Quarta", "q": "Como Deus avisou os magos para não voltarem a Herodes?", "o": ["Por um anjo no palácio", "Em sonho", "Fazendo a estrela sumir"], "a": 1, "r": "Mateus 2:12"},
+    {"d": "Quinta", "q": "Para onde José levou Maria e Jesus para fugir de Herodes?", "o": ["Babilônia", "Damasco", "Egito"], "a": 2, "r": "Mateus 2:13, 14"},
+    {"d": "Sexta", "q": "Segundo Números 24:17, de quem procederia uma estrela?", "o": ["De Moisés", "De Jacó", "Do Egito"], "a": 1, "r": "Números 24:17"}
   ],
   "tf": [
     {"t": "Os magos viram a estrela no Oriente.", "a": true, "x": "", "r": "Mateus 2:2"},

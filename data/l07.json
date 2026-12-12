@@ -19,16 +19,16 @@
   ],
   "weekly": {"title": "Deus é amor", "how": "Decifre a frase enigmática, formada por letras e figuras, para descobrir um verso que mostra uma das qualidades do amor de Deus.", "answer": "O amor é paciente, o amor é bondoso (1 Coríntios 13:4)"},
   "questions": [
-    {"q": "Em que cidade Timóteo estava quando recebeu a carta de Paulo?", "o": ["Éfeso", "Damasco", "Jerusalém"], "a": 0, "r": "1 Timóteo 1:3"},
-    {"q": "De onde Paulo escreveu a carta, segundo a história?", "o": ["Roma", "Macedônia", "Antioquia"], "a": 1, "r": "1 Timóteo 1:3"},
-    {"q": "Quem é o primo de Timóteo que conversa com ele na história?", "o": ["Barnabé", "Silas", "Demétrio"], "a": 2, "r": "Lição 7"},
-    {"q": "Como Paulo se descreve antes de conhecer Jesus?", "o": ["Blasfemo, perseguidor e violento", "Pescador, tímido e pobre", "Cobrador de impostos e mentiroso"], "a": 0, "r": "1 Timóteo 1:13"},
-    {"q": "Por que Paulo diz que recebeu misericórdia?", "o": ["Porque fazia muitas ofertas", "Porque agia por ignorância e incredulidade", "Porque nunca tinha pecado"], "a": 1, "r": "1 Timóteo 1:13"},
-    {"q": "Para onde Paulo estava indo quando Jesus falou com ele?", "o": ["Belém", "Nazaré", "Damasco"], "a": 2, "r": "Atos 9:3"},
-    {"q": "Quem foi o primeiro cristão a falar com Paulo depois da experiência no caminho?", "o": ["Ananias", "Pedro", "Timóteo"], "a": 0, "r": "Atos 9:17"},
-    {"q": "Quais três coisas Paulo diz que transbordaram em sua vida?", "o": ["Ouro, prata e fama", "Graça, fé e amor", "Medo, culpa e tristeza"], "a": 1, "r": "1 Timóteo 1:14"},
-    {"q": "Segundo Paulo, para que Cristo Jesus veio ao mundo?", "o": ["Para formar um exército", "Para julgar os gentios", "Para salvar os pecadores"], "a": 2, "r": "1 Timóteo 1:15"},
-    {"q": "O que Jesus quis mostrar ao ter misericórdia do \"pior dos pecadores\"?", "o": ["Quanto Ele é paciente", "Que Paulo era melhor que os outros", "Que o pecado não importa"], "a": 0, "r": "1 Timóteo 1:16"}
+    {"d": "Domingo", "q": "Em que cidade Timóteo estava quando recebeu a carta de Paulo?", "o": ["Éfeso", "Damasco", "Jerusalém"], "a": 0, "r": "1 Timóteo 1:3"},
+    {"d": "Domingo", "q": "Quem é o primo de Timóteo que conversa com ele na história?", "o": ["Barnabé", "Silas", "Demétrio"], "a": 2, "r": "Lição 7"},
+    {"d": "Domingo", "q": "Para onde Paulo estava indo quando Jesus falou com ele?", "o": ["Belém", "Nazaré", "Damasco"], "a": 2, "r": "Atos 9:3"},
+    {"d": "Segunda", "q": "Em 1 Timóteo 1:12, como Paulo diz que Cristo o considerou?", "o": ["Sem pecado", "Fiel", "Rico e famoso"], "a": 1, "r": "1 Timóteo 1:12"},
+    {"d": "Terça", "q": "Como Paulo se descreve antes de conhecer Jesus?", "o": ["Blasfemo, perseguidor e violento", "Pescador, tímido e pobre", "Cobrador de impostos e mentiroso"], "a": 0, "r": "1 Timóteo 1:13"},
+    {"d": "Terça", "q": "Por que Paulo diz que recebeu misericórdia?", "o": ["Porque fazia muitas ofertas", "Porque agia por ignorância e incredulidade", "Porque nunca tinha pecado"], "a": 1, "r": "1 Timóteo 1:13"},
+    {"d": "Quarta", "q": "Quais três coisas Paulo diz que transbordaram em sua vida?", "o": ["Ouro, prata e fama", "Graça, fé e amor", "Medo, culpa e tristeza"], "a": 1, "r": "1 Timóteo 1:14"},
+    {"d": "Quarta", "q": "Segundo Paulo, para que Cristo Jesus veio ao mundo?", "o": ["Para formar um exército", "Para julgar os gentios", "Para salvar os pecadores"], "a": 2, "r": "1 Timóteo 1:15"},
+    {"d": "Quinta", "q": "O que Jesus quis mostrar ao ter misericórdia do \"pior dos pecadores\"?", "o": ["Quanto Ele é paciente", "Que Paulo era melhor que os outros", "Que o pecado não importa"], "a": 0, "r": "1 Timóteo 1:16"},
+    {"d": "Sexta", "q": "Quem foi o primeiro cristão a falar com Paulo depois da experiência no caminho?", "o": ["Ananias", "Pedro", "Timóteo"], "a": 0, "r": "Atos 9:17"}
   ],
   "tf": [
     {"t": "Timóteo estava em Éfeso ensinando os novos cristãos.", "a": true, "x": "", "r": "1 Timóteo 1:3"},

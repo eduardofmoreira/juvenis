@@ -48,36 +48,7 @@
   },
   "questions": [
     {
-      "q": "Segundo Daniel 12:1, quem se levantará para proteger o povo de Deus?",
-      "o": [
-        "O profeta Elias",
-        "Miguel, o grande príncipe",
-        "O rei da Babilônia"
-      ],
-      "a": 1,
-      "r": "Daniel 12:1"
-    },
-    {
-      "q": "O que Daniel 12:1 promete a quem tem o nome escrito no livro?",
-      "o": [
-        "Será liberto",
-        "Nunca passará por dificuldades",
-        "Governará as nações"
-      ],
-      "a": 0,
-      "r": "Daniel 12:1"
-    },
-    {
-      "q": "Até quando durou a luta de Jacó?",
-      "o": [
-        "Até o meio-dia",
-        "Até a meia-noite",
-        "Até o amanhecer"
-      ],
-      "a": 2,
-      "r": "Gênesis 32:24"
-    },
-    {
+      "d": "Domingo",
       "q": "O que Jacó respondeu quando o Anjo pediu para ir embora?",
       "o": [
         "\"Pode ir, já estou cansado\"",
@@ -88,16 +59,7 @@
       "r": "Gênesis 32:26"
     },
     {
-      "q": "Que novo nome Jacó recebeu depois da luta?",
-      "o": [
-        "Israel",
-        "Abraão",
-        "Peniel"
-      ],
-      "a": 0,
-      "r": "Gênesis 32:28"
-    },
-    {
+      "d": "Domingo",
       "q": "Por que Jacó deu ao lugar o nome de Peniel?",
       "o": [
         "Porque ali venceu o exército de Esaú",
@@ -108,6 +70,7 @@
       "r": "Gênesis 32:30"
     },
     {
+      "d": "Domingo",
       "q": "No Salmo 91:2, o que o salmista diz que Deus é para ele?",
       "o": [
         "Juiz distante",
@@ -118,16 +81,62 @@
       "r": "Salmo 91:2"
     },
     {
-      "q": "O que Apocalipse 22:11 mostra sobre o fim do tempo da graça?",
+      "d": "Segunda",
+      "q": "Como Daniel 12:1 descreve o tempo de angústia?",
       "o": [
-        "Cada pessoa fica com a escolha que já fez",
-        "Deus sorteia quem será salvo",
-        "Todos mudam de lado na última hora"
+        "Como nunca houve desde o início das nações",
+        "Como uma crise rápida e leve",
+        "Como igual a todas as outras"
       ],
       "a": 0,
-      "r": "Apocalipse 22:11"
+      "r": "Daniel 12:1"
     },
     {
+      "d": "Terça",
+      "q": "Segundo o Making of, que imperador exigia ser adorado no tempo de João?",
+      "o": [
+        "Domiciano",
+        "Nero",
+        "Augusto"
+      ],
+      "a": 0,
+      "r": "Lição 10 (Making of)"
+    },
+    {
+      "d": "Quarta",
+      "q": "Na parábola de Mateus 25, o que faltou às moças insensatas?",
+      "o": [
+        "Vestidos de festa",
+        "Convites",
+        "Óleo para as lâmpadas"
+      ],
+      "a": 2,
+      "r": "Mateus 25:3, 8"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Hebreus 13:6, como o cristão chama o Senhor?",
+      "o": [
+        "Meu ajudador",
+        "Meu juiz distante",
+        "Meu vigia severo"
+      ],
+      "a": 0,
+      "r": "Hebreus 13:6"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, o que Deus prometeu aos Seus fiéis seguidores?",
+      "o": [
+        "Que nunca terão dificuldades",
+        "Que resistirão até o fim",
+        "Que serão famosos"
+      ],
+      "a": 1,
+      "r": "Lição 10; Os Resgatados, cap. 39"
+    },
+    {
+      "d": "Sexta",
       "q": "Segundo a lição, qual é o melhor momento para ficar em paz com Deus?",
       "o": [
         "Só quando a perseguição começar",
@@ -138,6 +147,7 @@
       "r": "Lição 10"
     },
     {
+      "d": "Sexta",
       "q": "Em Apocalipse 22:12, o que Jesus diz que traz consigo quando vier?",
       "o": [
         "Um novo livro de leis",

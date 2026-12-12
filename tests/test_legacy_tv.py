@@ -35,13 +35,13 @@ async def main():
         check(await pg.evaluate(INLINE+'.length===0'),'cores no style pintadas no início')
         await pg.evaluate('openLesson(5,"apres");t(5).slide=0;render()'); await pg.wait_for_timeout(50); await pg.screenshot(path='tests/out/leg_cover.png')
         left=await pg.evaluate(INLINE); check(not left,f'cores no style pintadas na capa {left}')
-        await pg.evaluate('t(5).slide=2;render()'); await pg.click('text=Sortear juvenil'); await pg.wait_for_timeout(1300); await pg.keyboard.press('1')
+        await pg.evaluate('t(5).slide=deck(byN(5)).findIndex(s=>s.k==="q")+1;render()'); await pg.click('text=Sortear juvenil'); await pg.wait_for_timeout(1300); await pg.keyboard.press('1')
         print('q',await pg.evaluate(OVER)); await pg.screenshot(path='tests/out/leg_q.png')
-        await pg.evaluate('t(5).slide=14;render()'); await pg.evaluate('revealW()'); await pg.screenshot(path='tests/out/leg_word.png')
+        await pg.evaluate('t(5).slide=deck(byN(5)).findIndex(s=>s.k==="w")+2;render()'); await pg.evaluate('revealW()'); await pg.screenshot(path='tests/out/leg_word.png')
         worst=[]
         for n in range(1,14):
             await pg.evaluate(f'openLesson({n},"apres")')
-            for i in range(25):
+            for i in range(32):
                 r=await pg.evaluate('(()=>{const e=document.querySelector(".slide");return e.scrollHeight>e.clientHeight+2?e.scrollHeight-e.clientHeight:0})()')
                 if r: worst.append((n,i,r))
                 await pg.evaluate('slideGo(1)')

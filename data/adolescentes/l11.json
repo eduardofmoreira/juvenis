@@ -48,16 +48,7 @@
   },
   "questions": [
     {
-      "q": "Como Daniel 12:2 descreve os mortos?",
-      "o": [
-        "Dormem no pó da terra",
-        "Vigiam do céu os vivos",
-        "Vagam pela terra sem descanso"
-      ],
-      "a": 0,
-      "r": "Daniel 12:2"
-    },
-    {
+      "d": "Domingo",
       "q": "Segundo Apocalipse 1:7, como Jesus vem?",
       "o": [
         "Em segredo, numa casa",
@@ -68,6 +59,7 @@
       "r": "Apocalipse 1:7"
     },
     {
+      "d": "Domingo",
       "q": "Em Apocalipse 7:14, em que a grande multidão lavou as suas vestes?",
       "o": [
         "Nas águas do rio Jordão",
@@ -78,26 +70,7 @@
       "r": "Apocalipse 7:14"
     },
     {
-      "q": "Segundo Apocalipse 7:17, quem será o Pastor da grande multidão?",
-      "o": [
-        "O apóstolo João",
-        "O Cordeiro",
-        "Um dos anciãos"
-      ],
-      "a": 1,
-      "r": "Apocalipse 7:17"
-    },
-    {
-      "q": "Que sons acompanham a descida do Senhor em 1 Tessalonicenses 4:16?",
-      "o": [
-        "A voz do arcanjo e a trombeta de Deus",
-        "Harpas e flautas",
-        "Silêncio completo"
-      ],
-      "a": 0,
-      "r": "1 Tessalonicenses 4:16"
-    },
-    {
+      "d": "Domingo",
       "q": "Segundo 1 Tessalonicenses 4:17, onde acontece o encontro com o Senhor?",
       "o": [
         "No templo de Jerusalém",
@@ -108,6 +81,7 @@
       "r": "1 Tessalonicenses 4:17"
     },
     {
+      "d": "Domingo",
       "q": "O que Jesus pede aos discípulos em João 14:1?",
       "o": [
         "Que o coração deles não se perturbe",
@@ -118,26 +92,62 @@
       "r": "João 14:1"
     },
     {
-      "q": "Segundo João 14:3, para que Jesus vai voltar?",
+      "d": "Segunda",
+      "q": "Segundo Daniel 12:1, quem do povo de Deus será liberto?",
       "o": [
-        "Para morar de novo em Nazaré",
-        "Para escolher outros doze discípulos",
-        "Para levar os Seus para onde Ele estiver"
+        "Quem tem o nome escrito no livro",
+        "Só quem mora em Jerusalém",
+        "Só os sacerdotes"
       ],
-      "a": 2,
-      "r": "João 14:3"
+      "a": 0,
+      "r": "Daniel 12:1"
     },
     {
-      "q": "Na história do equilibrista Blondin, o que ninguém da multidão teve coragem de fazer?",
+      "d": "Terça",
+      "q": "No Making of, a morte de quem confia em Deus é como o quê?",
       "o": [
-        "Aplaudir a apresentação",
-        "Entrar no carrinho de mão",
-        "Atravessar a ponte ao lado"
+        "Uma viagem a outro mundo",
+        "Um descanso até Jesus voltar",
+        "Um castigo sem fim"
       ],
       "a": 1,
-      "r": "Lição 11"
+      "r": "Lição 11 (Making of); Daniel 12:2"
     },
     {
+      "d": "Quarta",
+      "q": "Em Mateus 6:34, com o que Jesus diz para não se preocupar?",
+      "o": [
+        "Com a oração",
+        "Com o próximo",
+        "Com o amanhã"
+      ],
+      "a": 2,
+      "r": "Mateus 6:34"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em Mateus 25:40, o bem feito aos menores irmãos é feito a quem?",
+      "o": [
+        "Ao próprio Rei",
+        "Só a quem pediu ajuda",
+        "A ninguém"
+      ],
+      "a": 0,
+      "r": "Mateus 25:40"
+    },
+    {
+      "d": "Quinta",
+      "q": "Segundo a lição, em que devemos pensar diante do tempo do fim?",
+      "o": [
+        "Só nas dificuldades",
+        "No poder de Deus para nos livrar",
+        "Na força dos governos"
+      ],
+      "a": 1,
+      "r": "Lição 11; Os Resgatados, cap. 40"
+    },
+    {
+      "d": "Sexta",
       "q": "Segundo a lição, do que Jesus nos libertará quando voltar?",
       "o": [
         "Apenas das provas da escola",

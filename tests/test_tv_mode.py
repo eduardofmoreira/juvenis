@@ -20,10 +20,10 @@ async def main():
             worst=[]
             for n in range(1,14):
                 await pg.evaluate(f'openLesson({n},"apres")')
-                for i in range(25):
+                for i in range(32):
                     r=await pg.evaluate('(()=>{const e=document.querySelector(".slide");return e.scrollHeight>e.clientHeight+2?e.scrollHeight-e.clientHeight:0})()')
                     if r: worst.append((n,i,r))
-                    if i in (1,): 
+                    if await pg.evaluate('deck(byN(V.n))[t(V.n).slide].k=="q"&&t(V.n).ans[t(V.n).slide]===undefined&&!Object.keys(t(V.n).ans).length'):
                         await pg.evaluate('answer(0)')
                         r=await pg.evaluate('(()=>{const e=document.querySelector(".slide");return e.scrollHeight>e.clientHeight+2?e.scrollHeight-e.clientHeight:0})()')
                         if r: worst.append((n,i,'ans',r))
@@ -31,9 +31,9 @@ async def main():
             print(W,'slide overflow:',worst[:12],len(worst))
             await pg.evaluate('openLesson(8,"apres");t(8).slide=0;render()')
             if W==1920: await pg.screenshot(path='tests/out/tv_cover8.png')
-            await pg.evaluate('t(8).slide=3;render()'); await pg.click('text=Sortear juvenil'); await pg.wait_for_timeout(1300); await pg.evaluate('answer(1)')
+            await pg.evaluate('t(8).slide=deck(byN(8)).findIndex(s=>s.k==="q")+2;render()'); await pg.click('text=Sortear juvenil'); await pg.wait_for_timeout(1300); await pg.evaluate('answer(1)')
             await pg.screenshot(path=f'tests/out/tv_q_{tag}.png')
-            await pg.evaluate('t(8).slide=13;render()'); await pg.evaluate('revealW()')
+            await pg.evaluate('t(8).slide=deck(byN(8)).findIndex(s=>s.k==="w")+1;render()'); await pg.evaluate('revealW()')
             if W==1920: await pg.screenshot(path='tests/out/tv_word.png')
             await pg.evaluate('openLesson(4,"verso")'); await pg.click('text=Esconder palavras')
             if W==1920: await pg.screenshot(path='tests/out/tv_verse.png')

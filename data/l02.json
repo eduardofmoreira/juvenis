@@ -48,6 +48,18 @@
   },
   "questions": [
     {
+      "d": "Domingo",
+      "q": "No verso, Paulo pede que o povo se converta de quê ao Deus vivo?",
+      "o": [
+        "Do medo dos romanos",
+        "Destas coisas vãs",
+        "Da lei de Moisés"
+      ],
+      "a": 1,
+      "r": "Atos 14:15"
+    },
+    {
+      "d": "Segunda",
       "q": "Qual era o problema do homem que Paulo viu em Listra?",
       "o": [
         "Era cego de nascença",
@@ -58,6 +70,7 @@
       "r": "Atos 14:8"
     },
     {
+      "d": "Segunda",
       "q": "O que Paulo percebeu ao olhar para aquele homem?",
       "o": [
         "Que ele tinha fé para ser curado",
@@ -68,16 +81,7 @@
       "r": "Atos 14:9"
     },
     {
-      "q": "O que Paulo disse ao homem?",
-      "o": [
-        "Vá se lavar no rio",
-        "Levante-se e fique de pé",
-        "Vá ao templo e ore"
-      ],
-      "a": 1,
-      "r": "Atos 14:10"
-    },
-    {
+      "d": "Terça",
       "q": "Em que língua a multidão gritou que os deuses tinham descido?",
       "o": [
         "Hebraico",
@@ -88,6 +92,7 @@
       "r": "Atos 14:11"
     },
     {
+      "d": "Terça",
       "q": "Quem o povo chamou de Zeus?",
       "o": [
         "Paulo",
@@ -98,6 +103,7 @@
       "r": "Atos 14:12"
     },
     {
+      "d": "Terça",
       "q": "Por que chamaram Paulo de Hermes?",
       "o": [
         "Porque era ele quem mais falava",
@@ -108,6 +114,7 @@
       "r": "Atos 14:12"
     },
     {
+      "d": "Quarta",
       "q": "O que o sacerdote de Zeus levou até os apóstolos?",
       "o": [
         "Pães e vinho",
@@ -118,6 +125,7 @@
       "r": "Atos 14:13"
     },
     {
+      "d": "Quarta",
       "q": "Como Paulo e Barnabé reagiram ao perceber o que ia acontecer?",
       "o": [
         "Aceitaram as ofertas",
@@ -128,16 +136,7 @@
       "r": "Atos 14:14"
     },
     {
-      "q": "Que sinais da bondade de Deus Paulo lembrou ao povo?",
-      "o": [
-        "Chuva e boas colheitas",
-        "Moedas e joias",
-        "Vitórias em guerras"
-      ],
-      "a": 0,
-      "r": "Atos 14:17"
-    },
-    {
+      "d": "Quinta",
       "q": "Eles conseguiram impedir o sacrifício?",
       "o": [
         "Não, o sacrifício foi feito",
@@ -146,6 +145,17 @@
       ],
       "a": 1,
       "r": "Atos 14:18"
+    },
+    {
+      "d": "Sexta",
+      "q": "Que sinais da bondade de Deus Paulo lembrou ao povo?",
+      "o": [
+        "Chuva e boas colheitas",
+        "Moedas e joias",
+        "Vitórias em guerras"
+      ],
+      "a": 0,
+      "r": "Atos 14:17"
     }
   ],
   "tf": [

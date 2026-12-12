@@ -48,66 +48,29 @@
   },
   "questions": [
     {
-      "q": "Segundo 2 Tessalonicenses 2:3, o que viria antes do dia do Senhor?",
+      "d": "Domingo",
+      "q": "Segundo Apocalipse 13:2, como eram os pés da primeira besta?",
       "o": [
-        "Um tempo de paz mundial",
-        "A apostasia",
-        "A reconstrução do templo"
-      ],
-      "a": 1,
-      "r": "2 Tessalonicenses 2:3"
-    },
-    {
-      "q": "Segundo 2 Tessalonicenses 2:4, onde esse poder chega a se assentar?",
-      "o": [
-        "No santuário de Deus",
-        "No trono de Davi",
-        "No palácio de César"
+        "Como os de urso",
+        "Como os de águia",
+        "Como os de boi"
       ],
       "a": 0,
-      "r": "2 Tessalonicenses 2:4"
-    },
-    {
-      "q": "Com que aviso Paulo começa 2 Tessalonicenses 2:3?",
-      "o": [
-        "“Não tenham medo de ninguém”",
-        "“Não falem disso a ninguém”",
-        "“Não deixem que ninguém os engane”"
-      ],
-      "a": 2,
-      "r": "2 Tessalonicenses 2:3"
-    },
-    {
-      "q": "Em Apocalipse 13:1, de onde sai a primeira besta?",
-      "o": [
-        "Do mar",
-        "Do deserto",
-        "Do céu"
-      ],
-      "a": 0,
-      "r": "Apocalipse 13:1"
-    },
-    {
-      "q": "Quem dá à primeira besta o seu poder, o seu trono e grande autoridade?",
-      "o": [
-        "Os reis da terra",
-        "O dragão",
-        "A segunda besta"
-      ],
-      "a": 1,
       "r": "Apocalipse 13:2"
     },
     {
-      "q": "De onde sai a segunda besta de Apocalipse 13?",
+      "d": "Domingo",
+      "q": "Segundo Apocalipse 13:5, que palavras saíam da boca da besta?",
       "o": [
-        "Do mar",
-        "Do abismo",
-        "Da terra"
+        "Palavras de consolo",
+        "Palavras de bênção",
+        "Palavras arrogantes e blasfemas"
       ],
       "a": 2,
-      "r": "Apocalipse 13:11"
+      "r": "Apocalipse 13:5"
     },
     {
+      "d": "Domingo",
       "q": "A segunda besta tinha dois chifres como cordeiro, mas falava como quem?",
       "o": [
         "Como leão",
@@ -118,6 +81,18 @@
       "r": "Apocalipse 13:11"
     },
     {
+      "d": "Segunda",
+      "q": "Com que aviso Paulo começa 2 Tessalonicenses 2:3?",
+      "o": [
+        "“Não tenham medo de ninguém”",
+        "“Não falem disso a ninguém”",
+        "“Não deixem que ninguém os engane”"
+      ],
+      "a": 2,
+      "r": "2 Tessalonicenses 2:3"
+    },
+    {
+      "d": "Terça",
       "q": "Segundo a lição, além de “contra Cristo”, o que a palavra “anticristo” quer dizer?",
       "o": [
         "No lugar de Cristo",
@@ -128,6 +103,29 @@
       "r": "1 João 2:18, 22"
     },
     {
+      "d": "Terça",
+      "q": "Segundo a lição, em que livros aparece a palavra “anticristo”?",
+      "o": [
+        "Só no Apocalipse",
+        "Nas cartas de João",
+        "Nos livros de Moisés"
+      ],
+      "a": 1,
+      "r": "1 João 2:18; 2 João 7"
+    },
+    {
+      "d": "Quarta",
+      "q": "Em 1 João 2:18, como João chama o tempo em que vivia?",
+      "o": [
+        "A última hora",
+        "O primeiro dia",
+        "O tempo de paz"
+      ],
+      "a": 0,
+      "r": "1 João 2:18"
+    },
+    {
+      "d": "Quarta",
       "q": "Segundo 1 João 2:22, quem é o anticristo?",
       "o": [
         "Quem nunca ouviu falar de Jesus",
@@ -138,14 +136,26 @@
       "r": "1 João 2:22"
     },
     {
-      "q": "Segundo a lição, a profecia sobre o anticristo fala principalmente de quê?",
+      "d": "Quinta",
+      "q": "Segundo a lição, Apocalipse 13 descreve um poder que une o quê?",
       "o": [
-        "Das pessoas sinceras de outras igrejas",
-        "De um sistema político-religioso que menospreza Jesus",
-        "De um personagem de filmes e séries"
+        "Ciência e arte",
+        "Religião e Estado",
+        "Esporte e música"
       ],
       "a": 1,
       "r": "Apocalipse 13"
+    },
+    {
+      "d": "Sexta",
+      "q": "Segundo a lição, qual é a pergunta pessoal no fim do estudo?",
+      "o": [
+        "Quem controla a minha vida: eu ou Jesus?",
+        "Qual é a data do fim do mundo?",
+        "Quantas bestas existem?"
+      ],
+      "a": 0,
+      "r": "Gálatas 2:20"
     }
   ],
   "tf": [
