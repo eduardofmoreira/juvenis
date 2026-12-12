@@ -9,13 +9,13 @@
   "msg": "Adoramos a Deus quando seguimos Sua orientação.",
   "summary": "Sábios do Oriente viram uma estrela diferente e, estudando as profecias e guiados por sonhos, decidiram partir com presentes para encontrar o Rei prometido. Em Jerusalém, a pergunta deles deixou Herodes preocupado, e ele descobriu pelos estudiosos que o Messias nasceria em Belém. Seguindo a estrela, os sábios encontraram Jesus numa casa simples, O adoraram e entregaram ouro, incenso e mirra. Deus os avisou em sonho para não voltar a Herodes e também avisou José, que fugiu com Maria e Jesus para o Egito.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade da semana \"Confiança total em Jesus\". Estude O Libertador, p. 31-35. Reavivados: Salmo 134."},
-    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Desenhe, pinte ou modele a estrela que guiou os sábios. Agradeça a Deus por guiar você. Salmo 135."},
-    {"d": "Segunda", "t": "Leia Mateus 2:1-3. Por que Herodes ficou tão perturbado com o novo rei? Peça para perceber os sinais de Deus na natureza. Salmo 136."},
-    {"d": "Terça", "t": "Leia Mateus 2:4-6. Se os sacerdotes sabiam onde o Messias nasceria, por que não foram procurá-Lo? Peça coragem para seguir a Deus. Salmo 137."},
-    {"d": "Quarta", "t": "Leia Mateus 2:7-12. Pesquise para que serviam ouro, incenso e mirra. Qual é o seu \"presente\" para Jesus? Anote no diário. Salmo 138."},
-    {"d": "Quinta", "t": "Leia Mateus 2:13-15. Se tivesse só duas horas para mudar de país, o que levaria? Ore para estar pronto a seguir Deus. Salmo 139."},
-    {"d": "Sexta", "t": "Cante hinos de Natal, terminando com \"Estrela de Luz\" (HA 85). Leia Mateus 2:1-15, Isaías 9:6, 7, Miqueias 5:2 e Números 24:17. Salmo 140."}
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Confiança total em Jesus\". Estude O Libertador, p. 31-35.", "rv": "Salmo 134"},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Desenhe, pinte ou modele a estrela que guiou os sábios. Agradeça a Deus por guiar você.", "rv": "Salmo 135"},
+    {"d": "Segunda", "t": "Leia Mateus 2:1-3. Por que Herodes ficou tão perturbado com o novo rei? Peça para perceber os sinais de Deus na natureza.", "rv": "Salmo 136"},
+    {"d": "Terça", "t": "Leia Mateus 2:4-6. Se os sacerdotes sabiam onde o Messias nasceria, por que não foram procurá-Lo? Peça coragem para seguir a Deus.", "rv": "Salmo 137"},
+    {"d": "Quarta", "t": "Leia Mateus 2:7-12. Pesquise para que serviam ouro, incenso e mirra. Qual é o seu \"presente\" para Jesus? Anote no diário.", "rv": "Salmo 138"},
+    {"d": "Quinta", "t": "Leia Mateus 2:13-15. Se tivesse só duas horas para mudar de país, o que levaria? Ore para estar pronto a seguir Deus.", "rv": "Salmo 139"},
+    {"d": "Sexta", "t": "Cante hinos de Natal, terminando com \"Estrela de Luz\" (HA 85). Leia Mateus 2:1-15, Isaías 9:6, 7, Miqueias 5:2 e Números 24:17.", "rv": "Salmo 140"}
   ],
   "weekly": {"title": "Confiança total em Jesus", "how": "Use a quantidade de letras de cada palavra de um banco de palavras para completar dois versos bíblicos que dão ânimo para seguir o plano de Deus.", "answer": "\"Não se turbe o vosso coração; credes em Deus, crede também em Mim\" (João 14:1) e \"No mundo, passais por aflições; mas tende bom ânimo; Eu venci o mundo\" (João 16:33)."},
   "questions": [

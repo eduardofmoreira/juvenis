@@ -9,13 +9,13 @@
   "msg": "Servimos ao próximo quando lhe contamos o que Jesus significa para nós.",
   "summary": "Em Jerusalém, Paulo contou a Tiago e aos irmãos tudo o que Deus vinha fazendo entre os gentios. Pouco depois, no templo, alguns judeus o acusaram falsamente, e uma multidão furiosa o arrastou para fora para matá-lo, até que soldados romanos chegaram e o prenderam. Com permissão do comandante, Paulo falou ao povo na língua deles e contou como encontrou Jesus no caminho de Damasco, mas, ao mencionar sua missão aos gentios, a multidão se revoltou de novo. Quando iam açoitá-lo, Paulo revelou que era cidadão romano de nascimento e escapou do castigo, continuando firme como testemunha de Jesus.",
   "days": [
-    {"d": "Sábado", "t": "Comece a atividade da semana \"Ainda há tempo\" e estude Os Embaixadores, p. 186-194."},
-    {"d": "Domingo", "t": "Leia a história e escreva no seu Diário de Estudo a prisão de Paulo como se fosse um repórter. Decore o verso e peça coragem para testemunhar."},
-    {"d": "Segunda", "t": "Leia Atos 21:37-40. Por que Paulo pediu permissão para falar e usou grego com o comandante e aramaico com o povo? Descubra \"Louve a Deus\" em outros idiomas."},
-    {"d": "Terça", "t": "Leia Atos 22:1-5 e Filipenses 3:20. Crie um passaporte da sua cidadania celestial e ore pelo seu país e pelos governantes."},
-    {"d": "Quarta", "t": "Leia Atos 22:6-12. Escreva seu testemunho: onde nasceu, sua escola, sua igreja, como aceitou Jesus e o que Ele significa para você."},
-    {"d": "Quinta", "t": "Leia Atos 22:13-22. O que deixou a multidão tão furiosa? Como Paulo servia a Deus ali? Ore por coragem diante da reação dos outros."},
-    {"d": "Sexta", "t": "Com a família, compare Atos 9:1-18 e 22:1-10 e leia 1 Coríntios 9:19-23. Compartilhem seus testemunhos e agradeçam a Deus."}
+    {"d": "Sábado", "t": "Comece a atividade da semana \"Ainda há tempo\" e estude Os Embaixadores, p. 186-194.", "rv": "Salmo 78"},
+    {"d": "Domingo", "t": "Leia a história e escreva no seu Diário de Estudo a prisão de Paulo como se fosse um repórter. Decore o verso e peça coragem para testemunhar.", "rv": "Salmo 79"},
+    {"d": "Segunda", "t": "Leia Atos 21:37-40. Por que Paulo pediu permissão para falar e usou grego com o comandante e aramaico com o povo? Descubra \"Louve a Deus\" em outros idiomas.", "rv": "Salmo 80"},
+    {"d": "Terça", "t": "Leia Atos 22:1-5 e Filipenses 3:20. Crie um passaporte da sua cidadania celestial e ore pelo seu país e pelos governantes.", "rv": "Salmo 81"},
+    {"d": "Quarta", "t": "Leia Atos 22:6-12. Escreva seu testemunho: onde nasceu, sua escola, sua igreja, como aceitou Jesus e o que Ele significa para você.", "rv": "Salmo 82"},
+    {"d": "Quinta", "t": "Leia Atos 22:13-22. O que deixou a multidão tão furiosa? Como Paulo servia a Deus ali? Ore por coragem diante da reação dos outros.", "rv": "Salmo 83"},
+    {"d": "Sexta", "t": "Com a família, compare Atos 9:1-18 e 22:1-10 e leia 1 Coríntios 9:19-23. Compartilhem seus testemunhos e agradeçam a Deus.", "rv": "Salmo 84"}
   ],
   "weekly": {"title": "Ainda há tempo", "how": "Num relógio com palavras no lugar das horas, comece em \"Fale\" e some (sentido horário) ou subtraia (anti-horário) as horas indicadas para encontrar cada palavra seguinte e formar uma frase.", "answer": "Fale sobre Jesus aos outros enquanto há tempo."},
   "questions": [

@@ -77,6 +77,8 @@ def validar(arquivo):
     d = l.get('days')
     if not (isinstance(d, list) and [x.get('d') for x in d if isinstance(x, dict)] == DIAS and all(texto(x.get('t')) for x in d)):
         erros.append('"days" precisa ter os 7 dias, de Sábado a Sexta, com "t"')
+    elif any('rv' in x and not re.match(r'^Salmo \d+$', str(x['rv'])) for x in d):
+        erros.append('"days": "rv" deve ser "Salmo N" (o salmo do Reavivados por Sua Palavra)')
     w = l.get('weekly')
     if not (isinstance(w, dict) and texto(w.get('title')) and texto(w.get('how')) and isinstance(w.get('answer'), str)):
         erros.append('"weekly" precisa de "title", "how" e "answer" (pode ser "")')

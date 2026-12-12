@@ -9,13 +9,13 @@
   "msg": "Deus deseja que O conheçamos de forma pessoal.",
   "summary": "Em Éfeso, Timóteo recebe uma carta do amigo Paulo, que estava na Macedônia, e lê alguns trechos para o primo Demétrio. Na carta, Paulo admite que antes ofendia Jesus e perseguia os cristãos, mas foi alcançado pela graça no caminho de Damasco. Jesus ainda usou Ananias e Barnabé para mostrar Seu amor a ele. Os dois primos percebem que, se Jesus transformou Paulo num amigo de verdade, pode fazer o mesmo com qualquer um de nós.",
   "days": [
-    {"d": "Sábado", "t": "Resolva a atividade da semana \"Deus é amor\" e estude Os Embaixadores, p. 97-100. Leitura do dia: Salmo 99."},
-    {"d": "Domingo", "t": "Leia a história \"Carta de amigo\", comece a decorar 1 Timóteo 1:14 e escreva uma oração pedindo para ser um amigo com quem Deus queira passar a eternidade. Salmo 100."},
-    {"d": "Segunda", "t": "Leia 1 Timóteo 1:12 e descubra três motivos de gratidão de Paulo. Mostre amizade a alguém diferente hoje. Salmo 101."},
-    {"d": "Terça", "t": "Leia 1 Timóteo 1:13 e liste três marcas do Paulo antes de Jesus. Entreviste um adulto sobre como a graça o mudou. Salmo 102."},
-    {"d": "Quarta", "t": "Leia 1 Timóteo 1:14, 15 e encontre as três coisas que transbordaram na vida de Paulo. Agradeça a Deus por coisas específicas. Salmo 103."},
-    {"d": "Quinta", "t": "Leia 1 Timóteo 1:16 e pense no que Jesus mostrou ao perdoar Paulo. Desenhe o olhar amoroso de Deus para você no seu pior dia. Salmo 104."},
-    {"d": "Sexta", "t": "Conte a um amigo quanto Deus o ama, cante \"Preciosa Graça\" (HA nº 115) e ore por alguém que precisa conhecer essa graça. Salmo 105."}
+    {"d": "Sábado", "t": "Resolva a atividade da semana \"Deus é amor\" e estude Os Embaixadores, p. 97-100.", "rv": "Salmo 99"},
+    {"d": "Domingo", "t": "Leia a história \"Carta de amigo\", comece a decorar 1 Timóteo 1:14 e escreva uma oração pedindo para ser um amigo com quem Deus queira passar a eternidade.", "rv": "Salmo 100"},
+    {"d": "Segunda", "t": "Leia 1 Timóteo 1:12 e descubra três motivos de gratidão de Paulo. Mostre amizade a alguém diferente hoje.", "rv": "Salmo 101"},
+    {"d": "Terça", "t": "Leia 1 Timóteo 1:13 e liste três marcas do Paulo antes de Jesus. Entreviste um adulto sobre como a graça o mudou.", "rv": "Salmo 102"},
+    {"d": "Quarta", "t": "Leia 1 Timóteo 1:14, 15 e encontre as três coisas que transbordaram na vida de Paulo. Agradeça a Deus por coisas específicas.", "rv": "Salmo 103"},
+    {"d": "Quinta", "t": "Leia 1 Timóteo 1:16 e pense no que Jesus mostrou ao perdoar Paulo. Desenhe o olhar amoroso de Deus para você no seu pior dia.", "rv": "Salmo 104"},
+    {"d": "Sexta", "t": "Conte a um amigo quanto Deus o ama, cante \"Preciosa Graça\" (HA nº 115) e ore por alguém que precisa conhecer essa graça.", "rv": "Salmo 105"}
   ],
   "weekly": {"title": "Deus é amor", "how": "Decifre a frase enigmática, formada por letras e figuras, para descobrir um verso que mostra uma das qualidades do amor de Deus.", "answer": "O amor é paciente, o amor é bondoso (1 Coríntios 13:4)"},
   "questions": [

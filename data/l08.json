@@ -9,13 +9,13 @@
   "msg": "Nosso poderoso Deus é Amigo e Companheiro em todas as circunstâncias.",
   "summary": "O profeta Habacuque não entendia por que Deus deixava a Babilônia ameaçar Judá e resolveu perguntar ao Senhor sobre Seus planos. Deus avisou que tudo ia piorar, mas garantiu que no fim a justiça venceria. Numa visão cheia de luz, o profeta viu o poder de Deus e a volta de Jesus para libertar Seu povo. Mesmo sabendo que os tempos difíceis não tinham acabado, Habacuque escreveu uma canção de confiança total em Deus.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade da semana \"Cristo é um grande Amigo\" e estude Os Ungidos, p. 166-170. Leitura do dia: Salmo 106."},
-    {"d": "Domingo", "t": "Leia a história \"A canção de Habacuque\", comece a decorar Habacuque 3:17, 18 e diga a Deus que Ele é seu melhor Amigo. Salmo 107."},
-    {"d": "Segunda", "t": "Leia Habacuque 3:1-6 e cante um hino sobre o poder de Deus. Dê uma nota de 1 a 10 para sua alegria no Senhor. Salmo 108."},
-    {"d": "Terça", "t": "Repita o verso de memória. Pesquise dois personagens bíblicos e duas pessoas famosas que venceram dificuldades com a ajuda de Deus. Salmo 109."},
-    {"d": "Quarta", "t": "Leia Habacuque 3:11-13, liste três dificuldades que você enfrentou e escreva um poema curto agradecendo a Deus por guiá-lo. Salmo 110."},
-    {"d": "Quinta", "t": "Leia o Salmo 121 e entreviste um adulto sobre uma vez em que confiou em Deus num momento difícil. Leitura do dia: Salmo 111."},
-    {"d": "Sexta", "t": "No pôr do sol, leia sua descrição favorita de Deus na Bíblia e crie com a família uma descrição criativa da glória de Deus. Salmo 112."}
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Cristo é um grande Amigo\" e estude Os Ungidos, p. 166-170.", "rv": "Salmo 106"},
+    {"d": "Domingo", "t": "Leia a história \"A canção de Habacuque\", comece a decorar Habacuque 3:17, 18 e diga a Deus que Ele é seu melhor Amigo.", "rv": "Salmo 107"},
+    {"d": "Segunda", "t": "Leia Habacuque 3:1-6 e cante um hino sobre o poder de Deus. Dê uma nota de 1 a 10 para sua alegria no Senhor.", "rv": "Salmo 108"},
+    {"d": "Terça", "t": "Repita o verso de memória. Pesquise dois personagens bíblicos e duas pessoas famosas que venceram dificuldades com a ajuda de Deus.", "rv": "Salmo 109"},
+    {"d": "Quarta", "t": "Leia Habacuque 3:11-13, liste três dificuldades que você enfrentou e escreva um poema curto agradecendo a Deus por guiá-lo.", "rv": "Salmo 110"},
+    {"d": "Quinta", "t": "Leia o Salmo 121 e entreviste um adulto sobre uma vez em que confiou em Deus num momento difícil.", "rv": "Salmo 111"},
+    {"d": "Sexta", "t": "No pôr do sol, leia sua descrição favorita de Deus na Bíblia e crie com a família uma descrição criativa da glória de Deus.", "rv": "Salmo 112"}
   ],
   "weekly": {"title": "Cristo é um grande Amigo", "how": "Copie as palavras dos retângulos seguindo a ordem dos números para montar um verso que ensina a confiar em Deus mesmo quando tudo dá errado.", "answer": "Ainda que as figueiras não produzam frutas, e as parreiras não deem uvas; ainda que não haja azeitonas para apanhar, nem trigo para colher; ainda que não haja mais ovelhas nos campos, nem gado nos currais, mesmo assim eu darei graças ao Senhor e louvarei a Deus, o meu Salvador. (Habacuque 3:17, 18, NTLH)"},
   "questions": [

@@ -9,13 +9,13 @@
   "msg": "Adoramos a Deus quando confiamos em Seu plano para nossa vida.",
   "summary": "José, um carpinteiro, estava ansioso para se casar com Maria depois de ela passar três meses longe, na casa da prima. Quando Maria contou na marcenaria que estava grávida por obra de Deus, o mundo de José desabou, e ele decidiu terminar o noivado em segredo, sem expor a noiva. Naquela noite, porém, um anjo apareceu em sonho e explicou que o bebê vinha do Espírito Santo e se chamaria Jesus, o Salvador. José acordou transformado, confiou no plano de Deus e correu para contar a novidade a Maria.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade 'Eu confiarei Nele' e estude O Libertador, p. 11-15. Reavivados: Salmo 120."},
-    {"d": "Domingo", "t": "Leia a história 'A hora da verdade', imagine como José se sentiu após o sonho e comece a decorar Salmo 143:8. Salmo 121."},
-    {"d": "Segunda", "t": "Leia Mateus 1:18, 19 e Deuteronômio 22:21. Liste os motivos de José para deixar Maria e pense por que ele não a expôs. Salmo 122."},
-    {"d": "Terça", "t": "Leia Lucas 1:26-38 e compare o que o anjo disse a Maria e a José. Como isso ajudou os dois a confiar? Salmo 123."},
-    {"d": "Quarta", "t": "Leia Mateus 1:24 e Lucas 1:38. O que Maria e José fizeram depois de ouvir o anjo? Peça disposição para seguir o plano de Deus. Salmo 124."},
-    {"d": "Quinta", "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje. Salmo 125."},
-    {"d": "Sexta", "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula. Salmo 126."}
+    {"d": "Sábado", "t": "Faça a atividade 'Eu confiarei Nele' e estude O Libertador, p. 11-15.", "rv": "Salmo 120"},
+    {"d": "Domingo", "t": "Leia a história 'A hora da verdade', imagine como José se sentiu após o sonho e comece a decorar Salmo 143:8.", "rv": "Salmo 121"},
+    {"d": "Segunda", "t": "Leia Mateus 1:18, 19 e Deuteronômio 22:21. Liste os motivos de José para deixar Maria e pense por que ele não a expôs.", "rv": "Salmo 122"},
+    {"d": "Terça", "t": "Leia Lucas 1:26-38 e compare o que o anjo disse a Maria e a José. Como isso ajudou os dois a confiar?", "rv": "Salmo 123"},
+    {"d": "Quarta", "t": "Leia Mateus 1:24 e Lucas 1:38. O que Maria e José fizeram depois de ouvir o anjo? Peça disposição para seguir o plano de Deus.", "rv": "Salmo 124"},
+    {"d": "Quinta", "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje.", "rv": "Salmo 125"},
+    {"d": "Sexta", "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula.", "rv": "Salmo 126"}
   ],
   "weekly": {"title": "Eu confiarei Nele", "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.", "answer": "O Senhor é bom e conhece os que Nele se refugiam."},
   "questions": [

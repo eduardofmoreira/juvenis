@@ -9,13 +9,13 @@
   "msg": "Fazemos a obra de Deus quando usamos nossos dons para servir ao próximo.",
   "summary": "Voltando da última viagem missionária, Paulo passou uma semana com os cristãos de Tiro, que, guiados pelo Espírito, avisaram que perigos o esperavam em Jerusalém. Em Cesareia, ele se hospedou na casa de Filipe, o evangelista, cujas quatro filhas profetizavam. Lá o profeta Ágabo amarrou as próprias mãos e pés com o cinto de Paulo para mostrar que ele seria preso, mas Paulo decidiu seguir em frente, pronto até para morrer por Jesus. No caminho, a casa de Mnasom serviu de abrigo, mostrando que cada cristão, com seu dom, é um elo na corrente da graça de Deus.",
   "days": [
-    {"d": "Sábado", "t": "Comece a atividade da semana \"Use seus dons\" e estude Os Embaixadores, p. 181-185."},
-    {"d": "Domingo", "t": "Leia a história. Escreva em tiras de papel os dons que Deus lhe deu e una-as numa corrente. Decore o verso e ore pedindo formas de usar seus dons."},
-    {"d": "Segunda", "t": "Leia Atos 21:1-6. Que dons os discípulos de Tiro usaram para ajudar Paulo? Peça a Deus que o Espírito Santo guie sua vida."},
-    {"d": "Terça", "t": "Leia Atos 21:7-14. Descubra os dons que aparecem ali e planeje usar a hospitalidade para ajudar alguém nesta semana."},
-    {"d": "Quarta", "t": "Leia Atos 21:15-17. Pense: por que a hospitalidade era tão importante no tempo de Paulo? E hoje? Peça coragem para usar seus dons."},
-    {"d": "Quinta", "t": "Compare Efésios 4:11, 12 com 1 Coríntios 12:28-31. Quais desses dons você acha que tem? Acrescente-os à sua corrente e louve a Deus por eles."},
-    {"d": "Sexta", "t": "No culto em família, leia a história, conversem sobre os dons de cada um, aumentem a corrente e cantem \"Hoje Ajuda a Alguém\" (HA nº 234)."}
+    {"d": "Sábado", "t": "Comece a atividade da semana \"Use seus dons\" e estude Os Embaixadores, p. 181-185.", "rv": "Salmo 71"},
+    {"d": "Domingo", "t": "Leia a história. Escreva em tiras de papel os dons que Deus lhe deu e una-as numa corrente. Decore o verso e ore pedindo formas de usar seus dons.", "rv": "Salmo 72"},
+    {"d": "Segunda", "t": "Leia Atos 21:1-6. Que dons os discípulos de Tiro usaram para ajudar Paulo? Peça a Deus que o Espírito Santo guie sua vida.", "rv": "Salmo 73"},
+    {"d": "Terça", "t": "Leia Atos 21:7-14. Descubra os dons que aparecem ali e planeje usar a hospitalidade para ajudar alguém nesta semana.", "rv": "Salmo 74"},
+    {"d": "Quarta", "t": "Leia Atos 21:15-17. Pense: por que a hospitalidade era tão importante no tempo de Paulo? E hoje? Peça coragem para usar seus dons.", "rv": "Salmo 75"},
+    {"d": "Quinta", "t": "Compare Efésios 4:11, 12 com 1 Coríntios 12:28-31. Quais desses dons você acha que tem? Acrescente-os à sua corrente e louve a Deus por eles.", "rv": "Salmo 76"},
+    {"d": "Sexta", "t": "No culto em família, leia a história, conversem sobre os dons de cada um, aumentem a corrente e cantem \"Hoje Ajuda a Alguém\" (HA nº 234).", "rv": "Salmo 77"}
   ],
   "weekly": {"title": "Use seus dons", "how": "Um verso bíblico está escrito em código, com as letras agrupadas de forma embaralhada e a letra X separando as palavras. Decifre-o para descobrir como usar seus dons.", "answer": "Procurem acima de tudo ter os dons que fazem com que a igreja cresça espiritualmente (1 Coríntios 14:12, NTLH)."},
   "questions": [

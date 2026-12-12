@@ -14,6 +14,8 @@ Escreva JSON válido (UTF-8, sem comentários). Todo texto em português do Bras
   "summary": "3 a 4 frases, com SUAS palavras, resumindo a história da lição (não copie frases da revista)",
   "days": [ {"d": "Sábado", "t": "..."}, {"d": "Domingo", "t": "..."}, ... até "Sexta" ],
            // atividade de cada dia, parafraseada e curta (até ~30 palavras cada). Inclua o texto bíblico a ler.
+           // Opcional: "rv": "Salmo 120", o salmo do dia do Reavivados por Sua Palavra (Pré-adolescentes).
+           // A interface mostra numa linha própria, então não repita o salmo no fim de "t".
   "weekly": {"title": "nome da atividade da semana", "how": "como funciona, em 1-2 frases", "answer": "resposta, se for possível deduzir com segurança; senão \"\""},
   "questions": [ {"d": "Segunda", "q": "pergunta", "o": ["opção", "opção", "opção"], "a": 0, "r": "Atos 14:3"} ],   // EXATAMENTE 10
            // "d": o dia da semana de estudo a que a pergunta se refere (o texto bíblico ou a parte da história daquele dia).

@@ -92,6 +92,8 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 .day.today{outline:3px solid #ffc94d;outline:3px solid var(--lc)}
 .day p{line-height:1.5}
 .bref{font:inherit;font-weight:700;color:#ffc94d;color:var(--torch);background:rgba(255,201,77,.12);border:0;border-bottom:2px solid #ffc94d;border-bottom:2px solid var(--torch);border-radius:4px;padding:0 .2em;margin:0;cursor:pointer;white-space:nowrap}
+.rv{font-size:.95rem;line-height:1.5;margin-top:4px}
+.rv>span{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-size:.78em;text-transform:uppercase;letter-spacing:.04em;color:#f7f2e8;color:var(--fg);opacity:.75;margin-right:.3em}
 .bref:hover,.bref:focus{background:rgba(255,201,77,.3);outline:none}
 .bible .btext{max-height:60vh;overflow-y:auto;line-height:1.6;font-size:1.1rem;padding-right:6px}
 .bible .btext sup{color:#ffc94d;color:var(--torch);font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-size:.7em;margin-right:.2em}
@@ -267,6 +269,8 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 [data-tv] .day{padding:1rem;border-radius:.9rem}
 [data-tv] .day b{font-size:1.85rem}
 [data-tv] .day p{font-size:1.1rem}
+[data-tv] .day .rv{font-size:1.1rem}
+[data-tv] .slide .rv{font-size:1.5rem;margin:0}
 [data-tv] .bible .btext{max-height:62vh;font-size:1.6rem}
 [data-tv] .bible h2{font-size:2.4rem}
 /* apresentação: ocupa a tela inteira, sem rolagem */
@@ -610,25 +614,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Depois de uma viagem cansativa desde Antioquia, Paulo e Barnabé chegaram a Icônio e começaram anunciando Jesus na sinagoga, além de visitar casas e locais de trabalho. Muita gente, judeus e gregos, aceitou a mensagem, e Deus confirmava tudo com milagres. Mas alguns líderes ficaram com inveja, espalharam intrigas e a cidade se dividiu. Quando amigos descobriram um plano para apedrejá-los, os dois saíram a tempo e continuaram pregando em outras cidades.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"Os outros e você\" e estude Os Embaixadores, p. 86-87. Leitura: Salmo 57."
+      "t": "Faça a atividade da semana \"Os outros e você\" e estude Os Embaixadores, p. 86-87.",
+      "rv": "Salmo 57"
     }, {
       "d": "Domingo",
-      "t": "Leia a história \"Oposição em Icônio\", comece a decorar o verso e peça a Deus sabedoria para servir mesmo diante do preconceito. Leitura: Salmo 58."
+      "t": "Leia a história \"Oposição em Icônio\", comece a decorar o verso e peça a Deus sabedoria para servir mesmo diante do preconceito.",
+      "rv": "Salmo 58"
     }, {
       "d": "Segunda",
-      "t": "Leia Atos 1:8 e 14:1. Descubra como Atos 14 cumpre a profecia e por que foram à sinagoga \"como de costume\". Leitura: Salmo 59."
+      "t": "Leia Atos 1:8 e 14:1. Descubra como Atos 14 cumpre a profecia e por que foram à sinagoga \"como de costume\".",
+      "rv": "Salmo 59"
     }, {
       "d": "Terça",
-      "t": "Leia Atos 14:2-7. Imagine como Paulo e Barnabé se sentiram com a oposição e escreva uma carta de encorajamento a Paulo. Leitura: Salmo 60."
+      "t": "Leia Atos 14:2-7. Imagine como Paulo e Barnabé se sentiram com a oposição e escreva uma carta de encorajamento a Paulo.",
+      "rv": "Salmo 60"
     }, {
       "d": "Quarta",
-      "t": "Leia Atos 14:3 e 19:11, 12. Descubra para que serviam os sinais e maravilhas e ore para que sua vida aponte para Deus. Leitura: Salmo 61."
+      "t": "Leia Atos 14:3 e 19:11, 12. Descubra para que serviam os sinais e maravilhas e ore para que sua vida aponte para Deus.",
+      "rv": "Salmo 61"
     }, {
       "d": "Quinta",
-      "t": "Leia Atos 13 e 14. Identifique quem perseguiu Paulo e calcule no mapa a distância de Antioquia até Icônio e Listra. Leitura: Salmo 62."
+      "t": "Leia Atos 13 e 14. Identifique quem perseguiu Paulo e calcule no mapa a distância de Antioquia até Icônio e Listra.",
+      "rv": "Salmo 62"
     }, {
       "d": "Sexta",
-      "t": "No culto familiar, leia Atos 14:1-7 e Os Embaixadores, p. 87. Comprometa-se a servir a Deus apesar dos obstáculos. Leitura: Salmo 63."
+      "t": "No culto familiar, leia Atos 14:1-7 e Os Embaixadores, p. 87. Comprometa-se a servir a Deus apesar dos obstáculos.",
+      "rv": "Salmo 63"
     }],
     "weekly": {
       "title": "Os outros e você",
@@ -893,25 +904,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Em Listra, uma cidade que adorava Júpiter, Paulo falava do Deus Criador quando notou um homem que nunca tinha andado e que tinha fé para ser curado. Ao ouvir \"Levante-se!\", o homem saltou e começou a andar. O povo achou que Paulo e Barnabé eram os deuses Hermes e Zeus e até trouxe um sacerdote para oferecer sacrifícios a eles. Os dois rasgaram as roupas, gritaram que eram apenas humanos e, com muito esforço, convenceram a multidão a dar a glória ao Deus verdadeiro.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"O verdadeiro Deus\" e estude Os Embaixadores, p. 87-90. Leitura: Salmo 64."
+      "t": "Faça a atividade da semana \"O verdadeiro Deus\" e estude Os Embaixadores, p. 87-90.",
+      "rv": "Salmo 64"
     }, {
       "d": "Domingo",
-      "t": "Leia a história \"Milagre em Listra\" e aprenda o verso. Pense em como se sentiria se fosse acusado injustamente e peça que Deus use você. Leitura: Salmo 65."
+      "t": "Leia a história \"Milagre em Listra\" e aprenda o verso. Pense em como se sentiria se fosse acusado injustamente e peça que Deus use você.",
+      "rv": "Salmo 65"
     }, {
       "d": "Segunda",
-      "t": "Leia Atos 14:8-10. Escreva ou desenhe o que é \"fé para ser curado\" e conte a alguém um exemplo de grande fé. Leitura: Salmo 66."
+      "t": "Leia Atos 14:8-10. Escreva ou desenhe o que é \"fé para ser curado\" e conte a alguém um exemplo de grande fé.",
+      "rv": "Salmo 66"
     }, {
       "d": "Terça",
-      "t": "Leia Atos 14:11, 12. Pesquise quem eram Zeus e Hermes e pense se algo está tomando o lugar de Deus na sua vida. Leitura: Salmo 67."
+      "t": "Leia Atos 14:11, 12. Pesquise quem eram Zeus e Hermes e pense se algo está tomando o lugar de Deus na sua vida.",
+      "rv": "Salmo 67"
     }, {
       "d": "Quarta",
-      "t": "Leia Atos 14:14-18. Pense por que eles rasgaram as roupas e faça um cartaz para o quarto: \"A Deus seja a glória\". Leitura: Salmo 68."
+      "t": "Leia Atos 14:14-18. Pense por que eles rasgaram as roupas e faça um cartaz para o quarto: \"A Deus seja a glória\".",
+      "rv": "Salmo 68"
     }, {
       "d": "Quinta",
-      "t": "Converse com seus pais ou um professor sobre uma vez em que deram a Deus a honra que queriam dar a eles. Leitura: Salmo 69."
+      "t": "Converse com seus pais ou um professor sobre uma vez em que deram a Deus a honra que queriam dar a eles.",
+      "rv": "Salmo 69"
     }, {
       "d": "Sexta",
-      "t": "No culto familiar, leia versos de louvor e cante um hino de adoração a Deus. Ore para que sua vida honre o nome Dele. Leitura: Salmo 70."
+      "t": "No culto familiar, leia versos de louvor e cante um hino de adoração a Deus. Ore para que sua vida honre o nome Dele.",
+      "rv": "Salmo 70"
     }],
     "weekly": {
       "title": "O verdadeiro Deus",
@@ -1172,25 +1190,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Voltando da última viagem missionária, Paulo passou uma semana com os cristãos de Tiro, que, guiados pelo Espírito, avisaram que perigos o esperavam em Jerusalém. Em Cesareia, ele se hospedou na casa de Filipe, o evangelista, cujas quatro filhas profetizavam. Lá o profeta Ágabo amarrou as próprias mãos e pés com o cinto de Paulo para mostrar que ele seria preso, mas Paulo decidiu seguir em frente, pronto até para morrer por Jesus. No caminho, a casa de Mnasom serviu de abrigo, mostrando que cada cristão, com seu dom, é um elo na corrente da graça de Deus.",
     "days": [{
       "d": "Sábado",
-      "t": "Comece a atividade da semana \"Use seus dons\" e estude Os Embaixadores, p. 181-185."
+      "t": "Comece a atividade da semana \"Use seus dons\" e estude Os Embaixadores, p. 181-185.",
+      "rv": "Salmo 71"
     }, {
       "d": "Domingo",
-      "t": "Leia a história. Escreva em tiras de papel os dons que Deus lhe deu e una-as numa corrente. Decore o verso e ore pedindo formas de usar seus dons."
+      "t": "Leia a história. Escreva em tiras de papel os dons que Deus lhe deu e una-as numa corrente. Decore o verso e ore pedindo formas de usar seus dons.",
+      "rv": "Salmo 72"
     }, {
       "d": "Segunda",
-      "t": "Leia Atos 21:1-6. Que dons os discípulos de Tiro usaram para ajudar Paulo? Peça a Deus que o Espírito Santo guie sua vida."
+      "t": "Leia Atos 21:1-6. Que dons os discípulos de Tiro usaram para ajudar Paulo? Peça a Deus que o Espírito Santo guie sua vida.",
+      "rv": "Salmo 73"
     }, {
       "d": "Terça",
-      "t": "Leia Atos 21:7-14. Descubra os dons que aparecem ali e planeje usar a hospitalidade para ajudar alguém nesta semana."
+      "t": "Leia Atos 21:7-14. Descubra os dons que aparecem ali e planeje usar a hospitalidade para ajudar alguém nesta semana.",
+      "rv": "Salmo 74"
     }, {
       "d": "Quarta",
-      "t": "Leia Atos 21:15-17. Pense: por que a hospitalidade era tão importante no tempo de Paulo? E hoje? Peça coragem para usar seus dons."
+      "t": "Leia Atos 21:15-17. Pense: por que a hospitalidade era tão importante no tempo de Paulo? E hoje? Peça coragem para usar seus dons.",
+      "rv": "Salmo 75"
     }, {
       "d": "Quinta",
-      "t": "Compare Efésios 4:11, 12 com 1 Coríntios 12:28-31. Quais desses dons você acha que tem? Acrescente-os à sua corrente e louve a Deus por eles."
+      "t": "Compare Efésios 4:11, 12 com 1 Coríntios 12:28-31. Quais desses dons você acha que tem? Acrescente-os à sua corrente e louve a Deus por eles.",
+      "rv": "Salmo 76"
     }, {
       "d": "Sexta",
-      "t": "No culto em família, leia a história, conversem sobre os dons de cada um, aumentem a corrente e cantem \"Hoje Ajuda a Alguém\" (HA nº 234)."
+      "t": "No culto em família, leia a história, conversem sobre os dons de cada um, aumentem a corrente e cantem \"Hoje Ajuda a Alguém\" (HA nº 234).",
+      "rv": "Salmo 77"
     }],
     "weekly": {
       "title": "Use seus dons",
@@ -1455,25 +1480,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Em Jerusalém, Paulo contou a Tiago e aos irmãos tudo o que Deus vinha fazendo entre os gentios. Pouco depois, no templo, alguns judeus o acusaram falsamente, e uma multidão furiosa o arrastou para fora para matá-lo, até que soldados romanos chegaram e o prenderam. Com permissão do comandante, Paulo falou ao povo na língua deles e contou como encontrou Jesus no caminho de Damasco, mas, ao mencionar sua missão aos gentios, a multidão se revoltou de novo. Quando iam açoitá-lo, Paulo revelou que era cidadão romano de nascimento e escapou do castigo, continuando firme como testemunha de Jesus.",
     "days": [{
       "d": "Sábado",
-      "t": "Comece a atividade da semana \"Ainda há tempo\" e estude Os Embaixadores, p. 186-194."
+      "t": "Comece a atividade da semana \"Ainda há tempo\" e estude Os Embaixadores, p. 186-194.",
+      "rv": "Salmo 78"
     }, {
       "d": "Domingo",
-      "t": "Leia a história e escreva no seu Diário de Estudo a prisão de Paulo como se fosse um repórter. Decore o verso e peça coragem para testemunhar."
+      "t": "Leia a história e escreva no seu Diário de Estudo a prisão de Paulo como se fosse um repórter. Decore o verso e peça coragem para testemunhar.",
+      "rv": "Salmo 79"
     }, {
       "d": "Segunda",
-      "t": "Leia Atos 21:37-40. Por que Paulo pediu permissão para falar e usou grego com o comandante e aramaico com o povo? Descubra \"Louve a Deus\" em outros idiomas."
+      "t": "Leia Atos 21:37-40. Por que Paulo pediu permissão para falar e usou grego com o comandante e aramaico com o povo? Descubra \"Louve a Deus\" em outros idiomas.",
+      "rv": "Salmo 80"
     }, {
       "d": "Terça",
-      "t": "Leia Atos 22:1-5 e Filipenses 3:20. Crie um passaporte da sua cidadania celestial e ore pelo seu país e pelos governantes."
+      "t": "Leia Atos 22:1-5 e Filipenses 3:20. Crie um passaporte da sua cidadania celestial e ore pelo seu país e pelos governantes.",
+      "rv": "Salmo 81"
     }, {
       "d": "Quarta",
-      "t": "Leia Atos 22:6-12. Escreva seu testemunho: onde nasceu, sua escola, sua igreja, como aceitou Jesus e o que Ele significa para você."
+      "t": "Leia Atos 22:6-12. Escreva seu testemunho: onde nasceu, sua escola, sua igreja, como aceitou Jesus e o que Ele significa para você.",
+      "rv": "Salmo 82"
     }, {
       "d": "Quinta",
-      "t": "Leia Atos 22:13-22. O que deixou a multidão tão furiosa? Como Paulo servia a Deus ali? Ore por coragem diante da reação dos outros."
+      "t": "Leia Atos 22:13-22. O que deixou a multidão tão furiosa? Como Paulo servia a Deus ali? Ore por coragem diante da reação dos outros.",
+      "rv": "Salmo 83"
     }, {
       "d": "Sexta",
-      "t": "Com a família, compare Atos 9:1-18 e 22:1-10 e leia 1 Coríntios 9:19-23. Compartilhem seus testemunhos e agradeçam a Deus."
+      "t": "Com a família, compare Atos 9:1-18 e 22:1-10 e leia 1 Coríntios 9:19-23. Compartilhem seus testemunhos e agradeçam a Deus.",
+      "rv": "Salmo 84"
     }],
     "weekly": {
       "title": "Ainda há tempo",
@@ -1746,25 +1778,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Lúcifer, o anjo mais próximo de Deus, começou a espalhar que Deus era injusto e exigiu ser igual a Ele. Numa grande reunião no Céu, Deus deixou Lúcifer falar e pediu que os anjos julgassem por si mesmos, enquanto Miguel, o Filho de Deus, mostrou que as acusações eram mentiras e ofereceu perdão a todos. Mesmo assim, Lúcifer não quis voltar atrás e convenceu um terço dos anjos a lutar contra o Filho de Deus. Os rebeldes perderam a batalha e foram expulsos do Céu, mas Deus continuou triste por eles e pronto a pagar qualquer preço para vencer o mal com amor.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade “A luz da verdade” e estude Os Resgatados, p. 251-257. Leitura: Salmo 85."
+      "t": "Faça a atividade “A luz da verdade” e estude Os Resgatados, p. 251-257.",
+      "rv": "Salmo 85"
     }, {
       "d": "Domingo",
-      "t": "Leia a história “Guerra no Céu”, aprenda o verso (Êxodo 34:6, 7) e peça a Deus para ficar do lado Dele contra o mal. Leitura: Salmo 86."
+      "t": "Leia a história “Guerra no Céu”, aprenda o verso (Êxodo 34:6, 7) e peça a Deus para ficar do lado Dele contra o mal.",
+      "rv": "Salmo 86"
     }, {
       "d": "Segunda",
-      "t": "Leia Ezequiel 28:11-14: quem o rei de Tiro representa e o que são as pedras preciosas? Como Deus mostrou graça ao expulsar Lúcifer? Leitura: Salmo 87."
+      "t": "Leia Ezequiel 28:11-14: quem o rei de Tiro representa e o que são as pedras preciosas? Como Deus mostrou graça ao expulsar Lúcifer?",
+      "rv": "Salmo 87"
     }, {
       "d": "Terça",
-      "t": "Leia Ezequiel 28:15-17: o que mudou o coração de Lúcifer? Desenhe ou descreva ele antes e depois da rebelião. Leitura: Salmo 88."
+      "t": "Leia Ezequiel 28:15-17: o que mudou o coração de Lúcifer? Desenhe ou descreva ele antes e depois da rebelião.",
+      "rv": "Salmo 88"
     }, {
       "d": "Quarta",
-      "t": "Leia Isaías 14:12-14, descubra os desejos de Lúcifer e resuma-os em uma palavra. Peça a Deus desejos certos. Leitura: Salmo 89."
+      "t": "Leia Isaías 14:12-14, descubra os desejos de Lúcifer e resuma-os em uma palavra. Peça a Deus desejos certos.",
+      "rv": "Salmo 89"
     }, {
       "d": "Quinta",
-      "t": "Leia Apocalipse 12:7-9, liste nomes de Jesus e os outros nomes do dragão. Como a guerra termina? Leitura: Salmo 90."
+      "t": "Leia Apocalipse 12:7-9, liste nomes de Jesus e os outros nomes do dragão. Como a guerra termina?",
+      "rv": "Salmo 90"
     }, {
       "d": "Sexta",
-      "t": "No pôr do sol, leia três textos sobre a guerra no Céu e Isaías 9:6: como Deus realmente é? Faça uma colagem sobre a graça. Leitura: Salmo 91."
+      "t": "No pôr do sol, leia três textos sobre a guerra no Céu e Isaías 9:6: como Deus realmente é? Faça uma colagem sobre a graça.",
+      "rv": "Salmo 91"
     }],
     "weekly": {
       "title": "A luz da verdade",
@@ -2037,25 +2076,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "No tempo do rei Jeroboão II, Israel estava rico, mas tinha esquecido completamente de Deus e corria atrás de outros deuses. Para mostrar ao povo o tamanho do Seu amor, Deus pediu ao profeta Oseias algo chocante: casar com uma mulher infiel, Gômer. Os filhos receberam nomes com recados fortes de Deus, e Gômer abandonou Oseias várias vezes, mas ele continuou amando e até pagou para resgatá-la. A família de Oseias virou uma imagem viva de Deus, que nunca desiste de trazer Seus filhos de volta.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade “Dai graças” e estude Os Ungidos, p. 126-130. Leitura: Salmo 92."
+      "t": "Faça a atividade “Dai graças” e estude Os Ungidos, p. 126-130.",
+      "rv": "Salmo 92"
     }, {
       "d": "Domingo",
-      "t": "Leia a história “O profeta da graça” e escreva quem é o herói dela e por quê. Peça a Deus para ser fiel. Leitura: Salmo 93."
+      "t": "Leia a história “O profeta da graça” e escreva quem é o herói dela e por quê. Peça a Deus para ser fiel.",
+      "rv": "Salmo 93"
     }, {
       "d": "Segunda",
-      "t": "Leia Oseias 1 e comece a decorar Oseias 1:10: qual é a promessa de Deus para você? Mostre hoje que é filho de Deus. Leitura: Salmo 94."
+      "t": "Leia Oseias 1 e comece a decorar Oseias 1:10: qual é a promessa de Deus para você? Mostre hoje que é filho de Deus.",
+      "rv": "Salmo 94"
     }, {
       "d": "Terça",
-      "t": "Leia Oseias 2 e compare sua relação com Deus à de Oseias e Gômer. Faça uma música ou poema sobre o amor de Deus. Leitura: Salmo 95."
+      "t": "Leia Oseias 2 e compare sua relação com Deus à de Oseias e Gômer. Faça uma música ou poema sobre o amor de Deus.",
+      "rv": "Salmo 95"
     }, {
       "d": "Quarta",
-      "t": "Leia Oseias 3: por que Oseias trouxe a esposa de volta (3:1)? Pense em como consertar uma amizade desfeita. Leitura: Salmo 96."
+      "t": "Leia Oseias 3: por que Oseias trouxe a esposa de volta (3:1)? Pense em como consertar uma amizade desfeita.",
+      "rv": "Salmo 96"
     }, {
       "d": "Quinta",
-      "t": "Estude Oseias 2: há algo na sua vida mais importante que Deus? Peça ajuda para colocá-Lo em primeiro lugar. Leitura: Salmo 97."
+      "t": "Estude Oseias 2: há algo na sua vida mais importante que Deus? Peça ajuda para colocá-Lo em primeiro lugar.",
+      "rv": "Salmo 97"
     }, {
       "d": "Sexta",
-      "t": "Leia Oseias 3:2, 3 e João 3:16 e compare o preço do resgate de Gômer com o nosso. Conte em família como viram a graça de Deus. Leitura: Salmo 98."
+      "t": "Leia Oseias 3:2, 3 e João 3:16 e compare o preço do resgate de Gômer com o nosso. Conte em família como viram a graça de Deus.",
+      "rv": "Salmo 98"
     }],
     "weekly": {
       "title": "Dai graças",
@@ -2206,7 +2252,7 @@ var DATA = BOOT && BOOT.data || {
       "r": "Oseias 2:15"
     }, {
       "q": "Em Oseias 2:19, por quanto tempo Deus diz que Se casaria com Seu povo?",
-      "o": ["Para sempre", "Por um ano", "Até o fim do reino"],
+      "o": ["Para sempre", "Por um ano", "At�� o fim do reino"],
       "a": 0,
       "r": "Oseias 2:19"
     }, {
@@ -2324,25 +2370,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Em Éfeso, Timóteo recebe uma carta do amigo Paulo, que estava na Macedônia, e lê alguns trechos para o primo Demétrio. Na carta, Paulo admite que antes ofendia Jesus e perseguia os cristãos, mas foi alcançado pela graça no caminho de Damasco. Jesus ainda usou Ananias e Barnabé para mostrar Seu amor a ele. Os dois primos percebem que, se Jesus transformou Paulo num amigo de verdade, pode fazer o mesmo com qualquer um de nós.",
     "days": [{
       "d": "Sábado",
-      "t": "Resolva a atividade da semana \"Deus é amor\" e estude Os Embaixadores, p. 97-100. Leitura do dia: Salmo 99."
+      "t": "Resolva a atividade da semana \"Deus é amor\" e estude Os Embaixadores, p. 97-100.",
+      "rv": "Salmo 99"
     }, {
       "d": "Domingo",
-      "t": "Leia a história \"Carta de amigo\", comece a decorar 1 Timóteo 1:14 e escreva uma oração pedindo para ser um amigo com quem Deus queira passar a eternidade. Salmo 100."
+      "t": "Leia a história \"Carta de amigo\", comece a decorar 1 Timóteo 1:14 e escreva uma oração pedindo para ser um amigo com quem Deus queira passar a eternidade.",
+      "rv": "Salmo 100"
     }, {
       "d": "Segunda",
-      "t": "Leia 1 Timóteo 1:12 e descubra três motivos de gratidão de Paulo. Mostre amizade a alguém diferente hoje. Salmo 101."
+      "t": "Leia 1 Timóteo 1:12 e descubra três motivos de gratidão de Paulo. Mostre amizade a alguém diferente hoje.",
+      "rv": "Salmo 101"
     }, {
       "d": "Terça",
-      "t": "Leia 1 Timóteo 1:13 e liste três marcas do Paulo antes de Jesus. Entreviste um adulto sobre como a graça o mudou. Salmo 102."
+      "t": "Leia 1 Timóteo 1:13 e liste três marcas do Paulo antes de Jesus. Entreviste um adulto sobre como a graça o mudou.",
+      "rv": "Salmo 102"
     }, {
       "d": "Quarta",
-      "t": "Leia 1 Timóteo 1:14, 15 e encontre as três coisas que transbordaram na vida de Paulo. Agradeça a Deus por coisas específicas. Salmo 103."
+      "t": "Leia 1 Timóteo 1:14, 15 e encontre as três coisas que transbordaram na vida de Paulo. Agradeça a Deus por coisas específicas.",
+      "rv": "Salmo 103"
     }, {
       "d": "Quinta",
-      "t": "Leia 1 Timóteo 1:16 e pense no que Jesus mostrou ao perdoar Paulo. Desenhe o olhar amoroso de Deus para você no seu pior dia. Salmo 104."
+      "t": "Leia 1 Timóteo 1:16 e pense no que Jesus mostrou ao perdoar Paulo. Desenhe o olhar amoroso de Deus para você no seu pior dia.",
+      "rv": "Salmo 104"
     }, {
       "d": "Sexta",
-      "t": "Conte a um amigo quanto Deus o ama, cante \"Preciosa Graça\" (HA nº 115) e ore por alguém que precisa conhecer essa graça. Salmo 105."
+      "t": "Conte a um amigo quanto Deus o ama, cante \"Preciosa Graça\" (HA nº 115) e ore por alguém que precisa conhecer essa graça.",
+      "rv": "Salmo 105"
     }],
     "weekly": {
       "title": "Deus é amor",
@@ -2611,25 +2664,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "O profeta Habacuque não entendia por que Deus deixava a Babilônia ameaçar Judá e resolveu perguntar ao Senhor sobre Seus planos. Deus avisou que tudo ia piorar, mas garantiu que no fim a justiça venceria. Numa visão cheia de luz, o profeta viu o poder de Deus e a volta de Jesus para libertar Seu povo. Mesmo sabendo que os tempos difíceis não tinham acabado, Habacuque escreveu uma canção de confiança total em Deus.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"Cristo é um grande Amigo\" e estude Os Ungidos, p. 166-170. Leitura do dia: Salmo 106."
+      "t": "Faça a atividade da semana \"Cristo é um grande Amigo\" e estude Os Ungidos, p. 166-170.",
+      "rv": "Salmo 106"
     }, {
       "d": "Domingo",
-      "t": "Leia a história \"A canção de Habacuque\", comece a decorar Habacuque 3:17, 18 e diga a Deus que Ele é seu melhor Amigo. Salmo 107."
+      "t": "Leia a história \"A canção de Habacuque\", comece a decorar Habacuque 3:17, 18 e diga a Deus que Ele é seu melhor Amigo.",
+      "rv": "Salmo 107"
     }, {
       "d": "Segunda",
-      "t": "Leia Habacuque 3:1-6 e cante um hino sobre o poder de Deus. Dê uma nota de 1 a 10 para sua alegria no Senhor. Salmo 108."
+      "t": "Leia Habacuque 3:1-6 e cante um hino sobre o poder de Deus. Dê uma nota de 1 a 10 para sua alegria no Senhor.",
+      "rv": "Salmo 108"
     }, {
       "d": "Terça",
-      "t": "Repita o verso de memória. Pesquise dois personagens bíblicos e duas pessoas famosas que venceram dificuldades com a ajuda de Deus. Salmo 109."
+      "t": "Repita o verso de memória. Pesquise dois personagens bíblicos e duas pessoas famosas que venceram dificuldades com a ajuda de Deus.",
+      "rv": "Salmo 109"
     }, {
       "d": "Quarta",
-      "t": "Leia Habacuque 3:11-13, liste três dificuldades que você enfrentou e escreva um poema curto agradecendo a Deus por guiá-lo. Salmo 110."
+      "t": "Leia Habacuque 3:11-13, liste três dificuldades que você enfrentou e escreva um poema curto agradecendo a Deus por guiá-lo.",
+      "rv": "Salmo 110"
     }, {
       "d": "Quinta",
-      "t": "Leia o Salmo 121 e entreviste um adulto sobre uma vez em que confiou em Deus num momento difícil. Leitura do dia: Salmo 111."
+      "t": "Leia o Salmo 121 e entreviste um adulto sobre uma vez em que confiou em Deus num momento difícil.",
+      "rv": "Salmo 111"
     }, {
       "d": "Sexta",
-      "t": "No pôr do sol, leia sua descrição favorita de Deus na Bíblia e crie com a família uma descrição criativa da glória de Deus. Salmo 112."
+      "t": "No pôr do sol, leia sua descrição favorita de Deus na Bíblia e crie com a família uma descrição criativa da glória de Deus.",
+      "rv": "Salmo 112"
     }],
     "weekly": {
       "title": "Cristo é um grande Amigo",
@@ -2898,25 +2958,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Maria, uma jovem noiva de Nazaré, estava cuidando da casa quando recebeu uma visita totalmente inesperada: um anjo enviado por Deus. Ele contou que ela seria a mãe de Jesus, o Filho do Altíssimo, e que até sua prima Isabel, já idosa, estava esperando um bebê, porque para Deus nada é impossível. Mesmo assustada, Maria aceitou o plano de Deus e foi correndo visitar Isabel, que a recebeu cheia de alegria. Ali, Maria explodiu em louvor com um cântico de gratidão a Deus.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade 'Ele nos amou primeiro' e estude O Libertador, p. 50, 51. Reavivados: Salmo 113."
+      "t": "Faça a atividade 'Ele nos amou primeiro' e estude O Libertador, p. 50, 51.",
+      "rv": "Salmo 113"
     }, {
       "d": "Domingo",
-      "t": "Leia a história 'Maria, a virgem', comece a decorar Lucas 1:38 e peça a Deus para sentir que você também foi escolhido para algo especial. Salmo 114."
+      "t": "Leia a história 'Maria, a virgem', comece a decorar Lucas 1:38 e peça a Deus para sentir que você também foi escolhido para algo especial.",
+      "rv": "Salmo 114"
     }, {
       "d": "Segunda",
-      "t": "Leia Lucas 1:26-34. Descubra onde mais a Bíblia fala do reino eterno dos versos 31-33 e pense: dá para ter dúvidas e ainda adorar a Deus? Salmo 115."
+      "t": "Leia Lucas 1:26-34. Descubra onde mais a Bíblia fala do reino eterno dos versos 31-33 e pense: dá para ter dúvidas e ainda adorar a Deus?",
+      "rv": "Salmo 115"
     }, {
       "d": "Terça",
-      "t": "Leia Lucas 1:35-45. Por que o anjo citou Isabel? Ache na Bíblia duas vezes em que Deus fez o impossível e conte para alguém. Salmo 116."
+      "t": "Leia Lucas 1:35-45. Por que o anjo citou Isabel? Ache na Bíblia duas vezes em que Deus fez o impossível e conte para alguém.",
+      "rv": "Salmo 116"
     }, {
       "d": "Quarta",
-      "t": "Leia Lucas 1:39-45. Veja como Isabel recebeu Maria, compare as missões das duas e pense: para que Deus escolheu você? Salmo 117."
+      "t": "Leia Lucas 1:39-45. Veja como Isabel recebeu Maria, compare as missões das duas e pense: para que Deus escolheu você?",
+      "rv": "Salmo 117"
     }, {
       "d": "Quinta",
-      "t": "Leia Lucas 1:46-55, o cântico de Maria (Magnificat). Com ajuda de um adulto, procure e escute o hino Magnificat. Salmo 118."
+      "t": "Leia Lucas 1:46-55, o cântico de Maria (Magnificat). Com ajuda de um adulto, procure e escute o hino Magnificat.",
+      "rv": "Salmo 118"
     }, {
       "d": "Sexta",
-      "t": "No culto, leia Lucas 1:26-56 com a família, crie uma música com o cântico de Maria e reconsagrem juntos a vida a Deus. Salmo 119."
+      "t": "No culto, leia Lucas 1:26-56 com a família, crie uma música com o cântico de Maria e reconsagrem juntos a vida a Deus.",
+      "rv": "Salmo 119"
     }],
     "weekly": {
       "title": "Ele nos amou primeiro",
@@ -3185,25 +3252,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "José, um carpinteiro, estava ansioso para se casar com Maria depois de ela passar três meses longe, na casa da prima. Quando Maria contou na marcenaria que estava grávida por obra de Deus, o mundo de José desabou, e ele decidiu terminar o noivado em segredo, sem expor a noiva. Naquela noite, porém, um anjo apareceu em sonho e explicou que o bebê vinha do Espírito Santo e se chamaria Jesus, o Salvador. José acordou transformado, confiou no plano de Deus e correu para contar a novidade a Maria.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade 'Eu confiarei Nele' e estude O Libertador, p. 11-15. Reavivados: Salmo 120."
+      "t": "Faça a atividade 'Eu confiarei Nele' e estude O Libertador, p. 11-15.",
+      "rv": "Salmo 120"
     }, {
       "d": "Domingo",
-      "t": "Leia a história 'A hora da verdade', imagine como José se sentiu após o sonho e comece a decorar Salmo 143:8. Salmo 121."
+      "t": "Leia a história 'A hora da verdade', imagine como José se sentiu após o sonho e comece a decorar Salmo 143:8.",
+      "rv": "Salmo 121"
     }, {
       "d": "Segunda",
-      "t": "Leia Mateus 1:18, 19 e Deuteronômio 22:21. Liste os motivos de José para deixar Maria e pense por que ele não a expôs. Salmo 122."
+      "t": "Leia Mateus 1:18, 19 e Deuteronômio 22:21. Liste os motivos de José para deixar Maria e pense por que ele não a expôs.",
+      "rv": "Salmo 122"
     }, {
       "d": "Terça",
-      "t": "Leia Lucas 1:26-38 e compare o que o anjo disse a Maria e a José. Como isso ajudou os dois a confiar? Salmo 123."
+      "t": "Leia Lucas 1:26-38 e compare o que o anjo disse a Maria e a José. Como isso ajudou os dois a confiar?",
+      "rv": "Salmo 123"
     }, {
       "d": "Quarta",
-      "t": "Leia Mateus 1:24 e Lucas 1:38. O que Maria e José fizeram depois de ouvir o anjo? Peça disposição para seguir o plano de Deus. Salmo 124."
+      "t": "Leia Mateus 1:24 e Lucas 1:38. O que Maria e José fizeram depois de ouvir o anjo? Peça disposição para seguir o plano de Deus.",
+      "rv": "Salmo 124"
     }, {
       "d": "Quinta",
-      "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje. Salmo 125."
+      "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje.",
+      "rv": "Salmo 125"
     }, {
       "d": "Sexta",
-      "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula. Salmo 126."
+      "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula.",
+      "rv": "Salmo 126"
     }],
     "weekly": {
       "title": "Eu confiarei Nele",
@@ -3472,25 +3546,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Por causa de um censo mandado por César Augusto, José e Maria fizeram uma longa viagem de Nazaré até Belém, a cidade de Davi. Lá, todos os lugares estavam cheios, e eles acabaram passando a noite num estábulo, onde Jesus nasceu e foi deitado numa manjedoura. Nos campos, um anjo deu aos pastores a melhor notícia do mundo, e um coro de anjos encheu o céu de louvor. Os pastores correram para ver o Bebê, adoraram e depois saíram contando a todos o que tinham visto e ouvido.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"Adoramos a Deus com alegria\". Estude O Libertador, p. 23-26. Reavivados: Salmo 127."
+      "t": "Faça a atividade da semana \"Adoramos a Deus com alegria\". Estude O Libertador, p. 23-26.",
+      "rv": "Salmo 127"
     }, {
       "d": "Domingo",
-      "t": "Leia a história e comece a decorar o verso. Peça a Deus para descobrir algo novo nessa história tão conhecida. Reavivados: Salmo 128."
+      "t": "Leia a história e comece a decorar o verso. Peça a Deus para descobrir algo novo nessa história tão conhecida.",
+      "rv": "Salmo 128"
     }, {
       "d": "Segunda",
-      "t": "Leia Lucas 2:1-7. Será que Maria e José imaginavam onde o Bebê nasceria? Cante seu hino de Natal favorito e escreva uma oração de louvor. Salmo 129."
+      "t": "Leia Lucas 2:1-7. Será que Maria e José imaginavam onde o Bebê nasceria? Cante seu hino de Natal favorito e escreva uma oração de louvor.",
+      "rv": "Salmo 129"
     }, {
       "d": "Terça",
-      "t": "Leia Lucas 2:8-14. Por que essa notícia é alegria para todos? Monte um cenário do nascimento com o que tiver em casa. Salmo 130."
+      "t": "Leia Lucas 2:8-14. Por que essa notícia é alegria para todos? Monte um cenário do nascimento com o que tiver em casa.",
+      "rv": "Salmo 130"
     }, {
       "d": "Quarta",
-      "t": "Leia Lucas 2:15, 16. Lembre uma notícia boa que você não via a hora de conferir e anote no diário. Convide alguém para o culto de sexta. Salmo 131."
+      "t": "Leia Lucas 2:15, 16. Lembre uma notícia boa que você não via a hora de conferir e anote no diário. Convide alguém para o culto de sexta.",
+      "rv": "Salmo 131"
     }, {
       "d": "Quinta",
-      "t": "Leia Lucas 2:17-20, Isaías 40:9 e 52:7. Contorne seu pé no papel e escreva o verso dentro, com seu nome no lugar de \"pastores\". Salmo 132."
+      "t": "Leia Lucas 2:17-20, Isaías 40:9 e 52:7. Contorne seu pé no papel e escreva o verso dentro, com seu nome no lugar de \"pastores\".",
+      "rv": "Salmo 132"
     }, {
       "d": "Sexta",
-      "t": "Leia Lucas 2:1-20. Mostre ao seu convidado o cenário que você montou e louve a Deus pelas boas-novas. Reavivados: Salmo 133."
+      "t": "Leia Lucas 2:1-20. Mostre ao seu convidado o cenário que você montou e louve a Deus pelas boas-novas.",
+      "rv": "Salmo 133"
     }],
     "weekly": {
       "title": "Adoramos a Deus com alegria",
@@ -3755,25 +3836,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Sábios do Oriente viram uma estrela diferente e, estudando as profecias e guiados por sonhos, decidiram partir com presentes para encontrar o Rei prometido. Em Jerusalém, a pergunta deles deixou Herodes preocupado, e ele descobriu pelos estudiosos que o Messias nasceria em Belém. Seguindo a estrela, os sábios encontraram Jesus numa casa simples, O adoraram e entregaram ouro, incenso e mirra. Deus os avisou em sonho para não voltar a Herodes e também avisou José, que fugiu com Maria e Jesus para o Egito.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"Confiança total em Jesus\". Estude O Libertador, p. 31-35. Reavivados: Salmo 134."
+      "t": "Faça a atividade da semana \"Confiança total em Jesus\". Estude O Libertador, p. 31-35.",
+      "rv": "Salmo 134"
     }, {
       "d": "Domingo",
-      "t": "Leia a história e comece a decorar o verso. Desenhe, pinte ou modele a estrela que guiou os sábios. Agradeça a Deus por guiar você. Salmo 135."
+      "t": "Leia a história e comece a decorar o verso. Desenhe, pinte ou modele a estrela que guiou os sábios. Agradeça a Deus por guiar você.",
+      "rv": "Salmo 135"
     }, {
       "d": "Segunda",
-      "t": "Leia Mateus 2:1-3. Por que Herodes ficou tão perturbado com o novo rei? Peça para perceber os sinais de Deus na natureza. Salmo 136."
+      "t": "Leia Mateus 2:1-3. Por que Herodes ficou tão perturbado com o novo rei? Peça para perceber os sinais de Deus na natureza.",
+      "rv": "Salmo 136"
     }, {
       "d": "Terça",
-      "t": "Leia Mateus 2:4-6. Se os sacerdotes sabiam onde o Messias nasceria, por que não foram procurá-Lo? Peça coragem para seguir a Deus. Salmo 137."
+      "t": "Leia Mateus 2:4-6. Se os sacerdotes sabiam onde o Messias nasceria, por que não foram procurá-Lo? Peça coragem para seguir a Deus.",
+      "rv": "Salmo 137"
     }, {
       "d": "Quarta",
-      "t": "Leia Mateus 2:7-12. Pesquise para que serviam ouro, incenso e mirra. Qual é o seu \"presente\" para Jesus? Anote no diário. Salmo 138."
+      "t": "Leia Mateus 2:7-12. Pesquise para que serviam ouro, incenso e mirra. Qual é o seu \"presente\" para Jesus? Anote no diário.",
+      "rv": "Salmo 138"
     }, {
       "d": "Quinta",
-      "t": "Leia Mateus 2:13-15. Se tivesse só duas horas para mudar de país, o que levaria? Ore para estar pronto a seguir Deus. Salmo 139."
+      "t": "Leia Mateus 2:13-15. Se tivesse só duas horas para mudar de país, o que levaria? Ore para estar pronto a seguir Deus.",
+      "rv": "Salmo 139"
     }, {
       "d": "Sexta",
-      "t": "Cante hinos de Natal, terminando com \"Estrela de Luz\" (HA 85). Leia Mateus 2:1-15, Isaías 9:6, 7, Miqueias 5:2 e Números 24:17. Salmo 140."
+      "t": "Cante hinos de Natal, terminando com \"Estrela de Luz\" (HA 85). Leia Mateus 2:1-15, Isaías 9:6, 7, Miqueias 5:2 e Números 24:17.",
+      "rv": "Salmo 140"
     }],
     "weekly": {
       "title": "Confiança total em Jesus",
@@ -4038,25 +4126,32 @@ var DATA = BOOT && BOOT.data || {
     "summary": "Na última aula do trimestre, o Prof. Tiago mostra à turma como o nascimento de Jesus já apontava para a Sua morte na cruz: cidades lotadas, lugares emprestados e o Pão da Vida nascendo na \"Casa de Pão\". Rafael e Mariana descobrem outros paralelos, como os dois Josés que envolveram Jesus em panos e os anjos que trouxeram boas notícias no começo e no fim da história. Manu quer dar algo a Jesus em gratidão, e o professor explica que Ele só quer o nosso coração. A turma aprende uma oração para se entregar a Deus todas as manhãs e começar o novo ano com Ele.",
     "days": [{
       "d": "Sábado",
-      "t": "Faça a atividade Coração novo. Estude Primeiros Escritos, p. 147-149, e Caminho a Cristo, p. 37-48. Leia o Salmo 141."
+      "t": "Faça a atividade Coração novo. Estude Primeiros Escritos, p. 147-149, e Caminho a Cristo, p. 37-48. Leia o.",
+      "rv": "Salmo 141"
     }, {
       "d": "Domingo",
-      "t": "Leia a história e comece a decorar o verso. Faça a oração de entrega a Deus todas as manhãs da semana. Leia o Salmo 142."
+      "t": "Leia a história e comece a decorar o verso. Faça a oração de entrega a Deus todas as manhãs da semana. Leia o.",
+      "rv": "Salmo 142"
     }, {
       "d": "Segunda",
-      "t": "Leia João 3:16, 17 e repita os versos três vezes ao dia. Anote o que eles ensinam sobre o plano de salvação. Leia o Salmo 143."
+      "t": "Leia João 3:16, 17 e repita os versos três vezes ao dia. Anote o que eles ensinam sobre o plano de salvação. Leia o.",
+      "rv": "Salmo 143"
     }, {
       "d": "Terça",
-      "t": "Relembre as lições do trimestre e conte a um adulto do que você mais gostou na lição que escolheu. Leia o Salmo 144."
+      "t": "Relembre as lições do trimestre e conte a um adulto do que você mais gostou na lição que escolheu. Leia o.",
+      "rv": "Salmo 144"
     }, {
       "d": "Quarta",
-      "t": "Leia Jeremias 29:11-14. Imagine um autorretrato seu buscando a Deus de todo o coração e agradeça pelo plano de salvação. Leia o Salmo 145."
+      "t": "Leia Jeremias 29:11-14. Imagine um autorretrato seu buscando a Deus de todo o coração e agradeça pelo plano de salvação. Leia o.",
+      "rv": "Salmo 145"
     }, {
       "d": "Quinta",
-      "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o Salmo 146."
+      "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o.",
+      "rv": "Salmo 146"
     }, {
       "d": "Sexta",
-      "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o Salmo 147."
+      "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o.",
+      "rv": "Salmo 147"
     }],
     "weekly": {
       "title": "Coração novo",
@@ -5010,13 +5105,18 @@ function closeBible() {
 modal.addEventListener("click", e => {
   if (e.target === modal && sheet.classList.contains("bible")) closeBible();
 });
+
+/* "Reavivados por Sua Palavra": o salmo do dia (campo "rv" dos dias, só nos Pré-adolescentes), em botão que abre a passagem. */
+function rvHTML(d) {
+  return d.rv ? `<p class="rv"><span>Reavivados por Sua Palavra</span> ${linkRefs(d.rv)}</p>` : "";
+}
 function tabSemana(L, z) {
   var today = new Date();
   today.setHours(0, 0, 0, 0);
   z.innerHTML = `<div class="days">${L.days.map((d, i) => {
     var dd = dayDate(L, i),
       isToday = !!dd && +dd === +today;
-    return `<div class="day ${isToday ? "today" : ""}"><b>${esc(d.d)}${isToday ? " · hoje" : ""}</b><p>${linkRefs(d.t)}</p></div>`;
+    return `<div class="day ${isToday ? "today" : ""}"><b>${esc(d.d)}${isToday ? " · hoje" : ""}</b><p>${linkRefs(d.t)}</p>${rvHTML(d)}</div>`;
   }).join("")}</div>
     ${L.study ? `<p class="foot">Leitura da semana: ${linkRefs(L.study)}</p>` : ""}
     <p class="foot">Toque numa referência para ler a passagem na Bíblia (Nova Almeida Atualizada).</p>`;
@@ -5118,7 +5218,7 @@ function tabApres(L, z) {
       nq = L.questions.filter(q => q.d === d.d).length,
       dd = dayDate(L, s.i);
     h = `<span class="eyebrow">Recapitulando a semana · Dia ${s.i + 1} de ${L.days.length}${dd ? " · " + dd.getDate() + " de " + MNAMES[dd.getMonth()] : ""}</span><h1 style="color:var(--lc)">${esc(d.d)}</h1>
-    <p class="prompt">${esc(d.t)}</p>${pickerUI(st)}<p class="muted" style="font-weight:700">Quem for sorteado conta o que estudou neste dia.${nq ? ` Depois, ${nq === 1 ? "1 pergunta" : nq + " perguntas"} sobre ele.` : ""}</p>`;
+    <p class="prompt">${esc(d.t)}</p>${rvHTML(d)}${pickerUI(st)}<p class="muted" style="font-weight:700">Quem for sorteado conta o que estudou neste dia.${nq ? ` Depois, ${nq === 1 ? "1 pergunta" : nq + " perguntas"} sobre ele.` : ""}</p>`;
   } else if (s.k === "q") {
     var q = L.questions[s.i],
       a = st.ans[st.slide];
@@ -5132,17 +5232,13 @@ function tabApres(L, z) {
       return `<button class="opt ${c}" ${act("answer", k)} ${a !== undefined ? "disabled" : ""}><span class="n">${ABC[k]}</span><span>${esc(o)}</span></button>`;
     }).join("")}</div></div>`;
   } else if (s.k === "wintro") {
-    h = `<span class="eyebrow">Desafio</span><h1 style="color:var(--lc)">Palavras embaralhadas</h1><p class="lead">Cada palavra da lição está com as letras fora de ordem. Leia a dica, tente montar a palavra e toque em “Revelar”.</p><div class="tiles" style="justify-content:flex-start">${scramble("JUVENIS").map(c => `<span class="tile">${c}</span>`).join("")}</div>`;
+    h = `<span class="eyebrow">Desafio</span><h1 style="color:var(--lc)">Palavras embaralhadas</h1><p class="lead">Cada palavra da lição está com as letras fora de ordem. Leia a dica, tente montar a palavra e toque em “Revelar”. Vamos treinar:</p>${wordTiles(st, "JUVENIS")}`;
   } else if (s.k === "w") {
     var _L$words$s$i = L.words[s.i],
       w = _L$words$s$i[0],
       hint = _L$words$s$i[1];
-    if (!st.mix[st.slide]) st.mix[st.slide] = scramble(w);
-    var shown = st.shown[st.slide];
     h = `<span class="eyebrow">Palavra ${s.i + 1} de ${L.words.length} · ${[...w].length} letras</span>${pickerUI(st)}
-    <div class="tiles" style="justify-content:flex-start">${st.mix[st.slide].map(c => `<span class="tile">${c}</span>`).join("")}</div>
-    <p class="prompt" style="font-size:clamp(1.1rem,2.6vw,1.45rem)"><span class="muted">Dica:</span> ${esc(hint)}</p>
-    ${shown ? `<div class="tiles answer" style="justify-content:flex-start">${[...w].map(c => `<span class="tile">${c}</span>`).join("")}</div>` : `<div class="row"><button class="btn lc" ${act("revealW")}>Revelar</button><button class="btn alt" ${act("remix")}>Embaralhar de novo</button></div>`}`;
+    ${wordTiles(st, w, `<p class="prompt" style="font-size:clamp(1.1rem,2.6vw,1.45rem)"><span class="muted">Dica:</span> ${esc(hint)}</p>`)}`;
   } else if (s.k === "weekly") {
     h = `<span class="eyebrow">Desafio da semana</span><h2 style="color:var(--lc)">${esc(L.weekly.title)}</h2><p class="body">${esc(L.weekly.how)}</p>
     ${L.weekly.answer ? st.weekly ? `<p class="quote">${esc(L.weekly.answer)}</p>` : `<div class="row"><button class="btn lc" ${act("showWeekly")}>Mostrar resposta</button></div>` : `<p class="muted">Resolvam juntos na revista.</p>`}`;
@@ -5174,6 +5270,13 @@ function answer(k) {
   if (k >= 0) (k === q.a ? sGood : sBad)();
   render();
 }
+/* Letras embaralhadas do slide (a mistura fica guardada), a dica opcional e "Revelar" / "Embaralhar de novo". */
+function wordTiles(st, w, mid) {
+  if (!st.mix[st.slide]) st.mix[st.slide] = scramble(w);
+  var tl = a => a.map(c => `<span class="tile">${c}</span>`).join("");
+  return `<div class="tiles" style="justify-content:flex-start">${tl(st.mix[st.slide])}</div>${mid || ""}
+    ${st.shown[st.slide] ? `<div class="tiles answer" style="justify-content:flex-start">${tl([...w])}</div>` : `<div class="row"><button class="btn lc" ${act("revealW")}>Revelar</button><button class="btn alt" ${act("remix")}>Embaralhar de novo</button></div>`}`;
+}
 function revealW() {
   var st = t(V.n);
   st.shown[st.slide] = true;
@@ -5182,7 +5285,7 @@ function revealW() {
 function remix() {
   var st = t(V.n);
   var s = deck(byN(V.n))[st.slide];
-  st.mix[st.slide] = scramble(byN(V.n).words[s.i][0]);
+  st.mix[st.slide] = scramble(s.k === "wintro" ? "JUVENIS" : byN(V.n).words[s.i][0]);
   render();
 }
 

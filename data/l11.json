@@ -9,13 +9,13 @@
   "msg": "O nascimento de Jesus continua sendo a boa-nova de grande alegria.",
   "summary": "Por causa de um censo mandado por César Augusto, José e Maria fizeram uma longa viagem de Nazaré até Belém, a cidade de Davi. Lá, todos os lugares estavam cheios, e eles acabaram passando a noite num estábulo, onde Jesus nasceu e foi deitado numa manjedoura. Nos campos, um anjo deu aos pastores a melhor notícia do mundo, e um coro de anjos encheu o céu de louvor. Os pastores correram para ver o Bebê, adoraram e depois saíram contando a todos o que tinham visto e ouvido.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade da semana \"Adoramos a Deus com alegria\". Estude O Libertador, p. 23-26. Reavivados: Salmo 127."},
-    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Peça a Deus para descobrir algo novo nessa história tão conhecida. Reavivados: Salmo 128."},
-    {"d": "Segunda", "t": "Leia Lucas 2:1-7. Será que Maria e José imaginavam onde o Bebê nasceria? Cante seu hino de Natal favorito e escreva uma oração de louvor. Salmo 129."},
-    {"d": "Terça", "t": "Leia Lucas 2:8-14. Por que essa notícia é alegria para todos? Monte um cenário do nascimento com o que tiver em casa. Salmo 130."},
-    {"d": "Quarta", "t": "Leia Lucas 2:15, 16. Lembre uma notícia boa que você não via a hora de conferir e anote no diário. Convide alguém para o culto de sexta. Salmo 131."},
-    {"d": "Quinta", "t": "Leia Lucas 2:17-20, Isaías 40:9 e 52:7. Contorne seu pé no papel e escreva o verso dentro, com seu nome no lugar de \"pastores\". Salmo 132."},
-    {"d": "Sexta", "t": "Leia Lucas 2:1-20. Mostre ao seu convidado o cenário que você montou e louve a Deus pelas boas-novas. Reavivados: Salmo 133."}
+    {"d": "Sábado", "t": "Faça a atividade da semana \"Adoramos a Deus com alegria\". Estude O Libertador, p. 23-26.", "rv": "Salmo 127"},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Peça a Deus para descobrir algo novo nessa história tão conhecida.", "rv": "Salmo 128"},
+    {"d": "Segunda", "t": "Leia Lucas 2:1-7. Será que Maria e José imaginavam onde o Bebê nasceria? Cante seu hino de Natal favorito e escreva uma oração de louvor.", "rv": "Salmo 129"},
+    {"d": "Terça", "t": "Leia Lucas 2:8-14. Por que essa notícia é alegria para todos? Monte um cenário do nascimento com o que tiver em casa.", "rv": "Salmo 130"},
+    {"d": "Quarta", "t": "Leia Lucas 2:15, 16. Lembre uma notícia boa que você não via a hora de conferir e anote no diário. Convide alguém para o culto de sexta.", "rv": "Salmo 131"},
+    {"d": "Quinta", "t": "Leia Lucas 2:17-20, Isaías 40:9 e 52:7. Contorne seu pé no papel e escreva o verso dentro, com seu nome no lugar de \"pastores\".", "rv": "Salmo 132"},
+    {"d": "Sexta", "t": "Leia Lucas 2:1-20. Mostre ao seu convidado o cenário que você montou e louve a Deus pelas boas-novas.", "rv": "Salmo 133"}
   ],
   "weekly": {"title": "Adoramos a Deus com alegria", "how": "Resolva uma cruzadinha de três palavras (começando com G, P e D) e use as respostas para completar as lacunas de Colossenses 1:10-12.", "answer": "dando graças ao Pai"},
   "questions": [

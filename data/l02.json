@@ -14,31 +14,38 @@
   "days": [
     {
       "d": "Sábado",
-      "t": "Faça a atividade da semana \"O verdadeiro Deus\" e estude Os Embaixadores, p. 87-90. Leitura: Salmo 64."
+      "t": "Faça a atividade da semana \"O verdadeiro Deus\" e estude Os Embaixadores, p. 87-90.",
+      "rv": "Salmo 64"
     },
     {
       "d": "Domingo",
-      "t": "Leia a história \"Milagre em Listra\" e aprenda o verso. Pense em como se sentiria se fosse acusado injustamente e peça que Deus use você. Leitura: Salmo 65."
+      "t": "Leia a história \"Milagre em Listra\" e aprenda o verso. Pense em como se sentiria se fosse acusado injustamente e peça que Deus use você.",
+      "rv": "Salmo 65"
     },
     {
       "d": "Segunda",
-      "t": "Leia Atos 14:8-10. Escreva ou desenhe o que é \"fé para ser curado\" e conte a alguém um exemplo de grande fé. Leitura: Salmo 66."
+      "t": "Leia Atos 14:8-10. Escreva ou desenhe o que é \"fé para ser curado\" e conte a alguém um exemplo de grande fé.",
+      "rv": "Salmo 66"
     },
     {
       "d": "Terça",
-      "t": "Leia Atos 14:11, 12. Pesquise quem eram Zeus e Hermes e pense se algo está tomando o lugar de Deus na sua vida. Leitura: Salmo 67."
+      "t": "Leia Atos 14:11, 12. Pesquise quem eram Zeus e Hermes e pense se algo está tomando o lugar de Deus na sua vida.",
+      "rv": "Salmo 67"
     },
     {
       "d": "Quarta",
-      "t": "Leia Atos 14:14-18. Pense por que eles rasgaram as roupas e faça um cartaz para o quarto: \"A Deus seja a glória\". Leitura: Salmo 68."
+      "t": "Leia Atos 14:14-18. Pense por que eles rasgaram as roupas e faça um cartaz para o quarto: \"A Deus seja a glória\".",
+      "rv": "Salmo 68"
     },
     {
       "d": "Quinta",
-      "t": "Converse com seus pais ou um professor sobre uma vez em que deram a Deus a honra que queriam dar a eles. Leitura: Salmo 69."
+      "t": "Converse com seus pais ou um professor sobre uma vez em que deram a Deus a honra que queriam dar a eles.",
+      "rv": "Salmo 69"
     },
     {
       "d": "Sexta",
-      "t": "No culto familiar, leia versos de louvor e cante um hino de adoração a Deus. Ore para que sua vida honre o nome Dele. Leitura: Salmo 70."
+      "t": "No culto familiar, leia versos de louvor e cante um hino de adoração a Deus. Ore para que sua vida honre o nome Dele.",
+      "rv": "Salmo 70"
     }
   ],
   "weekly": {

@@ -9,13 +9,13 @@
   "msg": "Adoramos a Deus porque Ele nos escolheu como Seus filhos.",
   "summary": "Maria, uma jovem noiva de Nazaré, estava cuidando da casa quando recebeu uma visita totalmente inesperada: um anjo enviado por Deus. Ele contou que ela seria a mãe de Jesus, o Filho do Altíssimo, e que até sua prima Isabel, já idosa, estava esperando um bebê, porque para Deus nada é impossível. Mesmo assustada, Maria aceitou o plano de Deus e foi correndo visitar Isabel, que a recebeu cheia de alegria. Ali, Maria explodiu em louvor com um cântico de gratidão a Deus.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade 'Ele nos amou primeiro' e estude O Libertador, p. 50, 51. Reavivados: Salmo 113."},
-    {"d": "Domingo", "t": "Leia a história 'Maria, a virgem', comece a decorar Lucas 1:38 e peça a Deus para sentir que você também foi escolhido para algo especial. Salmo 114."},
-    {"d": "Segunda", "t": "Leia Lucas 1:26-34. Descubra onde mais a Bíblia fala do reino eterno dos versos 31-33 e pense: dá para ter dúvidas e ainda adorar a Deus? Salmo 115."},
-    {"d": "Terça", "t": "Leia Lucas 1:35-45. Por que o anjo citou Isabel? Ache na Bíblia duas vezes em que Deus fez o impossível e conte para alguém. Salmo 116."},
-    {"d": "Quarta", "t": "Leia Lucas 1:39-45. Veja como Isabel recebeu Maria, compare as missões das duas e pense: para que Deus escolheu você? Salmo 117."},
-    {"d": "Quinta", "t": "Leia Lucas 1:46-55, o cântico de Maria (Magnificat). Com ajuda de um adulto, procure e escute o hino Magnificat. Salmo 118."},
-    {"d": "Sexta", "t": "No culto, leia Lucas 1:26-56 com a família, crie uma música com o cântico de Maria e reconsagrem juntos a vida a Deus. Salmo 119."}
+    {"d": "Sábado", "t": "Faça a atividade 'Ele nos amou primeiro' e estude O Libertador, p. 50, 51.", "rv": "Salmo 113"},
+    {"d": "Domingo", "t": "Leia a história 'Maria, a virgem', comece a decorar Lucas 1:38 e peça a Deus para sentir que você também foi escolhido para algo especial.", "rv": "Salmo 114"},
+    {"d": "Segunda", "t": "Leia Lucas 1:26-34. Descubra onde mais a Bíblia fala do reino eterno dos versos 31-33 e pense: dá para ter dúvidas e ainda adorar a Deus?", "rv": "Salmo 115"},
+    {"d": "Terça", "t": "Leia Lucas 1:35-45. Por que o anjo citou Isabel? Ache na Bíblia duas vezes em que Deus fez o impossível e conte para alguém.", "rv": "Salmo 116"},
+    {"d": "Quarta", "t": "Leia Lucas 1:39-45. Veja como Isabel recebeu Maria, compare as missões das duas e pense: para que Deus escolheu você?", "rv": "Salmo 117"},
+    {"d": "Quinta", "t": "Leia Lucas 1:46-55, o cântico de Maria (Magnificat). Com ajuda de um adulto, procure e escute o hino Magnificat.", "rv": "Salmo 118"},
+    {"d": "Sexta", "t": "No culto, leia Lucas 1:26-56 com a família, crie uma música com o cântico de Maria e reconsagrem juntos a vida a Deus.", "rv": "Salmo 119"}
   ],
   "weekly": {"title": "Ele nos amou primeiro", "how": "Encontre no caça-palavras o verso de 1 João 4:19 (ARA); cada palavra começa logo depois da última letra da anterior, formando uma linha contínua.", "answer": "Nós amamos porque Ele nos amou primeiro."},
   "questions": [

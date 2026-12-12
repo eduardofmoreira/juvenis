@@ -9,13 +9,13 @@
   "msg": "Como Deus planejou o dom da salvação para nós, vamos planejar buscá-Lo diariamente.",
   "summary": "Na última aula do trimestre, o Prof. Tiago mostra à turma como o nascimento de Jesus já apontava para a Sua morte na cruz: cidades lotadas, lugares emprestados e o Pão da Vida nascendo na \"Casa de Pão\". Rafael e Mariana descobrem outros paralelos, como os dois Josés que envolveram Jesus em panos e os anjos que trouxeram boas notícias no começo e no fim da história. Manu quer dar algo a Jesus em gratidão, e o professor explica que Ele só quer o nosso coração. A turma aprende uma oração para se entregar a Deus todas as manhãs e começar o novo ano com Ele.",
   "days": [
-    {"d": "Sábado", "t": "Faça a atividade Coração novo. Estude Primeiros Escritos, p. 147-149, e Caminho a Cristo, p. 37-48. Leia o Salmo 141."},
-    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Faça a oração de entrega a Deus todas as manhãs da semana. Leia o Salmo 142."},
-    {"d": "Segunda", "t": "Leia João 3:16, 17 e repita os versos três vezes ao dia. Anote o que eles ensinam sobre o plano de salvação. Leia o Salmo 143."},
-    {"d": "Terça", "t": "Relembre as lições do trimestre e conte a um adulto do que você mais gostou na lição que escolheu. Leia o Salmo 144."},
-    {"d": "Quarta", "t": "Leia Jeremias 29:11-14. Imagine um autorretrato seu buscando a Deus de todo o coração e agradeça pelo plano de salvação. Leia o Salmo 145."},
-    {"d": "Quinta", "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o Salmo 146."},
-    {"d": "Sexta", "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o Salmo 147."}
+    {"d": "Sábado", "t": "Faça a atividade Coração novo. Estude Primeiros Escritos, p. 147-149, e Caminho a Cristo, p. 37-48. Leia o.", "rv": "Salmo 141"},
+    {"d": "Domingo", "t": "Leia a história e comece a decorar o verso. Faça a oração de entrega a Deus todas as manhãs da semana. Leia o.", "rv": "Salmo 142"},
+    {"d": "Segunda", "t": "Leia João 3:16, 17 e repita os versos três vezes ao dia. Anote o que eles ensinam sobre o plano de salvação. Leia o.", "rv": "Salmo 143"},
+    {"d": "Terça", "t": "Relembre as lições do trimestre e conte a um adulto do que você mais gostou na lição que escolheu. Leia o.", "rv": "Salmo 144"},
+    {"d": "Quarta", "t": "Leia Jeremias 29:11-14. Imagine um autorretrato seu buscando a Deus de todo o coração e agradeça pelo plano de salvação. Leia o.", "rv": "Salmo 145"},
+    {"d": "Quinta", "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o.", "rv": "Salmo 146"},
+    {"d": "Sexta", "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o.", "rv": "Salmo 147"}
   ],
   "weekly": {"title": "Coração novo", "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.", "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26)."},
   "questions": [
