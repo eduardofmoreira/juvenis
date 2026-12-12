@@ -91,6 +91,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .day b{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--lc)}
 .day.today{outline:3px solid var(--lc)}
 .day p{line-height:1.5}
+.bref{font:inherit;font-weight:700;color:var(--torch);background:rgba(255,201,77,.12);border:0;border-bottom:2px solid var(--torch);border-radius:4px;padding:0 .2em;margin:0;cursor:pointer;white-space:nowrap}
+.bref:hover,.bref:focus{background:rgba(255,201,77,.3);outline:none}
+.bible .btext{max-height:60vh;overflow-y:auto;line-height:1.6;font-size:1.1rem;padding-right:6px}
+.bible .btext sup{color:var(--torch);font-family:var(--mono);font-size:.7em;margin-right:.2em}
+.bible .btext .bh{display:block;font-weight:700;margin:.4em 0 .2em;opacity:.8}
+.bible .btext:focus{outline:2px solid var(--torch);outline-offset:4px}
 .mem{font-size:clamp(1.25rem,3.2vw,1.9rem);line-height:1.75;font-weight:700;background:var(--panel);border-radius:16px;padding:22px}
 .gap{display:inline-block;border-bottom:3px solid var(--lc);color:transparent;cursor:pointer;line-height:1.15}
 .count{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:800}
@@ -261,6 +267,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 [data-tv] .day{padding:1rem;border-radius:.9rem}
 [data-tv] .day b{font-size:1.85rem}
 [data-tv] .day p{font-size:1.1rem}
+[data-tv] .bible .btext{max-height:62vh;font-size:1.6rem}
+[data-tv] .bible h2{font-size:2.4rem}
 /* apresentação: ocupa a tela inteira, sem rolagem */
 [data-tv][data-view="apres"] #app,[data-tv][data-view="board"] #app{height:100vh;overflow:hidden}
 [data-tv] #tab{flex:1;min-height:0}
@@ -662,15 +670,62 @@ function showAll(){t(V.n).hidden.clear();render()}
 function peek(i){t(V.n).hidden.delete(i);render()}
 /* Os 7 dias da lição são estudados na semana ANTES da aula: o Sábado é 7 dias antes da data da lição,
    e na aula a turma recapitula essa semana. */
-function dayDate(L,i){const base=lDate(L);if(!base)return null;const d=new Date(base);d.setDate(base.getDate()-7+i);return d}
+/* Data de cada dia da semana da lição (i = 0 é o Sábado). Pré-adolescentes: a semana começa no sábado da lição
+   (lição de 5/12: Terça = 8/12). Adolescentes (DATA.capa.dates = "semana"): a semana de estudo vem antes da aula. */
+function dayDate(L,i){const base=lDate(L);if(!base)return null;const d=new Date(base);d.setDate(base.getDate()+(DATA.capa&&DATA.capa.dates==="semana"?-7:0)+i);return d}
 /* Data da lição como a revista da classe escreve: o sábado da aula ("12 de dezembro") ou, nos Adolescentes
    (DATA.capa.dates = "semana"), a semana de estudo antes da aula ("5 a 11 de dezembro"). */
 function lessonDate(l){const a=DATA.capa&&DATA.capa.dates==="semana"&&dayDate(l,0),b=a&&dayDate(l,6);if(!a)return l.date;
   return a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${MNAMES[b.getMonth()]}`:`${a.getDate()} de ${MNAMES[a.getMonth()]} a ${b.getDate()} de ${MNAMES[b.getMonth()]}`}
+/* ---------- Bíblia: referências da aba Semana viram botões que abrem a passagem ----------
+   O texto vem da Nova Almeida Atualizada (NAA 2017), buscado na hora pela API pública bolls.life
+   (não guardamos a Bíblia no projeto). Precisa de internet; sem ela, a janela avisa. */
+const BOOKS="Gênesis|Gn;Êxodo|Êx|Ex;Levítico|Lv;Números|Nm;Deuteronômio|Dt;Josué|Js;Juízes|Jz;Rute|Rt;1 Samuel|1Sm;2 Samuel|2Sm;1 Reis|1Rs;2 Reis|2Rs;1 Crônicas|1Cr;2 Crônicas|2Cr;Esdras|Ed;Neemias|Ne;Ester|Et;Jó;Salmos|Salmo|Sl;Provérbios|Pv;Eclesiastes|Ec;Cântico dos Cânticos|Cânticos|Ct;Isaías|Is;Jeremias|Jr;Lamentações|Lm;Ezequiel|Ez;Daniel|Dn;Oseias|Oséias;Joel|Jl;Amós|Am;Obadias|Ob;Jonas|Jn;Miqueias|Miquéias|Mq;Naum;Habacuque|Hc;Sofonias|Sf;Ageu|Ag;Zacarias|Zc;Malaquias|Ml;Mateus|Mt;Marcos|Mc;Lucas|Lc;João|Jo;Atos|At;Romanos|Rm;1 Coríntios|1Co;2 Coríntios|2Co;Gálatas|Gl;Efésios|Ef;Filipenses|Fp;Colossenses|Cl;1 Tessalonicenses|1Ts;2 Tessalonicenses|2Ts;1 Timóteo|1Tm;2 Timóteo|2Tm;Tito|Tt;Filemom|Fm;Hebreus|Hb;Tiago|Tg;1 Pedro|1Pe;2 Pedro|2Pe;1 João|1Jo;2 João|2Jo;3 João|3Jo;Judas|Jd;Apocalipse|Ap".split(";").map(x=>x.split("|"));
+const BMAP={},BALT=[];BOOKS.forEach((a,i)=>a.forEach(n=>{BMAP[n]=i+1;BALT.push(n)}));BALT.sort((a,b)=>b.length-a.length);
+/* versos: "1-7", "1, 2", "8-10". Depois da vírgula, um número seguido de nome de livro ("11, 1 Reis") não entra. */
+const VS="\\d+(?:\\s*[-–]\\s*\\d+)?(?:\\s*,\\s*\\d+(?![\\d:])(?!\\s+[A-ZÀ-Ý])(?:\\s*[-–]\\s*\\d+)?)*";
+const RXREF=new RegExp("(^|[^0-9A-Za-zÀ-ÿ])("+BALT.join("|")+")\\s+(\\d+)(?::("+VS+"))?(?![\\d:])","g");
+const RXCONT=new RegExp("^(\\s*(?:;|,|e)\\s*)(\\d+):("+VS+")");
+/* Referências de um texto: [{s,e,b,c,v}], "Salmos 20:7; 32:8-10" dá duas (a segunda herda o livro). */
+function bibleRefs(t){const out=[];let m;RXREF.lastIndex=0;
+  while((m=RXREF.exec(t))){const b=BMAP[m[2]];let end=RXREF.lastIndex,k;
+    out.push({s:m.index+m[1].length,e:end,b,c:+m[3],v:(m[4]||"").replace(/\s+/g,"")});
+    while((k=RXCONT.exec(t.slice(end)))){out.push({s:end+k[1].length,e:end+k[0].length,b,c:+k[2],v:k[3].replace(/\s+/g,"")});end+=k[0].length}
+    RXREF.lastIndex=end}
+  return out}
+/* esc() do texto, com cada referência virando um botão. */
+function linkRefs(t){t=String(t||"");let h="",i=0;
+  bibleRefs(t).forEach(r=>{h+=esc(t.slice(i,r.s))+`<button class="bref" ${act("openBible",r.b,r.c,r.v)}>${esc(t.slice(r.s,r.e))}</button>`;i=r.e});
+  return h+esc(t.slice(i))}
+const refLabel=(b,c,v)=>`${b===19?"Salmo":BOOKS[b-1][0]} ${c}${v?":"+v.replace(/,/g,", "):""}`;
+const BCACHE={};let BQ=0,BFROM=null;
+function verseSet(v){if(!v)return null;const o={};v.split(",").forEach(p=>{const m=p.split(/[-–]/);const a=+m[0],z=+(m[1]||m[0]);for(let i=a;i<=z;i++)o[i]=1});return o}
+function cleanVerse(t){const hd=[];t=String(t||"").replace(/<sup>[\s\S]*?<\/sup>/gi,"").replace(/<b>([\s\S]*?)<\/b>/gi,(x,y)=>{hd.push(y.replace(/<[^>]*>/g,"").trim());return " "})
+  .replace(/<br\s*\/?>/gi," ").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();return {hd:hd.filter(Boolean),t}}
+function openBible(b,c,v){if(!sheet.classList.contains("bible")){BFROM=document.activeElement}
+  const q=++BQ,key=b+"/"+c;sheet.className="sheet bible";modal.hidden=false;
+  sheet.innerHTML=`<div class="bhead"><span class="eyebrow">Nova Almeida Atualizada</span><h2>${esc(refLabel(b,c,v))}</h2></div>
+    <div class="btext" id="btext" tabindex="0"><p class="muted">Carregando a passagem…</p></div>
+    <div class="row">${v?`<button class="btn alt small" ${act("openBible",b,c,"")}>Ler o capítulo ${c} inteiro</button>`:""}<button class="btn small" id="bclose" ${act("closeBible")}>Fechar</button></div>`;
+  const show=vs=>{if(q!==BQ)return;const z=document.getElementById("btext");if(!z)return;const want=verseSet(v);
+    const sel=vs.filter(x=>!want||want[x.verse]);
+    z.innerHTML=sel.length?`<p>${sel.map(x=>{const r=cleanVerse(x.text);return r.hd.map(h=>`<em class="bh">${esc(h)}</em>`).join("")+`<sup>${x.verse}</sup>${esc(r.t)} `}).join("")}</p>`
+      :`<p class="muted">Não encontrei esses versos.</p>`;
+    z.scrollTop=0;if(S.tv)z.focus()};
+  if(BCACHE[key]){show(BCACHE[key]);return}
+  const fail=()=>{if(q!==BQ)return;const z=document.getElementById("btext");if(z)z.innerHTML=`<p class="muted">Não foi possível carregar a passagem. Confira a internet e tente de novo.</p><button class="btn alt small" ${act("openBible",b,c,v)}>Tentar de novo</button>`};
+  const x=new XMLHttpRequest();x.open("GET",`https://bolls.life/get-text/NAA/${b}/${c}/`);x.timeout=15000;
+  x.onload=()=>{let d=null;try{d=JSON.parse(x.responseText)}catch(e){}if(x.status===200&&d&&d.length){BCACHE[key]=d;show(d)}else fail()};
+  x.onerror=x.ontimeout=fail;x.send()}
+function closeBible(){BQ++;modal.hidden=true;sheet.className="sheet";sheet.innerHTML="";
+  if(BFROM&&document.body.contains(BFROM))BFROM.focus();BFROM=null}
+modal.addEventListener("click",e=>{if(e.target===modal&&sheet.classList.contains("bible"))closeBible()});
+
 function tabSemana(L,z){const today=new Date();today.setHours(0,0,0,0);
   z.innerHTML=`<div class="days">${L.days.map((d,i)=>{const dd=dayDate(L,i),isToday=!!dd&&+dd===+today;
-    return `<div class="day ${isToday?"today":""}"><b>${esc(d.d)}${isToday?" · hoje":""}</b><p>${esc(d.t)}</p></div>`}).join("")}</div>
-    ${L.study?`<p class="foot">Leitura da semana: ${esc(L.study)}</p>`:""}`}
+    return `<div class="day ${isToday?"today":""}"><b>${esc(d.d)}${isToday?" · hoje":""}</b><p>${linkRefs(d.t)}</p></div>`}).join("")}</div>
+    ${L.study?`<p class="foot">Leitura da semana: ${linkRefs(L.study)}</p>`:""}
+    <p class="foot">Toque numa referência para ler a passagem na Bíblia (Nova Almeida Atualizada).</p>`}
 
 /* ---------- apresentação ---------- */
 /* Capa; cada dia da semana seguido das suas perguntas ("d" na pergunta); perguntas sem dia vão depois dos dias. */
@@ -947,7 +1002,8 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-on]");if(
   window[m[1]](...(m[2]?JSON.parse("["+m[2]+"]"):[]))});
 document.addEventListener("submit",e=>{const f=e.target.closest("[data-submit]");if(f&&typeof window[f.dataset.submit]==="function")window[f.dataset.submit](e)});
 const KEYS={33:"PageUp",34:"PageDown",37:"ArrowLeft",39:"ArrowRight",49:"1",50:"2",51:"3",52:"4",97:"1",98:"2",99:"3",100:"4"};
-document.addEventListener("keydown",ev=>{const e={key:ev.key&&ev.key!=="Unidentified"?ev.key:KEYS[ev.keyCode]||"",target:ev.target,preventDefault:()=>ev.preventDefault()};if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
+document.addEventListener("keydown",ev=>{if(!modal.hidden&&sheet.classList.contains("bible")&&(ev.keyCode===27||ev.keyCode===10009)){ev.preventDefault();closeBible();return}
+  const e={key:ev.key&&ev.key!=="Unidentified"?ev.key:KEYS[ev.keyCode]||"",target:ev.target,preventDefault:()=>ev.preventDefault()};if(/INPUT|TEXTAREA/.test(e.target.tagName))return;
   if(/^[1-4]$/.test(e.key)){const scope=!modal.hidden?sheet:(V.page==="lesson"&&V.tab==="apres"?document.querySelector(".deck"):null);
     const b=scope&&scope.querySelectorAll(".opts .opt:not([disabled])")[+e.key-1];if(b){e.preventDefault();b.click()}return}
   if(V.page!=="lesson"||V.tab!=="apres"||!modal.hidden)return;
