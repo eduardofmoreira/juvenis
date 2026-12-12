@@ -28,7 +28,7 @@ cabecalho('Minha base', '../', $usuario);
     <dt>Líder da base</dt><dd><?= e($igreja['responsavel']) ?: '—' ?></dd>
     <dt>Telefone</dt><dd><?= e($igreja['telefone']) ?: '—' ?></dd>
     <dt>E-mail</dt><dd><?= e($igreja['email']) ?: '—' ?></dd>
-    <dt>Adolescentes ativos</dt>
+    <dt>Juvenis ativos por classe</dt>
     <dd><?php foreach (CLASSES as $c => $info): ?><?= e($info['nome']) ?>: <?= isset($porClasse[$c]) ? (int) $porClasse[$c] : 0 ?><br><?php endforeach; ?></dd>
   </dl>
   <p class="dica" style="margin-top:16px">Para corrigir algum dado da ficha, fale com o administrador da plataforma.</p>

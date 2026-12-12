@@ -33,7 +33,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
   - Na área do juvenil vale a igreja do próprio juvenil (`usarIgreja()`).
 - **Telas do admin:**
   - `admin/igrejas.php` (lista);
-  - `admin/igreja.php` (ficha, logo, logins da igreja; só exclui igreja sem juvenis);
+  - `admin/igreja.php` (ficha, logo, logins da igreja e as duas classes, cada uma com a contagem e o botão "Abrir a Turma", que escolhe a igreja e a classe; só exclui igreja sem juvenis);
   - `admin/usuario.php` (logins);
   - `admin/base.php` ("Minha base", ficha só para leitura do professor).
 - **Logo:** é gravada em PNG de até 480 px em `armazenamento/logos/` (`salvarLogo()`) e servida pelo `publico/logo.php?i=ID` (público, porque aparece na TV). O `foto.php` só entrega foto de juvenil da igreja atual.

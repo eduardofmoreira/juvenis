@@ -6,7 +6,8 @@ $usuario = exigirAdmin('../entrar.php');
 
 $igrejas = db()->query(
     'SELECT i.*,
-            (SELECT COUNT(*) FROM juvenis j WHERE j.igreja_id = i.id AND j.ativo = 1) AS juvenis,
+            (SELECT COUNT(*) FROM juvenis j WHERE j.igreja_id = i.id AND j.ativo = 1 AND j.classe = \'pre\') AS pre,
+            (SELECT COUNT(*) FROM juvenis j WHERE j.igreja_id = i.id AND j.ativo = 1 AND j.classe = \'adol\') AS adol,
             (SELECT COUNT(*) FROM usuarios u WHERE u.igreja_id = i.id) AS professores
        FROM igrejas i
       ORDER BY i.ativo DESC, i.campo, i.nome, i.base'
@@ -21,7 +22,7 @@ cabecalho('Igrejas', '../', $usuario);
   <div><a class="btn alt" href="usuario.php">+ Novo login</a><a class="btn" href="igreja.php">+ Nova igreja</a></div>
 </div>
 <p class="muted">Cada igreja tem a sua turma, a sua chamada, o seu XP e o seu ranking. As lições são as mesmas para todas.
-  Para trabalhar numa igreja (cadastrar os adolescentes, abrir a plataforma na TV), toque em “Entrar”.</p>
+  Para trabalhar numa igreja (cadastrar os juvenis das duas classes, abrir a plataforma na TV), toque em “Entrar”.</p>
 
 <section class="painel">
 <?php if (!$igrejas): ?>
@@ -43,7 +44,7 @@ cabecalho('Igrejas', '../', $usuario);
         </div>
         <div class="muted">
           <?= e(trim($i['cidade'] . ($i['uf'] !== '' ? '/' . $i['uf'] : ''))) ?: 'Sem cidade' ?>
-          · <?= (int) $i['juvenis'] ?> adolescente<?= (int) $i['juvenis'] === 1 ? '' : 's' ?>
+          · <?= e(nomeDaClasse('pre')) ?>: <?= (int) $i['pre'] ?> · <?= e(nomeDaClasse('adol')) ?>: <?= (int) $i['adol'] ?>
           · <?= (int) $i['professores'] ?> login<?= (int) $i['professores'] === 1 ? '' : 's' ?>
           <?php if ($i['responsavel'] !== ''): ?> · Líder: <?= e($i['responsavel']) ?><?php endif; ?>
         </div>

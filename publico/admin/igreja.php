@@ -16,9 +16,16 @@ if ($id) {
         redirecionar('igrejas.php');
     }
 }
-$st = db()->prepare('SELECT COUNT(*) FROM juvenis WHERE igreja_id = ?');
+// Cada igreja tem as duas classes (Pré-adolescentes e Adolescentes): conta os cadastrados de cada uma
+$porClasse = array_fill_keys(array_keys(CLASSES), 0);
+$st = db()->prepare('SELECT classe, COUNT(*) AS total FROM juvenis WHERE igreja_id = ? GROUP BY classe');
 $st->execute([$id]);
-$totalJuvenis = (int) $st->fetchColumn();
+foreach ($st as $l) {
+    if (isset($porClasse[$l['classe']])) {
+        $porClasse[$l['classe']] = (int) $l['total'];
+    }
+}
+$totalJuvenis = array_sum($porClasse);
 
 $erros = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -29,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erros[] = 'A página ficou aberta tempo demais. Envie de novo.';
     } elseif ($acao === 'excluir' && $id) {
         if ($totalJuvenis) {
-            $erros[] = 'Esta igreja tem adolescentes cadastrados. Desative-a em vez de excluir.';
+            $erros[] = 'Esta igreja tem juvenis cadastrados. Desative-a em vez de excluir.';
         } else {
             $pdo = db();
             $pdo->beginTransaction();
@@ -177,7 +184,7 @@ cabecalho($titulo, '../', $usuario);
     </div>
   </div>
 
-  <label class="check"><input type="checkbox" name="ativo" value="1"<?= $igreja['ativo'] ? ' checked' : '' ?>> Igreja ativa (os professores e os adolescentes conseguem entrar)</label>
+  <label class="check"><input type="checkbox" name="ativo" value="1"<?= $igreja['ativo'] ? ' checked' : '' ?>> Igreja ativa (os professores e os juvenis das duas classes conseguem entrar)</label>
 
   <div class="acoes"><button type="submit"><?= $id ? 'Salvar' : 'Cadastrar' ?></button></div>
 </form>
@@ -206,22 +213,33 @@ cabecalho($titulo, '../', $usuario);
 </section>
 
 <section class="painel">
-  <h2>Adolescentes desta base</h2>
-  <p><?= $totalJuvenis ?> cadastrado<?= $totalJuvenis === 1 ? '' : 's' ?>. Para ver, cadastrar ou editar, entre na igreja e abra a Turma.</p>
-  <?php if ($igreja['ativo']): ?>
-  <form method="post" action="../igreja.php">
-    <?= campoCsrf() ?>
-    <input type="hidden" name="volta" value="<?= e(dirname($_SERVER['SCRIPT_NAME']) . '/') ?>">
-    <button type="submit" name="igreja" value="<?= $id ?>">Entrar nesta igreja e abrir a Turma</button>
-  </form>
-  <?php endif; ?>
+  <h2>Classes desta igreja</h2>
+  <p class="muted">A igreja tem as duas classes, cada uma com a sua turma, chamada e ranking. Para ver, cadastrar ou editar os juvenis, abra a Turma da classe.</p>
+  <ul class="lista">
+    <?php foreach (CLASSES as $c => $info): $n = $porClasse[$c]; ?>
+    <li>
+      <div class="info">
+        <div class="nome"><?= e($info['nome']) ?></div>
+        <div class="muted"><?= $n ? $n . ' cadastrado' . ($n === 1 ? '' : 's') : 'Ninguém cadastrado ainda' ?></div>
+      </div>
+      <?php if ($igreja['ativo']): ?>
+      <form method="post" action="../igreja.php" style="margin:0">
+        <?= campoCsrf() ?>
+        <input type="hidden" name="volta" value="<?= e(dirname($_SERVER['SCRIPT_NAME']) . '/') ?>">
+        <input type="hidden" name="classe" value="<?= e($c) ?>">
+        <button type="submit" class="pequeno" name="igreja" value="<?= $id ?>">Abrir a Turma</button>
+      </form>
+      <?php endif; ?>
+    </li>
+    <?php endforeach; ?>
+  </ul>
 </section>
 
 <?php if (!$totalJuvenis): ?>
 <form method="post" class="painel" action="igreja.php?id=<?= $id ?>" onsubmit="return confirm('Excluir esta igreja e os logins dos professores dela?')">
   <?= campoCsrf() ?>
   <input type="hidden" name="acao" value="excluir">
-  <p class="muted">A igreja ainda não tem adolescentes cadastrados, então pode ser excluída.</p>
+  <p class="muted">A igreja ainda não tem juvenis cadastrados em nenhuma das duas classes, então pode ser excluída.</p>
   <button type="submit" class="perigo">Excluir esta igreja</button>
 </form>
 <?php endif; ?>

@@ -15,6 +15,10 @@ if (!ehAdmin($usuario)) {
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrfValido(isset($_POST['csrf']) ? $_POST['csrf'] : '')) {
     if (escolherIgreja(isset($_POST['igreja']) ? $_POST['igreja'] : 0)) {
+        // A ficha da igreja abre a Turma de uma das duas classes: guarda também a classe
+        if (isset($_POST['classe']) && podeTrocarClasse($usuario)) {
+            escolherClasse($_POST['classe']);
+        }
         // Um cadastro aberto era da outra igreja: volta para o começo
         redirecionar(strpos($volta, 'juvenil.php') !== false || strpos($volta, 'admin/igreja') !== false ? './' : $volta);
     }
