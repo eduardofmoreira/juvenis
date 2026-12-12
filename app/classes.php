@@ -9,9 +9,11 @@
  */
 
 const CLASSES = [
-    'pre'  => ['nome' => 'Pré-adolescentes', 'pasta' => 'data',              'capa' => 'capas/pre.jpg'],
-    'adol' => ['nome' => 'Adolescentes',     'pasta' => 'data/adolescentes', 'capa' => 'capas/adol.jpg'],
+    'pre'  => ['nome' => 'Pré-adolescentes', 'pasta' => 'data',              'capa' => 'capas/pre.jpg',  'datas' => 'sabado'],
+    'adol' => ['nome' => 'Adolescentes',     'pasta' => 'data/adolescentes', 'capa' => 'capas/adol.jpg', 'datas' => 'semana'],
 ];
+/* 'datas': como a revista da classe data a lição. 'sabado' = dia da aula (Manual dos Juvenis);
+   'semana' = semana de estudo antes da aula, "5 a 11 de dezembro" (Roteiro Teen). */
 const COOKIE_CLASSE = 'juvenis_classe';
 
 function classeValida($classe)

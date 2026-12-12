@@ -4693,7 +4693,7 @@ function tvAllowed(n) {
 }
 function tvCard(l, label) {
   return `<section class="tvcard" style="--lc:${l.color}">
-    <span class="eyebrow" style="color:var(--lc)">${label} · Lição ${l.n} · ${esc(l.date)}</span>
+    <span class="eyebrow" style="color:var(--lc)">${label} · Lição ${l.n} · ${esc(lessonDate(l))}</span>
     <h2>${esc(l.title)}</h2><p class="muted tvsub">${esc(l.subtitle)}</p>
     <p class="quote">“${esc(l.verse.text)}”<br><span class="ref" style="font-size:.7em">${esc(l.verse.ref)}</span></p>
     <p class="msg">${esc(l.msg)}</p>
@@ -4731,11 +4731,11 @@ function renderHome() {
   <header class="hero"><div class="row" style="justify-content:space-between"><span class="eyebrow">${baseLogo()}${esc(baseName())} · ${esc(groupName())} · ${esc(DATA.capa.period)} de ${esc(DATA.capa.year)}</span><div class="row">${srvButtons()}${rankButton()}${tvButtons()}</div></div>
     <div class="heromain">${coverImg()}<div class="herotxt"><h1>${lastWordEm(DATA.capa.quarter)}</h1><p class="lead">${esc(DATA.capa.intro)}</p></div></div></header>
   <section class="week" style="--lc:${c.color}">
-    <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(c.date)}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>
+    <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><span class="eyebrow" style="color:var(--lc)">Esta semana · Lição ${c.n} · ${esc(lessonDate(c))}</span><h2>${esc(c.title)}</h2><p class="muted" style="font-weight:700">${esc(c.subtitle)}</p></div>
     <div class="row"><button class="btn big lc" ${act("openLesson", cn, "apres")}>Apresentar</button><button class="btn alt" ${act("openLesson", cn, "jogo")}>Jogar</button><button class="btn alt" ${act("openLesson", cn, "geral")}>Ver lição</button></div>
   </section>
   <section style="display:flex;flex-direction:column;gap:12px"><h3 class="sec">As ${LESSONS.length} lições do trimestre</h3>
-    <div class="grid">${LESSONS.map(l => `<button class="lcard${l.n < cn ? " done" : ""}" style="--lc:${l.color}" ${act("openLesson", l.n, "geral")}><span class="num">${l.n}</span><span class="date">${esc(l.date)}</span><span class="t">${esc(l.title)}</span><span class="v">${esc(l.verse.ref)}</span>${l.n === cn ? `<span class="now">Esta semana</span>` : l.n < cn ? `<span class="stamp">Concluída</span>` : ""}</button>`).join("")}</div></section>
+    <div class="grid">${LESSONS.map(l => `<button class="lcard${l.n < cn ? " done" : ""}" style="--lc:${l.color}" ${act("openLesson", l.n, "geral")}><span class="num">${l.n}</span><span class="date">${esc(lessonDate(l))}</span><span class="t">${esc(l.title)}</span><span class="v">${esc(l.verse.ref)}</span>${l.n === cn ? `<span class="now">Esta semana</span>` : l.n < cn ? `<span class="stamp">Concluída</span>` : ""}</button>`).join("")}</div></section>
   <section class="panel"><span class="eyebrow">Turma de hoje · toque em quem faltou</span>${turmaChips()}
     <p class="foot">${BOOT ? "A chamada de hoje fica salva no servidor e vale para o sorteio da apresentação e para o jogo. A turma é cadastrada na área administrativa." : "A lista fica salva neste aparelho e vale para o sorteio da apresentação e para o jogo."}</p></section>`;
 }
@@ -4780,11 +4780,11 @@ function renderLesson() {
     return `<button class="${V.tab === k ? "on" : ""}" ${act("setTab", k)}>${l}</button>`;
   }).join("")}</nav>`;
   if (S.tv) app.innerHTML = `<header class="tvhead"><div class="tvrow"><div class="row" style="min-width:0;flex:1 1 auto;flex-wrap:nowrap"><button class="ghost" ${act("goHome")}>← Lições</button><span class="ttl">Lição ${L.n} · ${esc(L.title)}</span></div><div class="row">${nav}${tvButtons()}</div></div>
-    <div class="tvrow">${tabs}<div class="row"><span class="eyebrow" style="color:var(--lc)">${esc(L.date)} · ${esc(L.verse.ref)}</span>${clockHTML()}</div></div></header>
+    <div class="tvrow">${tabs}<div class="row"><span class="eyebrow" style="color:var(--lc)">${esc(lessonDate(L))} · ${esc(L.verse.ref)}</span>${clockHTML()}</div></div></header>
   <main id="tab" style="display:flex;flex-direction:column;gap:16px"></main>`;else app.innerHTML = `<div class="lhead">
     <div class="top"><button class="ghost" ${act("goHome")}>← Todas as lições</button>
       <div class="row">${nav}${tvButtons()}</div></div>
-    <span class="eyebrow" style="color:var(--lc)">Lição ${L.n} · ${esc(L.date)}</span>
+    <span class="eyebrow" style="color:var(--lc)">Lição ${L.n} · ${esc(lessonDate(L))}</span>
     <h1 class="lh">${esc(L.title)}</h1>
     <p class="lead">${esc(L.subtitle)}</p></div>
   <nav class="tabs">${TABS.map(_ref3 => {
@@ -4847,6 +4847,14 @@ function dayDate(L, i) {
   var d = new Date(base);
   d.setDate(base.getDate() - 7 + i);
   return d;
+}
+/* Data da lição como a revista da classe escreve: o sábado da aula ("12 de dezembro") ou, nos Adolescentes
+   (DATA.capa.dates = "semana"), a semana de estudo antes da aula ("5 a 11 de dezembro"). */
+function lessonDate(l) {
+  var a = DATA.capa && DATA.capa.dates === "semana" && dayDate(l, 0),
+    b = a && dayDate(l, 6);
+  if (!a) return l.date;
+  return a.getMonth() === b.getMonth() ? `${a.getDate()} a ${b.getDate()} de ${MNAMES[b.getMonth()]}` : `${a.getDate()} de ${MNAMES[a.getMonth()]} a ${b.getDate()} de ${MNAMES[b.getMonth()]}`;
 }
 function tabSemana(L, z) {
   var today = new Date();
@@ -4947,7 +4955,7 @@ function tabApres(L, z) {
   var s = D[st.slide];
   var h = "";
   if (s.k === "cover") {
-    h = `<span class="eyebrow" style="color:var(--lc)">Lição ${L.n} · ${esc(L.date)}</span><h1 style="color:var(--lc)">${esc(L.title)}</h1><p class="lead">${esc(L.subtitle)}</p>
+    h = `<span class="eyebrow" style="color:var(--lc)">Lição ${L.n} · ${esc(lessonDate(L))}</span><h1 style="color:var(--lc)">${esc(L.title)}</h1><p class="lead">${esc(L.subtitle)}</p>
     <p class="quote">“${esc(L.verse.text)}”<br><span class="ref" style="font-size:.7em">${esc(L.verse.ref)}</span></p><p class="msg">${esc(L.msg)}</p>
     <p class="muted" style="font-weight:700">${present().length} presentes no sorteio: ${present().map(esc).join(", ") || "ninguém marcado"}</p>`;
   } else if (s.k === "day") {
@@ -4985,7 +4993,7 @@ function tabApres(L, z) {
     ${L.weekly.answer ? st.weekly ? `<p class="quote">${esc(L.weekly.answer)}</p>` : `<div class="row"><button class="btn lc" ${act("showWeekly")}>Mostrar resposta</button></div>` : `<p class="muted">Resolvam juntos na revista.</p>`}`;
   } else {
     var N = byN(L.n + 1);
-    h = N ? `<span class="eyebrow">Para a próxima semana · Lição ${N.n} · ${esc(N.date)}</span><h1 style="color:${N.color}">${esc(N.title)}</h1><p class="lead">${esc(N.subtitle)}</p>
+    h = N ? `<span class="eyebrow">Para a próxima semana · Lição ${N.n} · ${esc(lessonDate(N))}</span><h1 style="color:${N.color}">${esc(N.title)}</h1><p class="lead">${esc(N.subtitle)}</p>
     <p class="quote" style="border-color:${N.color}">“${esc(N.verse.text)}”<br><span class="ref" style="font-size:.7em">${esc(N.verse.ref)}</span></p><p class="msg" style="color:${N.color}">${esc(N.msg)}</p><p class="muted" style="font-weight:700">Referências: ${esc(N.refs)}</p>` : `<span class="eyebrow">Fim do trimestre</span><h1 style="color:var(--lc)">Parabéns, turma!</h1><p class="lead">Vocês estudaram as ${LESSONS.length} lições de “${esc(DATA.capa.quarter)}”.</p>`;
   }
   z.innerHTML = `<div class="dbar"><i style="width:${st.slide / (D.length - 1) * 100}%"></i></div><section class="deck"><div class="slide">${h}</div>

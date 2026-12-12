@@ -43,6 +43,7 @@ function dadosDasLicoes()
             'lessons' => $resumo,
             'group'   => nomeDaClasse($classe),
             'img'     => capaDaClasse($classe),
+            'dates'   => isset(CLASSES[$classe]['datas']) ? CLASSES[$classe]['datas'] : 'sabado',
         ],
         'lessons' => $licoes,
     ];

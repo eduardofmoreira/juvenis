@@ -54,7 +54,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 **Renderização**
 - `render()` define `data-tv` e `data-view` no `<html>` e redesenha o `#app` inteiro com template strings.
 - As telas são `renderHome` e `renderLesson`. As abas são `tabGeral`, `tabVerso`, `tabSemana`, `tabApres` e `tabJogo`; o jogo se divide em `gameSetup`, `gameBoard` e `gameWin`.
-- **Semana da lição:** os 7 dias (Sábado a Sexta) são estudados na semana ANTES da aula, e a aula de sábado recapitula essa semana. `dayDate(L,i)` dá a data de cada dia (Sábado = data da lição − 7).
+- **Semana da lição:** os 7 dias (Sábado a Sexta) são estudados na semana ANTES da aula, e a aula de sábado recapitula essa semana. `dayDate(L,i)` dá a data de cada dia (Sábado = data da lição − 7). A data exibida sai de `lessonDate(l)`: o sábado da aula nos Pré-adolescentes (como no Manual dos Juvenis) ou a semana de estudo nos Adolescentes ("5 a 11 de dezembro", como no Roteiro Teen), conforme `CLASSES[...]['datas']` em `app/classes.php`, que chega ao JS como `DATA.capa.dates`.
 - **Apresentação** (`deck()`): capa; depois cada dia num slide (com sorteio de quem conta o que estudou), seguido das perguntas daquele dia (`questions[].d`); depois as palavras embaralhadas, o desafio da semana e a próxima lição. Pergunta sem `d` vai depois dos dias.
 
 **Eventos**
