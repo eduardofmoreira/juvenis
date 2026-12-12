@@ -159,6 +159,16 @@ CREATE TABLE IF NOT EXISTS pontuacao (
   CONSTRAINT fk_pontuacao_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Dias em que o juvenil marcou "Estudei hoje" na lição da semana (publico/eu/licao.php).
+-- Não vale XP sozinho: o professor vê a contagem na tela de Pontos e lança os dias de estudo.
+CREATE TABLE IF NOT EXISTS estudos (
+  juvenil_id  INT UNSIGNED NOT NULL,
+  data        DATE NOT NULL,
+  criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (juvenil_id, data),
+  CONSTRAINT fk_estudos_juvenil FOREIGN KEY (juvenil_id) REFERENCES juvenis (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Itens da loja comprados com talentos (o catálogo fica em app/loja.php)
 CREATE TABLE IF NOT EXISTS compras (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,

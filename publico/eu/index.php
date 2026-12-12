@@ -19,6 +19,8 @@ foreach ($ranking as $i => $r) {
 }
 $imagem = imagemDoJuvenil($j, '../', true);
 $primeiroNome = explode(' ', $eu['nome'])[0];
+$semana = licaoDaSemana(hoje());
+$estudouHoje = $semana && in_array(hoje(), diasEstudados($eu['id'], hoje(), hoje()), true);
 
 cabecalho('Meu painel', '../', null, menuJuvenil(), true);
 ?>
@@ -47,6 +49,19 @@ cabecalho('Meu painel', '../', null, menuJuvenil(), true);
   </div>
   <p class="mrz" aria-hidden="true"><?= e(linhaPassaporte($eu['nome'], $x['nivel'], $x['xp'])) ?></p>
 </section>
+
+<?php if ($semana): ?>
+<section class="painel hoje-estudo">
+  <p class="eyebrow">Lição <?= (int) $semana['licao']['n'] ?> · <?= e($semana['licao']['title']) ?></p>
+  <?php if ($semana['dia'] !== null && isset($semana['licao']['days'][$semana['dia']])): ?>
+    <h2><?= $estudouHoje ? 'Estudo de hoje feito!' : 'Seu estudo de hoje' ?></h2>
+    <p class="muted"><?= e($semana['licao']['days'][$semana['dia']]['d']) ?>: <?= e(mb_strimwidth($semana['licao']['days'][$semana['dia']]['t'], 0, 110, '…')) ?></p>
+  <?php else: ?>
+    <h2>Lição da semana</h2>
+  <?php endif; ?>
+  <a class="btn" href="licao.php"><?= $estudouHoje ? 'Ver a lição' : 'Estudar agora' ?></a>
+</section>
+<?php endif; ?>
 
 <section class="painel">
   <h2>Meta da turma em <?= e(xpNomeMes($meta['mes'])) ?></h2>

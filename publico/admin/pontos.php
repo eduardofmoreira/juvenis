@@ -100,6 +100,15 @@ $st = db()->prepare(
 );
 $st->execute([$data, $data, $igreja, $classe]);
 $juvenis = $st->fetchAll();
+// Dias que cada um marcou "Estudei hoje" no celular na semana antes deste sábado (as duas classes estudam
+// a lição nos 7 dias anteriores à aula em que ela é recapitulada)
+$noApp = [];
+$st = db()->prepare('SELECT e.juvenil_id, COUNT(*) FROM estudos e JOIN juvenis j ON j.id = e.juvenil_id
+                      WHERE j.igreja_id = ? AND j.classe = ? AND e.data BETWEEN ? AND ? GROUP BY e.juvenil_id');
+$st->execute([$igreja, $classe, date('Y-m-d', strtotime($data . ' -7 days')), date('Y-m-d', strtotime($data . ' -1 day'))]);
+foreach ($st->fetchAll(PDO::FETCH_NUM) as $l) {
+    $noApp[(int) $l[0]] = (int) $l[1];
+}
 $resumos = xpResumoTodos();
 $meta = xpMeta($resumos);
 
@@ -146,6 +155,9 @@ cabecalho('Pontos do sábado', '../', $usuario);
       $r = $resumos[$id];
       $doDia = isset($r['historico'][$data]) ? $r['historico'][$data]['pontos'] : 0;
       $img = imagemDoJuvenil($j, '../');
+      $app = isset($noApp[$id]) ? $noApp[$id] : 0;
+      // Dia ainda sem pontos lançados: já vem com os dias marcados no app
+      $diasSel = $j['dias_estudo'] === null ? $app : (int) $j['dias_estudo'];
   ?>
     <li>
       <?php if ($img): ?><img class="avatar" src="<?= e($img) ?>" alt=""><?php else: ?><span class="avatar"><?= e(iniciais($j['nome'])) ?></span><?php endif; ?>
@@ -159,7 +171,7 @@ cabecalho('Pontos do sábado', '../', $usuario);
           <?= chip($n . '[desafio]', 'Desafio', $j['desafio']) ?>
           <select name="<?= e($n) ?>[dias]" aria-label="Dias que estudou">
             <?php for ($d = 0; $d <= 7; $d++): ?>
-              <option value="<?= $d ?>"<?= (int) $j['dias_estudo'] === $d ? ' selected' : '' ?>><?= $d === 0 ? 'Não estudou' : 'Estudou ' . $d . ($d === 1 ? ' dia' : ' dias') ?></option>
+              <option value="<?= $d ?>"<?= $diasSel === $d ? ' selected' : '' ?>><?= $d === 0 ? 'Não estudou' : 'Estudou ' . $d . ($d === 1 ? ' dia' : ' dias') ?></option>
             <?php endfor; ?>
           </select>
           <select name="<?= e($n) ?>[visitantes]" aria-label="Visitantes que trouxe">
@@ -167,6 +179,7 @@ cabecalho('Pontos do sábado', '../', $usuario);
               <option value="<?= $v ?>"<?= (int) $j['visitantes'] === $v ? ' selected' : '' ?>><?= $v === 0 ? 'Sem visitante' : $v . ($v === 1 ? ' visitante' : ' visitantes') ?></option>
             <?php endfor; ?>
           </select>
+          <?php if ($app): ?><span class="selo niver" title="Dias em que marcou &quot;Estudei hoje&quot; no celular na semana antes deste sábado">No app: <?= $app ?> dia<?= $app === 1 ? '' : 's' ?></span><?php endif; ?>
           <?php if ((int) $j['acertos'] > 0): ?><span class="selo"><?= (int) $j['acertos'] ?> acerto<?= (int) $j['acertos'] === 1 ? '' : 's' ?> no jogo</span><?php endif; ?>
         </div>
       </div>

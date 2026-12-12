@@ -198,3 +198,48 @@ select{font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;bo
 .pwa .topo .wrap,.pwa main.wrap{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
 .pwa main.wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .standalone .pwa{overscroll-behavior-y:none}
+
+/* Lição da semana na área do juvenil (eu/licao.php) */
+.licao-topo{border-width:3px}
+.licao-topo h1{margin:4px 0}
+.hoje-estudo{border-color:#ffc94d}
+.dia-texto{font-size:19px;line-height:1.6;margin:8px 0}
+.rv{margin:6px 0 12px;line-height:1.7}
+.rv>span{font:700 12px "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:#b4afd9;margin-right:6px}
+button.bref{display:inline;font:inherit;font-weight:700;color:#ffc94d;background:rgba(255,201,77,.12);border:0;border-bottom:2px solid #ffc94d;border-radius:4px;padding:0 4px;margin:0;box-shadow:none;white-space:nowrap;cursor:pointer}
+button.bref:active{-webkit-transform:none;transform:none;box-shadow:none}
+button.bref:focus{outline:2px solid #ffc94d;outline-offset:1px}
+.hoje-estudo h3{margin:20px 0 6px}
+.quiz{margin:10px 0 16px}
+.quiz-q{font-weight:700;margin:0 0 6px}
+.quiz .opt{display:block;width:100%;text-align:left;margin:6px 0;background:#242150;color:#f7f2e8;border-color:#3b3772;box-shadow:0 3px 0 #100e26;font-weight:700}
+.quiz .opt:disabled{opacity:.6;cursor:default}
+.quiz .opt.ok{opacity:1;background:#1f5c45;border-color:#5be3a0;color:#fff}
+.quiz .opt.bad{opacity:1;background:#5c1f2a;border-color:#ff5d6e;color:#fff}
+.quiz-r{margin:4px 0 0}
+button.estudei{width:100%;font-size:20px;padding:14px 20px;margin-top:12px}
+.feito-hoje{font-weight:800;color:#5be3a0;margin:16px 0 0}
+.semana-dias{list-style:none;margin:8px 0;padding:0;display:-webkit-box;display:-webkit-flex;display:flex}
+.semana-dias li{-webkit-flex:1 1 0;flex:1 1 0;text-align:center;margin:0 2px;padding:8px 0;border-radius:10px;border:2px solid #3b3772;background:#100e26;min-width:0}
+.semana-dias .sigla{display:block;font:700 11px "Space Mono",ui-monospace,Consolas,monospace;text-transform:uppercase;color:#b4afd9}
+.semana-dias .num{display:block;font:900 22px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}
+.semana-dias .est{display:block;height:18px;font-weight:800;color:#5be3a0}
+.semana-dias .feito{border-color:#5be3a0;background:#163b30}
+.semana-dias .hoje{border-color:#ffc94d}
+.semana-dias .depois{opacity:.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details.dia{border-top:2px solid #3b3772;padding:10px 0}
+details.dia summary,details.resumo summary{cursor:pointer;font-weight:800}
+.verso{margin:6px 0 16px;font-size:19px;line-height:1.55;font-weight:700}
+.verso cite{display:block;margin-top:6px;font-style:normal;font-size:16px}
+.msg{font-size:18px;font-weight:700;color:#5be3a0}
+.enigma{font:700 18px/1.7 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.1em;color:#ffc94d;background:#100e26;border-radius:10px;padding:12px 14px;word-wrap:break-word}
+.sem-rolagem,.sem-rolagem body{overflow:hidden}
+.biblia-fundo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;background:rgba(10,8,28,.85);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:12px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.biblia{background:#242150;border:2px solid #3b3772;border-radius:14px;padding:18px;width:100%;max-width:640px;max-height:100%;box-sizing:border-box;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.biblia h2{margin:2px 0 10px}
+.biblia-texto{overflow-y:auto;-webkit-overflow-scrolling:touch;line-height:1.65;font-size:18px;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:60px}
+.biblia-texto sup{color:#ffc94d;font:700 11px "Space Mono",ui-monospace,Consolas,monospace;margin-right:3px}
+.biblia-texto .bh{display:block;font-weight:700;opacity:.8;margin:6px 0 2px}
+.biblia .acoes{margin-top:12px}
+.biblia .acoes button{margin:4px 8px 0 0}

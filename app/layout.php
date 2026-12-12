@@ -152,7 +152,7 @@ function iniciais($nome)
 /** Menu da área do juvenil (publico/eu/). */
 function menuJuvenil()
 {
-    return [['./', 'Meu painel'], ['loja.php', 'Loja'], ['sair.php', 'Sair']];
+    return [['./', 'Meu painel'], ['licao.php', 'Lição'], ['loja.php', 'Loja'], ['sair.php', 'Sair']];
 }
 
 /**
