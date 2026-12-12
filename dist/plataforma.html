@@ -5165,8 +5165,7 @@ function deck(L) {
   });
   return s;
 }
-var bag = [],
-  last = null;
+/* Sorteio de quem responde: o saco fica salvo em S.kids ({bag, last}), para recarregar a página não repetir ninguém antes de todos saírem. */
 var photoOf = name => {
   var r = S.roster.find(x => x.name === name);
   return r && r.photo || null;
@@ -5185,12 +5184,18 @@ function drawKid() {
   var P = present();
   if (!P.length) return;
   var st = t(V.n);
-  if (!bag.length || bag.some(x => !P.includes(x))) {
-    bag = shuffle(P);
-    if (bag[bag.length - 1] === last) bag.unshift(bag.pop());
+  var K = S.kids || (S.kids = {
+    bag: [],
+    last: null
+  });
+  K.bag = K.bag.filter(x => P.includes(x));
+  if (!K.bag.length) {
+    K.bag = shuffle(P);
+    if (P.length > 1 && K.bag[K.bag.length - 1] === K.last) K.bag.unshift(K.bag.pop());
   }
-  var pk = bag.pop();
-  last = pk;
+  var pk = K.bag.pop();
+  K.last = pk;
+  save();
   var el = document.getElementById("whoName");
   if (RM || !el) {
     st.who[st.slide] = pk;

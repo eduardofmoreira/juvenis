@@ -740,14 +740,15 @@ function tabSemana(L,z){const today=new Date();today.setHours(0,0,0,0);
 function deck(L){const s=[{k:"cover"}],days=L.days||[];
   days.forEach((d,j)=>{s.push({k:"day",i:j});L.questions.forEach((q,i)=>{if(q.d===d.d)s.push({k:"q",i})})});
   L.questions.forEach((q,i)=>{if(!days.some(d=>d.d===q.d))s.push({k:"q",i})});s.push({k:"wintro"});L.words.forEach((w,i)=>s.push({k:"w",i}));s.push({k:"weekly"},{k:"next"});return s}
-let bag=[],last=null;
+/* Sorteio de quem responde: o saco fica salvo em S.kids ({bag, last}), para recarregar a página não repetir ninguém antes de todos saírem. */
 const photoOf=name=>{const r=S.roster.find(x=>x.name===name);return r&&r.photo||null};
 /* conteúdo da ficha do jogo: avatar/foto do cadastro (servidor) ou as iniciais */
 const tokIn=name=>{const ph=photoOf(name);return ph?`<img class="tokpic" src="${esc(ph)}" alt="">`:esc(ini(name))};
 function pickerUI(st){const nm=st.who[st.slide],ph=nm&&photoOf(nm);return `<div class="picker"><span class="eyebrow">Quem responde</span>${ph?`<img class="whoPic" src="${esc(ph)}" alt="">`:""}<strong id="whoName">${nm?esc(nm):"?"}</strong><button class="btn small lc" ${act("drawKid")}>${nm?"Sortear outro":"Sortear juvenil"}</button></div>`}
 function drawKid(){const P=present();if(!P.length)return;const st=t(V.n);
-  if(!bag.length||bag.some(x=>!P.includes(x))){bag=shuffle(P);if(bag[bag.length-1]===last)bag.unshift(bag.pop())}
-  const pk=bag.pop();last=pk;const el=document.getElementById("whoName");
+  const K=S.kids||(S.kids={bag:[],last:null});K.bag=K.bag.filter(x=>P.includes(x));
+  if(!K.bag.length){K.bag=shuffle(P);if(P.length>1&&K.bag[K.bag.length-1]===K.last)K.bag.unshift(K.bag.pop())}
+  const pk=K.bag.pop();K.last=pk;save();const el=document.getElementById("whoName");
   if(RM||!el){st.who[st.slide]=pk;render();return}
   let n=0;const iv=setInterval(()=>{el.textContent=P[n++%P.length];if(n>14){clearInterval(iv);st.who[st.slide]=pk;render()}},70)}
 function tabApres(L,z){
