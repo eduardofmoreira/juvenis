@@ -94,6 +94,7 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 .bref{font:inherit;font-weight:700;color:#ffc94d;color:var(--torch);background:rgba(255,201,77,.12);border:0;border-bottom:2px solid #ffc94d;border-bottom:2px solid var(--torch);border-radius:4px;padding:0 .2em;margin:0;cursor:pointer;white-space:nowrap}
 .rv{font-size:.95rem;line-height:1.5;margin-top:4px}
 .rv>span{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-size:.78em;text-transform:uppercase;letter-spacing:.04em;color:#f7f2e8;color:var(--fg);opacity:.75;margin-right:.3em}
+.puzzle{font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-weight:700;font-size:1.25rem;letter-spacing:.12em;line-height:1.7;color:#ffc94d;color:var(--torch);background:rgba(0,0,0,.22);border-radius:10px;padding:12px 16px;word-break:break-word}
 .bref:hover,.bref:focus{background:rgba(255,201,77,.3);outline:none}
 .bible .btext{max-height:60vh;overflow-y:auto;line-height:1.6;font-size:1.1rem;padding-right:6px}
 .bible .btext sup{color:#ffc94d;color:var(--torch);font-family:"Space Mono",ui-monospace,Consolas,monospace;font-family:var(--mono);font-size:.7em;margin-right:.2em}
@@ -271,6 +272,7 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 [data-tv] .day p{font-size:1.1rem}
 [data-tv] .day .rv{font-size:1.1rem}
 [data-tv] .slide .rv{font-size:1.5rem;margin:0}
+[data-tv] .puzzle{font-size:1.9rem;padding:1rem 1.4rem;border-radius:.8rem}
 [data-tv] .bible .btext{max-height:62vh;font-size:1.6rem}
 [data-tv] .bible h2{font-size:2.4rem}
 /* apresentação: ocupa a tela inteira, sem rolagem */
@@ -3282,7 +3284,8 @@ var DATA = BOOT && BOOT.data || {
     "weekly": {
       "title": "Eu confiarei Nele",
       "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.",
-      "answer": "O Senhor é bom e conhece os que Nele se refugiam."
+      "answer": "O Senhor é bom e conhece os que Nele se refugiam.",
+      "puzzle": "* S*nh*r * b*m * c*nh*c* *s q** N*l* s* r*f*g**m."
     },
     "questions": [{
       "d": "Domingo",
@@ -4156,7 +4159,8 @@ var DATA = BOOT && BOOT.data || {
     "weekly": {
       "title": "Coração novo",
       "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.",
-      "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26)."
+      "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26).",
+      "puzzle": "CZQ-UNR-DH BNQZBZN MNUN D ONQDH CDMSQN CD UNR DROHQHSN MNUN; SHQZQDH CD UNR N BNQZBZN CD ODCQZ D UNR CZQDH BNQZBZN CD BZQMD"
     },
     "questions": [{
       "d": "Domingo",
@@ -4915,7 +4919,7 @@ function tabGeral(L, z) {
     <section class="panel"><span class="eyebrow">Verso para decorar · ${esc(L.verse.ref)}</span><p class="quote">“${esc(L.verse.text)}”</p>
       <span class="eyebrow">Mensagem central</span><p class="msg">${esc(L.msg)}</p></section></div>
   <section class="panel"><span class="eyebrow">Desafio da semana · ${esc(L.weekly.title)}</span><p class="body">${esc(L.weekly.how)}</p>
-    ${L.weekly.answer ? st.weekly ? `<p class="quote">${esc(L.weekly.answer)}</p>` : `<div class="row"><button class="btn small" ${act("showWeekly")}>Mostrar resposta</button></div>` : `<p class="muted">A resposta fica na revista.</p>`}</section>
+    ${weeklyHTML(L, st, "btn small", "A resposta fica na revista.")}</section>
   <div class="row"><button class="btn big lc" ${act("setTab", "apres")}>Começar a apresentação</button><button class="btn alt" ${act("setTab", "jogo")}>Abrir o jogo</button></div>`;
 }
 function showWeekly() {
@@ -5241,7 +5245,7 @@ function tabApres(L, z) {
     ${wordTiles(st, w, `<p class="prompt" style="font-size:clamp(1.1rem,2.6vw,1.45rem)"><span class="muted">Dica:</span> ${esc(hint)}</p>`)}`;
   } else if (s.k === "weekly") {
     h = `<span class="eyebrow">Desafio da semana</span><h2 style="color:var(--lc)">${esc(L.weekly.title)}</h2><p class="body">${esc(L.weekly.how)}</p>
-    ${L.weekly.answer ? st.weekly ? `<p class="quote">${esc(L.weekly.answer)}</p>` : `<div class="row"><button class="btn lc" ${act("showWeekly")}>Mostrar resposta</button></div>` : `<p class="muted">Resolvam juntos na revista.</p>`}`;
+    ${weeklyHTML(L, st, "btn lc", "Resolvam juntos na revista.")}`;
   } else {
     var N = byN(L.n + 1);
     h = N ? `<span class="eyebrow">Para a próxima semana · Lição ${N.n} · ${esc(lessonDate(N))}</span><h1 style="color:${N.color}">${esc(N.title)}</h1><p class="lead">${esc(N.subtitle)}</p>
@@ -5276,6 +5280,12 @@ function wordTiles(st, w, mid) {
   var tl = a => a.map(c => `<span class="tile">${c}</span>`).join("");
   return `<div class="tiles" style="justify-content:flex-start">${tl(st.mix[st.slide])}</div>${mid || ""}
     ${st.shown[st.slide] ? `<div class="tiles answer" style="justify-content:flex-start">${tl([...w])}</div>` : `<div class="row"><button class="btn lc" ${act("revealW")}>Revelar</button><button class="btn alt" ${act("remix")}>Embaralhar de novo</button></div>`}`;
+}
+/* Desafio da semana: o enigma ("puzzle", quando dá para escrevê-lo em texto), a resposta e o aviso da revista. */
+function weeklyHTML(L, st, btn, none) {
+  var w = L.weekly;
+  return `${w.puzzle ? `<p class="puzzle">${esc(w.puzzle)}</p>` : w.answer ? `<p class="muted">O enigma completo está na revista.</p>` : ""}
+    ${w.answer ? st.weekly ? `<p class="quote">${esc(w.answer)}</p>` : `<div class="row"><button class="${btn}" ${act("showWeekly")}>Mostrar resposta</button></div>` : `<p class="muted">${none}</p>`}`;
 }
 function revealW() {
   var st = t(V.n);

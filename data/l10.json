@@ -17,7 +17,7 @@
     {"d": "Quinta", "t": "Leia Provérbios 3:5, 6. Pense em quando confiar em Deus e escreva sobre sua maior necessidade hoje.", "rv": "Salmo 125"},
     {"d": "Sexta", "t": "No culto, leia Salmos 20:7; 32:8-10; 56:3, 4. Conversem sobre onde as pessoas põem a confiança e por que não ser como o cavalo ou a mula.", "rv": "Salmo 126"}
   ],
-  "weekly": {"title": "Eu confiarei Nele", "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.", "answer": "O Senhor é bom e conhece os que Nele se refugiam."},
+  "weekly": {"title": "Eu confiarei Nele", "how": "Troque os asteriscos pelas vogais certas para completar a mensagem de Naum 1:7 (ARA) sobre confiar em Jesus.", "answer": "O Senhor é bom e conhece os que Nele se refugiam.", "puzzle": "* S*nh*r * b*m * c*nh*c* *s q** N*l* s* r*f*g**m."},
   "questions": [
     {"d": "Domingo", "q": "Qual era a profissão de José na história?", "o": ["Pescador", "Pastor de ovelhas", "Carpinteiro"], "a": 2, "r": "Mateus 13:55"},
     {"d": "Domingo", "q": "Como o anjo falou com José?", "o": ["Por meio de um sonho", "No templo, durante o culto", "Por uma carta de Maria"], "a": 0, "r": "Mateus 1:20"},

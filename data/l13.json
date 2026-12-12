@@ -17,7 +17,7 @@
     {"d": "Quinta", "t": "Releia Jeremias 29:11-14 e liste o que Deus planeja, o que nós faremos e o que Ele promete. Conte a Deus o que aprendeu. Leia o.", "rv": "Salmo 146"},
     {"d": "Sexta", "t": "Recite o verso no culto familiar, peça a um adulto que leia Jeremias 29:14 e conte sobre a oração diária. Leia o.", "rv": "Salmo 147"}
   ],
-  "weekly": {"title": "Coração novo", "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.", "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26)."},
+  "weekly": {"title": "Coração novo", "how": "Troque cada letra pela letra seguinte do alfabeto (A vira B, M vira N...) para descobrir o presente que Deus nos dá quando nascemos de novo.", "answer": "\"Dar-vos-ei coração novo e porei dentro de vós espírito novo; tirarei de vós o coração de pedra e vos darei coração de carne\" (Ezequiel 36:26).", "puzzle": "CZQ-UNR-DH BNQZBZN MNUN D ONQDH CDMSQN CD UNR DROHQHSN MNUN; SHQZQDH CD UNR N BNQZBZN CD ODCQZ D UNR CZQDH BNQZBZN CD BZQMD"},
   "questions": [
     {"d": "Domingo", "q": "Como Jesus chamou a Si mesmo, ligando-se ao nome de Belém?", "o": ["Luz do Mundo", "Bom Pastor", "Pão da Vida"], "a": 2, "r": "João 6:35"},
     {"d": "Domingo", "q": "Quem ajudou a envolver o corpo de Jesus em panos depois que Ele morreu?", "o": ["Pedro", "José de Arimateia", "Zaqueu"], "a": 1, "r": "Lucas 23:50-53"},
