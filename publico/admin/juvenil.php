@@ -87,6 +87,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 db()->prepare('INSERT INTO juvenis (igreja_id, nome, data_nascimento, foto, avatar, mostrar, ativo, classe) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
                     ->execute([igrejaAtual(), $juvenil['nome'], $nascimento, $foto, $juvenil['avatar'], $juvenil['mostrar'], $juvenil['ativo'], $juvenil['classe']]);
             }
+            // Quem veio hoje como visitante e acabou de ser cadastrado não pode aparecer duas vezes na chamada e no jogo
+            db()->prepare('DELETE FROM visitantes WHERE igreja_id = ? AND classe = ? AND data = ? AND nome = ?')
+                ->execute([igrejaAtual(), $juvenil['classe'], hoje(), $juvenil['nome']]);
             if ($fotoAntiga && $fotoAntiga !== $foto) {
                 apagarFoto($fotoAntiga);
             }
