@@ -154,6 +154,9 @@ body::before{content:"";position:fixed;top:0;right:0;bottom:auto;left:0;inset:0 
 .turn{align-items:center;text-align:center}
 .who{font-family:"Big Shoulders Display","Arial Narrow","Arial Black",sans-serif;font-family:var(--display);font-weight:900;font-size:3.6rem;font-size:clamp(2.5rem,7vw,3.6rem);color:var(--c);line-height:.95}
 .wheel-wrap{position:relative;width:310px;width:min(310px,80vw);aspect-ratio:1;max-width:100%}
+/* .wheel-clip corta os cantos do quadrado do SVG girado: sem isso eles saem da tela conforme o ângulo,
+   contam como conteúdo cortado e o Modo TV encolhe a página inteira à toa (o ponteiro fica fora do corte) */
+.wheel-clip{width:100%;height:100%;overflow:hidden}
 .wheel-wrap svg{width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform}
 .pointer.flick{animation:flick .16s ease-out;transform-origin:50% 0}
 @keyframes flick{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-50%) rotate(-20deg)}100%{transform:translateX(-50%) rotate(0)}}
@@ -5491,7 +5494,7 @@ function gameBoard(L, z) {
 }
 function turnPanel(cur, L, g, tools) {
   var eb = `<span class="eyebrow">Vez de</span><div class="who" style="--c:${cur.color}">${esc(cur.name)}</div>`;
-  var wh = `<div class="wheel-wrap"><div class="pointer"></div>${wheelSVG(sectors(L), g.rot)}</div>`;
+  var wh = `<div class="wheel-wrap"><div class="pointer"></div><div class="wheel-clip">${wheelSVG(sectors(L), g.rot)}</div></div>`;
   var sb = `<button class="btn big lc" id="spin" ${act("spin")}>Girar a roleta</button>`;
   var lg = `<div class="legend"><span style="--c:#7d9cff"><i></i>${esc(L.theme.help)}: sobe 1</span><span style="--c:#ff6b5b"><i></i>${esc(L.theme.trouble)} perde a vez</span><span style="--c:#ff9466"><i></i>Repórter: a turma vota</span></div>`;
   return S.tv ? `<div class="panel turn"><div class="turnL">${eb}${sb}${lg}${tools}</div>${wh}</div>` : `<div class="panel turn">${eb}${wh}${sb}${lg}</div>`;
@@ -5778,8 +5781,7 @@ function openChallenge(sec) {
   if (k === "order") drawOrder();
   if (k === "verse" && C.vmode === "build") drawVerse();
   if (sec.time) startTimer(sec.time);
-  sheet.scrollTop = 0;
-  if (S.tv) fitTV(true);
+  sheet.scrollTop = 0; /* o ajuste leve (fitMO) mantém o tamanho do tabuleiro e só diminui se o desafio não couber */
   if (S.tv) setTimeout(() => {
     var b = sheet.querySelector(".opt:not([disabled]),.tile:not([disabled]),#vote .btn");
     if (b) b.focus({
@@ -6198,21 +6200,52 @@ function render() {
 }
 /* Modo TV: tudo precisa caber na janela, seja a TV ou um navegador com abas e barra de endereço.
    Como o Modo TV é todo em rem, se algo transbordar a fonte-base diminui (até 60%) até caber. */
-function tvOver() {
+/* tvRatio(): 1 se tudo cabe; senão, a menor razão "espaço / conteúdo" (0,8 = o conteúdo precisa encolher para 80%). */
+function tvRatio() {
   var de = document.documentElement;
-  if (de.scrollHeight > innerHeight + 1 || de.scrollWidth > innerWidth + 1 || app.scrollHeight > app.clientHeight + 1) return true;
-  if (!modal.hidden && sheet.scrollHeight > sheet.clientHeight + 1) return true;
+  var r = 1;
+  var q = (c, s) => {
+    if (s > c + 1 && c > 0) r = Math.min(r, c / s);
+  };
+  q(innerHeight, de.scrollHeight);
+  q(innerWidth, de.scrollWidth);
+  q(app.clientHeight, app.scrollHeight);
+  if (!modal.hidden) q(sheet.clientHeight, sheet.scrollHeight);
   var els = app.querySelectorAll(".slide,.score ol,.tvcard");
   for (var i = 0; i < els.length; i++) {
     var e = els[i];
-    if (e.offsetParent !== null && e.scrollHeight > e.clientHeight + 1) return true;
+    if (e.offsetParent !== null) q(e.clientHeight, e.scrollHeight);
   }
-  return false;
+  return r;
 }
-var fitting = false;
-/* full: volta a 100% e procura o maior tamanho que cabe (render, janela, desafio novo).
+function tvOver() {
+  return tvRatio() < 1;
+}
+var fitting = false,
+  FITX = {},
+  FITV = {},
+  fitN = 0;
+/* Memória do ajuste, para aparelhos lentos: cada medição (tvOver) refaz o layout da página inteira, ~100 ms na TV de 2017.
+   FITX: tela idêntica (mesmo HTML e janela) -> fator já calculado, aplicado sem medir.
+   FITV: mesma vista (aba, tabuleiro, tipo de desafio, em qualquer lição) -> fator da última vez como ponto de partida (2 medições).
+   Tela nova: a 1ª medição diz quanto passou (tvRatio) e dá a estimativa; depois só confirma (2 ou 3 medições em vez de 7). */
+function fitHash() {
+  var s = innerWidth + "x" + innerHeight + (modal.hidden ? "" : "|" + sheet.innerHTML) + "|" + app.innerHTML;
+  var h = 5381;
+  for (var i = 0; i < s.length; i++) h = (h << 5) + h + s.charCodeAt(i) | 0;
+  return h + "/" + s.length;
+}
+function fitView() {
+  return innerWidth + "x" + innerHeight + "|" + document.documentElement.getAttribute("data-view") + "|" + V.page + "|" + V.tab + "|" + (modal.hidden ? "" : "m" + (C && C.sec ? C.sec.k : "") + sheet.className);
+}
+function fitReset() {
+  FITX = {};
+  FITV = {};
+  fitN = 0;
+}
+/* full: procura o maior tamanho que cabe (render, janela, desafio novo), com a memória acima.
    Sem full (mudança pequena, como uma letra que sobe no desafio): uma medição só e, se vazou, só diminui.
-   Assim cada toque num desafio não refaz 7 vezes o layout da página inteira (lento na TV de 2017). */
+   Assim cada toque num desafio não refaz 7 vezes o layout da página inteira. */
 function fitTV(full) {
   var de = document.documentElement;
   if (fitting) return;
@@ -6225,17 +6258,107 @@ function fitTV(full) {
     set = f => {
       de.style.fontSize = (base * f).toFixed(2) + "px";
     };
-  var cur = de.style.fontSize ? Math.min(1, parseFloat(de.style.fontSize) / base) : 1;
-  var hi = 1;
-  if (full || !de.style.fontSize) set(1);else hi = cur;
-  if (tvOver()) {
-    var lo = .6;
-    for (var k = 0; k < 6; k++) {
-      var mid = (lo + hi) / 2;
-      set(mid);
-      if (tvOver()) hi = mid;else lo = mid;
+  var ov = 1; /* menor fator que já se viu vazar nesta chamada */
+  /* g vaza e a conta linear não serve: desce em passos que crescem (1,25%, 3%, 8%...) até caber
+     e depois refina entre o último que vazou e o que coube, até sobrar menos de 1,5% de dúvida */
+  var gallop = g => {
+    var over = g,
+      d = .0125,
+      fit;
+    for (;;) {
+      fit = Math.max(.6, over - d);
+      set(fit);
+      if (fit <= .6 || !tvOver()) break;
+      over = fit;
+      d *= 2.5;
     }
-    set(lo);
+    while (over - fit > .015) {
+      var mid = (over + fit) / 2;
+      set(mid);
+      if (tvOver()) over = mid;else fit = mid;
+    }
+    set(fit);
+    ov = over;
+    return fit;
+  };
+  /* desce a partir de g (que pode vazar um pouco): cada medição que vaza diz quanto falta.
+     r0 = razão medida antes: se a nova medição quase não melhorou, o que vaza não encolhe com a fonte
+     (um nome que quebra em 2 linhas, por exemplo) e a estimativa não serve */
+  var down = (g, r0) => {
+    if (g <= .6) {
+      set(.6);
+      return .6;
+    }
+    set(g);
+    var r = tvRatio();
+    if (r >= 1) return g;
+    ov = g;
+    if (r0 !== undefined && r - r0 < (1 - r0) * .5) return gallop(g);
+    var g2 = Math.max(.6, g * r - .004);
+    if (g2 <= .6) {
+      set(.6);
+      return .6;
+    }
+    set(g2);
+    return tvOver() ? gallop(g2) : g2;
+  };
+  /* a estimativa pode descer demais (com fonte menor cabem mais palavras por linha e o texto encolhe mais que a conta):
+     sobe em passos de 3% (dobrando) enquanto couber, até ficar a menos de 3% do último tamanho que vazou */
+  var refine = fit => {
+    var d = .03;
+    while (fit > .6 && ov - fit > .03) {
+      var _t = Math.min(fit + d, (fit + ov) / 2);
+      set(_t);
+      if (tvOver()) ov = _t;else {
+        fit = _t;
+        d *= 2;
+      }
+    }
+    set(fit);
+    return fit;
+  };
+  /* tela nova: a 1ª medição diz quanto passou (r); mira 25% do caminho de volta, porque a conta linear erra para baixo */
+  var est = (f, r) => Math.max(.6, f * (r + (1 - r) * .25));
+  var fresh = () => {
+    set(1);
+    var r = tvRatio();
+    if (r >= 1) return 1;
+    ov = 1;
+    return refine(down(est(1, r), r));
+  };
+  var settle = g => {
+    var up = Math.min(1, g + .0125);
+    set(up);
+    if (!tvOver()) return up >= 1 ? 1 : fresh(); /* coube com folga: recomeça */
+    ov = up;
+    return refine(down(g));
+  };
+  if (full || !de.style.fontSize) {
+    var hk = fitHash();
+    var f = FITX[hk];
+    if (f !== undefined) set(f);else {
+      var vk = fitView(),
+        hint = FITV[vk];
+      f = hint !== undefined && hint < 1 ? settle(hint) : fresh();
+      if (++fitN > 400) fitReset();
+      FITX[hk] = f;
+      FITV[vk] = f;
+    }
+  } else {
+    var cur = Math.min(1, parseFloat(de.style.fontSize) / base),
+      r = tvRatio();
+    if (r < 1) {
+      /* com a janela (desafio, Bíblia) aberta, quem vazou foi ela: a busca mede só a janela, sem refazer
+         a cada passo o layout da tela de trás (tabuleiro, roleta); no fim a tela volta e é conferida uma vez */
+      var solo = !modal.hidden && sheet.scrollHeight > sheet.clientHeight + 1;
+      if (solo) app.style.display = "none";
+      ov = cur;
+      var _f = refine(down(est(cur, r), r));
+      if (solo) {
+        app.style.display = "";
+        if (tvOver()) gallop(_f);
+      }
+    }
   }
   fitting = false;
   if (fitMO) fitMO.takeRecords(); /* o que chamou já foi medido */
@@ -6255,12 +6378,15 @@ if (fitMO) {
   });
 }
 window.addEventListener("resize", () => {
+  fitReset();
   if (S.tv) fitTV(true);
 });
 window.addEventListener("load", () => {
+  fitReset();
   if (S.tv) fitTV(true);
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+  fitReset();
   if (S.tv) fitTV(true);
 });
 var hm = (location.hash || "").match(/^#l(\d{1,2})$/);

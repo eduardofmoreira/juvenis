@@ -19,7 +19,7 @@ run(){
   grep -vE 'DeprecationWarning|^\s+warnings\.warn' "$log" || true
   if [ "$st" -ne 0 ]; then echo "!! $1 falhou (saída $st)"; FALHAS="$FALHAS $1"; fi
 }
-for t in test_platform test_tv_mode test_legacy_tv test_verse_modes test_repetition test_balance test_tv_fit; do run "$t"; done
+for t in test_platform test_tv_mode test_legacy_tv test_verse_modes test_repetition test_balance test_tv_fit test_tv_speed; do run "$t"; done
 if [ -n "$JUVENIS_URL" ]; then run test_servidor; fi
 if [ -n "$FALHAS" ]; then echo "FALHARAM:$FALHAS"; exit 1; fi
 echo "ok: todos os testes passaram"

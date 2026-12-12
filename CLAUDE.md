@@ -79,6 +79,12 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - São as regras `[data-tv]` no CSS. Tudo é medido em `rem`, e o `html` tem `font-size: calc(100vh/45)`.
 - `[data-view="apres"|"board"]` trava a tela em `100vh`.
 - **Tudo cabe na janela**, seja a TV ou um navegador com abas e barra de endereço: `fitTV()` roda no fim do `render()`, quando o conteúdo do `#app` ou do `#sheet` muda (MutationObserver) e no `resize`. Se `tvOver()` detectar rolagem ou corte, a fonte-base do `<html>` diminui por busca binária até 60%.
+- **Aparelho lento:** cada medição do `fitTV` (`tvRatio()`/`tvOver()`) refaz o layout da página inteira, cerca de 100 ms na TV de 2017. Por isso ele mede o mínimo:
+  - `fitTV(true)` (no `render()`, no `resize`, no `load` e quando as fontes chegam) procura o maior tamanho que cabe. Tela idêntica (mesmo HTML e janela, `FITX`) reaplica o fator guardado sem medir. Mesma vista (`fitView()`: aba, tabuleiro; `FITV`) parte do fator da última vez e confere com 2 medições. Tela nova estima pela primeira medição (`tvRatio()` diz quanto passou), confirma e sobe em passos de 3% enquanto couber (`refine()`): de 3 a 6 medições, e a fonte fica a menos de 3% do máximo possível.
+  - `fitTV()` sem `full` (MutationObserver: letra que sobe, resultado, janela que abre) mede uma vez e só diminui. Com a janela aberta, a busca esconde o `#app` e mede só o `#sheet`.
+  - Quando o que vaza não encolhe com a fonte, a estimativa não converge e entra o `gallop()` (passos de 1,25%, 3%, 8%...).
+  - **Nada que gira ou anima pode sair da própria caixa.** A roleta fica dentro de `.wheel-clip` (`overflow:hidden`): os cantos do SVG girado contavam como conteúdo cortado e encolhiam a página inteira em até 26%, conforme o ângulo.
+  - O `tests/test_tv_speed.py` conta as medições por ação. Para medir tempo, use `Emulation.setCPUThrottlingRate` (6×) no Playwright.
 - **Relógio** (`clockHTML()`, `tvSide()`): embaixo de "Tela cheia" no início e no ranking, e ao lado da data nas lições. O `setInterval` troca só o texto do nó, para não disparar o `fitTV`.
 
 **Navegador antigo**
@@ -135,6 +141,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
 | `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
+| `test_tv_speed.py` | Modo TV em aparelho lento: número de medições de layout por ação (tela repetida 0, tela parecida até 2, toque num desafio 1) e a roleta girada sem mudar a fonte, atual e Chromium 47 |
 | `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Igrejas: o admin cadastra uma igreja com logo e um professor, que só vê a turma dela. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida e precisa de um admin da igreja 1 |
 
 As capturas de tela e a saída de cada teste (`<teste>.log`) ficam em `tests/out/`. O `run_all.sh` termina com erro se algum teste falhar.
