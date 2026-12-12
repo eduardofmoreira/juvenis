@@ -30,7 +30,7 @@ async def main():
     ok=True
     async with async_playwright() as p:
         b=await p.chromium.launch()
-        for path,label in [('dist/plataforma.html','modern'),('dist/plat_legacy_sim.html','chrome47-sim')]:
+        for path,label in [('dist/plataforma.html','modern'),('dist/plat_legacy_sim.html','chrome47-sim'),('dist/plat_tv2018_sim.html','chrome56-sim')]:
             pg=await b.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
             await pg.set_content(HEAD+open(path,encoding='utf-8').read()+'</body></html>')
             await pg.evaluate('S.sound=false')

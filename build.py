@@ -10,7 +10,8 @@
 Saídas em dist/:
   plataforma.html        -> conteúdo para o artefato do Claude (com os nomes da turma)
   index.html             -> página completa para o GitHub Pages (sem nomes, noindex)
-  plat_legacy_sim.html   -> simulação do navegador antigo, só para os testes
+  plat_legacy_sim.html   -> simulação do navegador antigo (Chromium 47, TV 2017), só para os testes
+  plat_tv2018_sim.html   -> simulação da TV 2018 (Chromium 56: layout .legacy, mas com variáveis CSS)
   plataforma.servidor.html -> template usado pelo publico/index.php: sem dados e sem nomes;
                             o PHP troca <!--BOOT--> por window.BOOT (lições do MySQL, turma do dia)
 """
@@ -89,10 +90,17 @@ def expand_inset(v):
 
 MODERN = re.compile(r'(?<![a-zA-Z-])(clamp|min|max|color-mix|env|var)\(|^\s*(inset|aspect-ratio)\s*:|display\s*:\s*(grid|inline-grid|contents)|text-wrap|place-items')
 
+SUPPORTS = {'clamp': '(width:clamp(1px,2px,3px))', 'min': '(width:min(1px,2px))',
+            'max': '(width:max(1px,2px))', 'color-mix': '(color:color-mix(in srgb,red 50%,blue))'}
+
+# Chromium 56 (TV Samsung 2018): o mesmo que o 47, mas entende var() sozinho
+MODERN56 = re.compile(r'(?<![a-zA-Z-])(clamp|min|max|color-mix|env)\(|^\s*(inset|aspect-ratio)\s*:|display\s*:\s*(grid|inline-grid|contents)|text-wrap|place-items')
+
 def process_css(css, sim):
     def body(m):
-        decls = m.group(1).split(';')
-        out = []
+        sel = m.group(1)
+        decls = m.group(2).split(';')
+        out, parts = [], []
         for d in decls:
             if ':' not in d:
                 out.append(d); continue
@@ -104,11 +112,22 @@ def process_css(css, sim):
                 lv = lower(subst_vars(val))
                 if lv != val and 'env(' not in lv and 'var(' not in lv:
                     out.append(f'{prop}:{lv}')
-            if sim and MODERN.search(d):
+            if sim and (MODERN56 if sim == 56 else MODERN).search(d):
                 continue  # o navegador antigo descarta essa linha
+            fns = sorted(set(FN.findall(val)))
+            if fns and 'var(' in val and not sim and not sel.strip().startswith(('@', 'from', 'to')) and not re.match(r'\s*[\d.]+%', sel):
+                # TVs de 2018 (Chromium 49 a 78) entendem var() mas não clamp/min/max/color-mix.
+                # Com var() a declaração só falha no cálculo do valor e anula a alternativa
+                # (vira o valor inicial). Dentro do @supports, esses navegadores a ignoram.
+                cond = ' and '.join(SUPPORTS[f] for f in fns)
+                parts.append(sel + '{' + ';'.join(out) + '}')
+                parts.append(f'@supports {cond}{{{sel.strip()}{{{d}}}}}')
+                out = []
+                continue
             out.append(d)
-        return '{' + ';'.join(out) + '}'
-    css = re.sub(r'\{([^{}]*)\}', body, css)
+        parts.append(sel + '{' + ';'.join(out) + '}')
+        return ''.join(parts)
+    css = re.sub(r'([^{}]*)\{([^{}]*)\}', body, css)
     if sim:  # regras com seletores que o Chromium 56 não entende são descartadas inteiras
         css = re.sub(r'[^{}]*:focus-visible[^{}]*\{[^{}]*\}', '', css)
     return css
@@ -120,7 +139,8 @@ def build(sim=False, data_js=None):
     s = s[:a] + process_css(s[a:b], sim) + s[b:]
     if sim:
         s = re.sub(r'const LEGACY=[^;]*;', 'const LEGACY=true;', s, count=1)
-        s = re.sub(r'const NOVARS=[^;]*;', 'const NOVARS=true;', s, count=1)
+        if sim != 56:
+            s = re.sub(r'const NOVARS=[^;]*;', 'const NOVARS=true;', s, count=1)
     # ---------------- JS ----------------
     a = s.index('<script>') + 8; b = s.rindex('</script>')
     js = s[a:b]
@@ -149,9 +169,10 @@ def page(body, head_extra=''):
 open(f'{DIST}/index.html', 'w', encoding='utf-8').write(page(pub))
 
 open(f'{DIST}/plat_legacy_sim.html', 'w', encoding='utf-8').write(build(sim=True))
+open(f'{DIST}/plat_tv2018_sim.html', 'w', encoding='utf-8').write(build(sim=56))
 
 # Template do servidor PHP: os dados vêm de window.BOOT (DATA = null aqui) e a turma vem do banco.
 srv = build(data_js='null').replace(START_JS, 'var START = [];')
 assert srv.count('var START = [];') == 1, 'START not replaced (servidor)'
 open(f'{DIST}/plataforma.servidor.html', 'w', encoding='utf-8').write(page(srv, '<!--BOOT-->\n'))
-print('ok: dist/plataforma.html, dist/index.html, dist/plat_legacy_sim.html, dist/plataforma.servidor.html', len(full), 'bytes')
+print('ok: dist/plataforma.html, dist/index.html, dist/plat_legacy_sim.html, dist/plat_tv2018_sim.html, dist/plataforma.servidor.html', len(full), 'bytes')
