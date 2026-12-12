@@ -116,6 +116,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
   - O juvenil entra com um código de 8 letras gerado no cadastro (`gerarCodigoJuvenil()`). O banco guarda só o sha256 do código.
   - O cookie `juvenis_eu` mantém o celular conectado. Gerar outro código desconecta todos os aparelhos.
   - Na área do juvenil só aparecem avatares, nunca fotos (`imagemDoJuvenil($j, $base, true)`).
+  - **PWA "Passaporte do Céu":** as páginas de `publico/eu/` chamam `cabecalho(..., true)`, que põe o `manifest.webmanifest` (o `.htaccess` bloqueia `.json`), as etiquetas do iPhone, o registro do `sw.js` e o aviso "Instale o Passaporte no celular" (Android: botão Instalar; iPhone: instrução do Safari; "Agora não" fica em `localStorage`). O `sw.js` guarda só CSS, fontes, ícones, `avatar.php` e `logo.php`. As páginas vêm sempre da rede, porque têm dados pessoais e o celular pode ser de outra pessoa. Sem internet, aparece a `offline.html`. Ao mudar algo do `PRECACHE`, troque `VERSAO` no `sw.js`. Os ícones saem de `python tools/gerar_icones_pwa.py`.
 - No JS, a ação `api("acerto",{id})` é chamada em `resolve()` quando um juvenil cadastrado acerta. O botão "Ranking" (`renderRanking()`, `data-view="ranking"`) usa `BOOT.xp` = `{ranking[], meta}`.
 - No JS, `photoOf(nome)` devolve a imagem do juvenil (avatar ou foto) e `tokIn(nome)` preenche as fichas do jogo (`.tok`), com as iniciais quando não há imagem.
 - O CSS do login e do admin (`publico/estilo.css`) não usa grid, `gap` nem variáveis, para abrir no navegador da TV.

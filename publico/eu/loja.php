@@ -63,7 +63,7 @@ foreach (LOJA_ITENS as $id => $item) {
     }
 }
 
-cabecalho('Loja de talentos', '../', null, menuJuvenil());
+cabecalho('Loja de talentos', '../', null, menuJuvenil(), true);
 ?>
 <section class="painel cartao-eu">
   <?php if ($base): ?>

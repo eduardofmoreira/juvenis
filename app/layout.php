@@ -4,7 +4,8 @@
  * $base é o caminho até a pasta publico/ a partir da página ("" ou "../").
  */
 
-function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
+/* $pwa: páginas da área do juvenil (publico/eu/), que viram o app "Passaporte do Céu" (manifest.webmanifest e sw.js). */
+function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null, $pwa = false)
 {
     // Nome da classe em uso ao lado da marca (na área do juvenil é a classe dele)
     $classe = nomeDaClasse(classeAtual());
@@ -32,13 +33,60 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1<?= $pwa ? ',viewport-fit=cover' : '' ?>">
 <meta name="robots" content="noindex">
-<title><?= e($titulo) ?> · <?= e($classe !== '' ? $classe : 'Escola Sabatina') ?></title>
+<title><?= e($titulo) ?> · <?= e($pwa ? 'Passaporte do Céu' : ($classe !== '' ? $classe : 'Escola Sabatina')) ?></title>
+<?php if ($pwa): ?>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#100e26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Passaporte">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icones/favicon-32.png">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+/* Aviso "Instalar no celular": no Android usa o pedido do navegador; no iPhone explica o "Adicionar à Tela de Início". */
+(function () {
+  var pedido = null;
+  var instalado = function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; };
+  var dispensado = function () { try { return localStorage.getItem('eu-instalar') === 'nao'; } catch (e) { return false; } };
+  var caixa = function () { return document.getElementById('instalar'); };
+  function mostrar(ios) {
+    var c = caixa();
+    if (!c || instalado() || dispensado()) return;
+    c.querySelector('.instalar-ios').hidden = !ios;
+    c.querySelector('.instalar-btn').hidden = ios;
+    c.hidden = false;
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); pedido = e; mostrar(false); });
+  window.addEventListener('appinstalled', function () { var c = caixa(); if (c) c.hidden = true; });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (instalado()) document.documentElement.className += ' standalone';
+    var c = caixa();
+    if (!c) return;
+    c.querySelector('.instalar-btn').addEventListener('click', function () {
+      if (!pedido) return;
+      pedido.prompt();
+      pedido.userChoice.then(function () { pedido = null; c.hidden = true; });
+    });
+    c.querySelector('.instalar-nao').addEventListener('click', function () {
+      try { localStorage.setItem('eu-instalar', 'nao'); } catch (e) {}
+      c.hidden = true;
+    });
+    var ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua)) mostrar(true);
+  });
+})();
+</script>
+<?php endif; ?>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="<?= e($base) ?>estilo.css">
 </head>
-<body>
+<body<?= $pwa ? ' class="pwa"' : '' ?>>
 <header class="topo"><div class="wrap">
   <a class="marca" href="<?= e($menu ? $menu[0][0] : $base . './') ?>"><?php
     $logo = logoDaIgreja($igreja, $base);
@@ -52,6 +100,20 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
   <?php endif; ?>
 </div></header>
 <main class="wrap">
+<?php if ($pwa): ?>
+<div class="instalar painel" id="instalar" hidden>
+  <img src="icones/icone-192.png" alt="" width="56" height="56">
+  <div class="instalar-texto">
+    <b>Instale o Passaporte no celular</b>
+    <span class="instalar-ios" hidden>No Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</span>
+    <span class="muted">Ele abre direto, como um aplicativo.</span>
+  </div>
+  <div class="instalar-acoes">
+    <button type="button" class="pequeno instalar-btn" hidden>Instalar</button>
+    <button type="button" class="alt pequeno instalar-nao">Agora não</button>
+  </div>
+</div>
+<?php endif; ?>
 <?php
     $aviso = pegarAviso();
     if ($aviso) {

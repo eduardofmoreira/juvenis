@@ -1,0 +1,18 @@
+{
+  "name": "Passaporte do Céu",
+  "short_name": "Passaporte",
+  "description": "Seu XP, seus selos, o ranking da turma e a loja de talentos da Escola Sabatina.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#181634",
+  "theme_color": "#100e26",
+  "icons": [
+    {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

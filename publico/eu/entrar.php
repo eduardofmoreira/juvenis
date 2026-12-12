@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-cabecalho('Entrar', '../', null, []);
+cabecalho('Entrar', '../', null, [], true);
 ?>
 <div class="estreito">
   <h1>Olá!</h1>

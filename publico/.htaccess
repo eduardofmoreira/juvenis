@@ -2,3 +2,6 @@ Options -Indexes
 <FilesMatch "\.(sql|md|json|py|sh)$">
 Require all denied
 </FilesMatch>
+
+# Manifesto da PWA da área do juvenil (eu/manifest.webmanifest)
+AddType application/manifest+json .webmanifest

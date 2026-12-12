@@ -185,3 +185,16 @@ select{font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;bo
 .loja form{margin:0}
 .loja button{margin:4px 0 0}
 @media (max-width:420px){.loja li{width:46%;width:calc(50% - 10px)}}
+
+/* Área do juvenil como app (PWA "Passaporte do Céu"): aviso de instalação e margens do entalhe do celular */
+[hidden]{display:none!important}
+.instalar{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;border-color:#ffc94d}
+.instalar img{border-radius:12px;margin:0 14px 8px 0;-webkit-flex:none;flex:none}
+.instalar-texto{-webkit-flex:1 1 200px;flex:1 1 200px;margin-bottom:8px}
+.instalar-texto>span{display:block;margin-top:2px}
+.instalar-acoes button{margin:4px 8px 0 0}
+.pwa{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:rgba(255,201,77,.25)}
+.pwa .topo{padding-top:env(safe-area-inset-top)}
+.pwa .topo .wrap,.pwa main.wrap{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
+.pwa main.wrap{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.standalone .pwa{overscroll-behavior-y:none}

@@ -20,7 +20,7 @@ foreach ($ranking as $i => $r) {
 $imagem = imagemDoJuvenil($j, '../', true);
 $primeiroNome = explode(' ', $eu['nome'])[0];
 
-cabecalho('Meu painel', '../', null, menuJuvenil());
+cabecalho('Meu painel', '../', null, menuJuvenil(), true);
 ?>
 <section class="painel cartao-eu">
   <p class="pass-topo eyebrow"><span>Passaporte do Céu</span><span>Filipenses 3:20</span></p>
