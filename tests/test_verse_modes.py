@@ -35,6 +35,5 @@ async def main():
         b=await p.chromium.launch()
         await run(b,'dist/plataforma.html','modern')
         await run(b,'dist/plat_legacy_sim.html','c47')
-        await run(b,'dist/plat_tv2018_sim.html','c56')
         await b.close()
 asyncio.run(main())

@@ -56,7 +56,6 @@ async def main():
         b=await p.chromium.launch()
         ok=await run(b,'dist/plataforma.html','modern')
         ok=await run(b,'dist/plat_legacy_sim.html','chrome47-sim') and ok
-        ok=await run(b,'dist/plat_tv2018_sim.html','chrome56-sim') and ok
         await b.close()
     print('ok: o Modo TV cabe em todos os tamanhos' if ok else 'FALHA: algo transborda no Modo TV')
     if not ok: sys.exit(1)

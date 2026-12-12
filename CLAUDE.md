@@ -7,7 +7,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - **A interface é um arquivo só.** Tudo fica em `src/plataforma.src.html`: CSS em `<style>` e JS em `<script>`. Não use bundler nem framework. O dono do projeto trabalha com PHP puro e código legado e prefere coisas simples.
 - **O servidor é PHP puro + MySQL (PDO), sem framework e sem Composer**, compatível com PHP 7.4+. Fica em `publico/` (raiz da web), `app/`, `banco/` e `config/`.
 - **Edite o `src/`, o `data/` e o PHP.** Os arquivos em `dist/` são gerados pelo `python3 build.py`.
-- **Precisa rodar no Chromium 47** (TV Samsung 2017) **e no Chromium 53 a 56** (TVs de 2018: Samsung Tizen 4.0 e LG webOS 4.0). Antes de entregar, rode `bash tests/run_all.sh`, que inclui o `tools/check_syntax.js`.
+- **Precisa rodar no Chromium 47** (TV Samsung 2017). Antes de entregar, rode `bash tests/run_all.sh`, que inclui o `tools/check_syntax.js`.
 - No **JS do src** pode usar sintaxe moderna, porque o Babel converte. **Não use APIs novas sem polyfill.** Os polyfills que já existem estão no topo do `<script>`: `padStart`, `toggleAttribute`, `NodeList.forEach`. Evite `Object.entries/values`, `Array.flat`, `replaceAll`, `.at()`, `e.key` puro (use o `KEYS` com `keyCode`), `[...NodeList]` (use `[].slice.call`) e `fetch`.
 - No **CSS do src** pode usar `clamp/min/max/color-mix/var()/inset`, porque o `build.py` cria a alternativa antiga sozinho. Estes recursos precisam de regra manual no bloco `.legacy`: **grid, `gap` em flex, `aspect-ratio`, `display:contents`, `:focus-visible`** e gradientes com duas posições na mesma cor (`cor 0 8px`).
 - **Interface em português do Brasil**, para adolescentes de 12 a 14 anos, e legível numa TV a 3 m.
@@ -78,19 +78,17 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 **Navegador antigo**
 - O JS detecta navegadores sem `aspect-ratio` e adiciona `class="legacy"` no `<html>`. O bloco `.legacy` do CSS refaz o layout com flex e margens.
-- **TV de 2018 (Chromium 56):** entende `var()`, mas não entende grid, `aspect-ratio`, `clamp/min/max` nem `color-mix`. Fica com `LEGACY` ligado e `NOVARS` desligado, e as cores vêm das próprias variáveis. Cuidado: uma declaração com `var()` e `clamp`/`color-mix` juntos só falha na hora do cálculo e vira o valor inicial, anulando a alternativa. Por isso o `build.py` coloca essas declarações dentro de `@supports`.
 - Sem variáveis CSS (Chromium 47), `NOVARS` fica verdadeiro e `paintVars()`, acionada por um MutationObserver, aplica as cores de `--c` (jogadores e casas) e `--lc` (cartões das lições). Dentro das lições, a cor de destaque fica fixa em ouro (`--torch`).
 
 ## Build (`build.py`)
 
 1. Injeta os dados no lugar de `/*DATA*/`.
-2. No CSS, para cada declaração com `clamp/min/max/color-mix/var(--token)/inset`, insere **antes** uma alternativa (`lower()` e `subst_vars()`). O navegador moderno usa a última declaração; o antigo descarta a que não entende e fica com a alternativa. Se a declaração tem `var()` e `clamp/min/max/color-mix` ao mesmo tempo, a versão moderna vai para um `@supports` (TV de 2018).
+2. No CSS, para cada declaração com `clamp/min/max/color-mix/var(--token)/inset`, insere **antes** uma alternativa (`lower()` e `subst_vars()`). O navegador moderno usa a última declaração; o antigo descarta a que não entende e fica com a alternativa.
 3. Converte o JS com `tools/babel47.js` (preset-env, alvo Chrome 47, modo loose).
-4. Gera cinco arquivos:
+4. Gera quatro arquivos:
    - `dist/plataforma.html`;
    - `dist/index.html`: página completa, sem nomes (`START=[]`), com `noindex`;
    - `dist/plat_legacy_sim.html`: remove as declarações modernas e força `LEGACY` e `NOVARS`, para simular a TV de 2017 num Chromium atual.
-   - `dist/plat_tv2018_sim.html`: o mesmo, mas mantém `var()` e não força `NOVARS`, para simular a TV de 2018 (Chromium 56).
    - `dist/plataforma.servidor.html`: página completa sem dados e sem nomes, com `<!--BOOT-->` no `<head>`. É o template do `publico/index.php`.
 
 ## Servidor (`publico/`, `app/`, `banco/`)
@@ -122,11 +120,11 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 |---|---|
 | `test_platform.py` | todas as abas das 13 lições, a apresentação inteira e os desafios do jogo, em 400px e 1280px |
 | `test_tv_mode.py` | Modo TV em 1920×1080, 960×540 e 1366×768: nada transborda e o foco vai para o lugar certo |
-| `test_legacy_tv.py` | o mesmo, nas simulações do Chromium 47 (TV 2017) e do Chromium 56 (TV 2018) |
+| `test_legacy_tv.py` | o mesmo, na simulação do Chromium 47 |
 | `test_verse_modes.py` | os 5 modos do desafio do verso nas 13 lições |
 | `test_repetition.py` | 3 partidas seguidas da mesma lição: Pergunta e V ou F não repetem antes de esgotar. "help" e "trouble" se repetem de propósito, porque são eventos |
 | `test_balance.py` | simula centenas de partidas (regras novas × antigas): mesma mistura de casas, mesmas vezes para todos e quem acerta mais vence mais. Mostra a duração por altura da escada |
-| `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual, Chromium 47 e Chromium 56: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
+| `test_tv_fit.py` | Modo TV em 8 tamanhos (TV e navegador com abas, de 1920×1080 a 960×540), atual e Chromium 47: nenhuma tela, slide, desafio ou vitória rola ou fica cortada |
 | `test_servidor.py` | ponta a ponta no PHP: login, cadastro com foto, chamada, visitantes, foto no sorteio em Modo TV, permissões, pontos do sábado, código do juvenil, loja e ranking. Igrejas: o admin cadastra uma igreja com logo e um professor, que só vê a turma dela. Com um usuário das duas classes, testa também a troca de classe, a separação das turmas e a capa. Só roda com `JUVENIS_URL` definida e precisa de um admin da igreja 1 |
 
 As capturas de tela ficam em `tests/out/`.
@@ -146,7 +144,7 @@ As capturas de tela ficam em `tests/out/`.
 - [ ] Editar as lições pelo admin. Hoje elas são corrigidas no `data/` e importadas com `banco/instalar.php`.
 - [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.
 - [ ] Confirmar se o GitHub Pages está ativo (Settings > Pages > Branch `main` / root).
-- [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação. Para a TV de 2018 dá para rodar um Chromium 56 de verdade (snapshot `Win/433056` de `chromium-browser-snapshots`), controlado pelo protocolo de depuração. Ainda não foi feito.
+- [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
 - [ ] **Revisar as perguntas extras do jogo** (`questions_game` e `tf_game` nas 13 lições). Foram escritas a partir do `data/` e dos textos bíblicos e ainda não foram conferidas com a revista.
 - [ ] Testar com a turma as regras novas do jogo (2026-11) e ver se 5 degraus cabem no tempo da aula.
 - [ ] **Revisar as lições dos Adolescentes** (`data/adolescentes/`):
