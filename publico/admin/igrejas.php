@@ -45,7 +45,7 @@ cabecalho('Igrejas', '../', $usuario);
         <div class="muted">
           <?= e(trim($i['cidade'] . ($i['uf'] !== '' ? '/' . $i['uf'] : ''))) ?: 'Sem cidade' ?>
           · <?= e(nomeDaClasse('pre')) ?>: <?= (int) $i['pre'] ?> · <?= e(nomeDaClasse('adol')) ?>: <?= (int) $i['adol'] ?>
-          · <?= (int) $i['professores'] ?> login<?= (int) $i['professores'] === 1 ? '' : 's' ?>
+          · <?= (int) $i['professores'] ?> professor<?= (int) $i['professores'] === 1 ? '' : 'es' ?>
           <?php if ($i['responsavel'] !== ''): ?> · Líder: <?= e($i['responsavel']) ?><?php endif; ?>
         </div>
       </div>

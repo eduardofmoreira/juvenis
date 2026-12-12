@@ -110,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $professores = [];
 if ($id) {
-    $st = db()->prepare('SELECT id, nome, login, classe, papel FROM usuarios WHERE igreja_id = ? ORDER BY nome');
+    $st = db()->prepare('SELECT id, nome, login, classe, papel, ativo FROM usuarios WHERE igreja_id = ? ORDER BY ativo DESC, nome');
     $st->execute([$id]);
     $professores = $st->fetchAll();
 }
@@ -192,20 +192,20 @@ cabecalho($titulo, '../', $usuario);
 <?php if ($id): ?>
 <section class="painel">
   <div class="barra">
-    <h2 style="margin:0">Logins desta igreja</h2>
-    <a class="btn pequeno" href="usuario.php?igreja=<?= $id ?>">+ Novo login</a>
+    <h2 style="margin:0">Professores desta igreja</h2>
+    <a class="btn pequeno" href="usuario.php?igreja=<?= $id ?>&amp;de=igreja">+ Novo professor</a>
   </div>
   <?php if (!$professores): ?>
-    <p>Ninguém ainda. Crie o login do professor para ele entrar na plataforma.</p>
+    <p>Ninguém ainda. Cadastre os professores da Escola Sabatina para eles entrarem na plataforma.</p>
   <?php else: ?>
   <ul class="lista">
     <?php foreach ($professores as $p): ?>
     <li>
       <div class="info">
-        <div class="nome"><?= e($p['nome']) ?><?php if ($p['papel'] === 'admin'): ?><span class="selo niver">Admin</span><?php endif; ?></div>
+        <div class="nome"><?= e($p['nome']) ?><?php if ($p['papel'] === 'admin'): ?><span class="selo niver">Admin</span><?php endif; ?><?php if (!(int) $p['ativo']): ?><span class="selo">Inativo</span><?php endif; ?></div>
         <div class="muted">Usuário: <?= e($p['login']) ?> · <?= e($p['classe'] ? nomeDaClasse($p['classe']) : 'As duas classes') ?></div>
       </div>
-      <a class="btn alt pequeno" href="usuario.php?id=<?= (int) $p['id'] ?>">Editar</a>
+      <a class="btn alt pequeno" href="usuario.php?id=<?= (int) $p['id'] ?>&amp;de=igreja">Editar</a>
     </li>
     <?php endforeach; ?>
   </ul>

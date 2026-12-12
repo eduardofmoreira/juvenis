@@ -72,7 +72,9 @@ async def igrejas(b, pg, foto):
     await pg.fill('#campo', 'acp')
     await pg.fill('#nome', 'Teste Igreja')
     await pg.click('button:has-text("Cadastrar")')
-    check(await pg.locator('text=Digite o nome da base').count() == 1, 'igreja sem nome da base é recusada')
+    # o campo é "required": o navegador nem envia; se enviar, o servidor recusa
+    check(await pg.locator('text=Digite o nome da base').count() == 1 or await pg.evaluate('!document.getElementById("base").checkValidity()'),
+          'igreja sem nome da base é recusada')
     await pg.fill('#base', 'Teste Base')
     await pg.fill('#cidade', 'Curitiba')
     await pg.select_option('#uf', 'PR')
@@ -89,18 +91,19 @@ async def igrejas(b, pg, foto):
     check(await pg.input_value('#campo') == 'ACP' and await pg.input_value('#uf') == 'PR', 'campo em maiúsculas e estado gravados')
     await pg.screenshot(path='tests/out/srv_igreja_ficha.png', full_page=True)
 
-    # login do professor da igreja nova
-    await pg.click('a:has-text("+ Novo login")')
+    # cadastro do professor da igreja nova
+    await pg.click('a:has-text("+ Novo professor")')
     await pg.fill('#nome', 'Teste Professor')
     await pg.fill('#login', 'teste.prof')
     await pg.fill('#senha', 'teste-prof-1234')
     await pg.select_option('#classe', 'pre')
-    check(await pg.input_value('#igreja_id') == str(igreja_id), 'novo login já vem com a igreja escolhida')
-    await pg.click('button:has-text("Criar login")')
+    await pg.fill('#telefone', '(41) 99999-0000')
+    check(await pg.input_value('#igreja_id') == str(igreja_id), 'novo professor já vem com a igreja escolhida')
+    await pg.click('button:has-text("Cadastrar professor")')
     await pg.wait_for_load_state()
     check(await pg.locator('text=já pode entrar com o usuário "teste.prof"').count() == 1, 'cria o login do professor')
     await pg.goto(URL + 'admin/igrejas.php')
-    check(await pg.locator('li', has_text='Teste Base').locator('text=1 login').count() == 1, 'lista das igrejas mostra o professor')
+    check(await pg.locator('li', has_text='Teste Base').locator('text=1 professor').count() == 1, 'lista das igrejas mostra o professor')
     await pg.screenshot(path='tests/out/srv_igrejas.png', full_page=True)
 
     # o professor entra e vê só a igreja dele
@@ -494,6 +497,8 @@ async def main():
         check(not errs, f'sem erros de JS {errs}')
         await b.close()
     print('ERRS', FAIL)
+    if FAIL:
+        raise SystemExit(1)
 
 
 asyncio.run(main())

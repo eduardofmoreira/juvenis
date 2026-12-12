@@ -34,7 +34,9 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 - **Telas do admin:**
   - `admin/igrejas.php` (lista);
   - `admin/igreja.php` (ficha, logo, logins da igreja e as duas classes, cada uma com a contagem e o botão "Abrir a Turma", que escolhe a igreja e a classe; só exclui igreja sem juvenis);
-  - `admin/usuario.php` (logins);
+  - `admin/professores.php` (lista dos professores da Escola Sabatina, de todas as igrejas ou de uma);
+  - `admin/usuario.php` (cadastro do professor: nome, telefone, `email_contato`, igreja, classe, login, senha e `ativo`). Senha em branco no cadastro, ou "Criar uma senha provisória nova", gera uma com `gerarSenha()`, mostrada uma vez no aviso. Inativo não entra e cai na hora: `usuarioLogado()` recarrega o usuário do banco a cada página e `podeEntrar()` confere `ativo`;
+  - `senha.php` ("Minha senha", no menu de todos): o professor troca a própria senha;
   - `admin/base.php` ("Minha base", ficha só para leitura do professor).
 - **Logo:** é gravada em PNG de até 480 px em `armazenamento/logos/` (`salvarLogo()`) e servida pelo `publico/logo.php?i=ID` (público, porque aparece na TV). O `foto.php` só entrega foto de juvenil da igreja atual.
 - **No JS:** `BOOT.igreja = {id, nome, base, campo, logo}`. O nome da base e a logo (`baseName()`, `baseLogo()`) entram no lugar de "Escola Sabatina" na tela inicial. O `STORE` ganha `-iN` para igrejas diferentes da 1.
@@ -97,7 +99,7 @@ Leia o README.md primeiro. Este arquivo explica como o código está organizado,
 
 ## Servidor (`publico/`, `app/`, `banco/`)
 
-- **Banco** (`banco/schema.sql`): `usuarios`, `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `equipados`, `codigo_hash`, `ativo`), `presencas` (sem linha = presente), `visitantes` (por dia), `aulas` (sábados registrados), `pontuacao` (o que cada juvenil fez em cada dia), `compras` (itens da loja) e `metas` (meta de XP da turma por mês).
+- **Banco** (`banco/schema.sql`): `usuarios` (professores e administradores, com `telefone`, `email_contato` e `ativo`; o e-mail não se chama `email` porque uma migração antiga renomeia essa coluna para `login`), `acessos_lembrados` (cookie "manter conectado"), `trimestres`, `licoes` (o JSON completo da lição fica em `conteudo`), `juvenis` (nome único, `data_nascimento`, `foto`, `avatar`, `mostrar` = 'avatar'|'foto', `equipados`, `codigo_hash`, `ativo`), `presencas` (sem linha = presente), `visitantes` (por dia), `aulas` (sábados registrados), `pontuacao` (o que cada juvenil fez em cada dia), `compras` (itens da loja) e `metas` (meta de XP da turma por mês).
 - `php banco/instalar.php` cria as tabelas, faz as migrações (a das igrejas põe tudo o que já existia na igreja 1) e importa ou atualiza o `data/` e o `data/adolescentes/`. **No `schema.sql`, não use `;` dentro de comentário**: o instalador separa os comandos por `;`. `php banco/criar-usuario.php usuario "Nome"` cria um login (ou troca a senha; `--renomear=antigo` muda o usuário; `--classe=pre|adol|todas` define a classe do professor, `--igreja=N` a igreja e `--admin`/`--professor` o papel).
 - `app/bootstrap.php` é incluído em todas as páginas: `config()`, `db()`, `e()`, sessão, CSRF (`campoCsrf()`, `csrfValido()`) e `avisar()`. A autenticação fica em `app/auth.php`, as consultas da plataforma em `app/dados.php`, o upload de fotos (GD, recorte quadrado 480 px em JPEG) em `app/fotos.php` e o cabeçalho e rodapé do admin em `app/layout.php`.
 - As fotos ficam em `armazenamento/fotos/`, fora da web, e só saem pelo `publico/foto.php` com login.

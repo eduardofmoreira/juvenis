@@ -15,15 +15,14 @@ function usuarioLogado()
 {
     iniciarSessao();
     if (!empty($_SESSION['usuario'])) {
-        if (!array_key_exists('papel', $_SESSION['usuario'])) {
-            // Sessão aberta antes das igrejas existirem: recarrega do banco
-            $u = usuarioPeloId($_SESSION['usuario']['id']);
-            if (!$u) {
-                unset($_SESSION['usuario']);
-                return null;
-            }
-            guardarNaSessao($u);
+        // Recarrega do banco a cada página: quem foi desativado ou excluído sai na hora,
+        // e mudanças de nome, classe ou igreja valem sem precisar entrar de novo
+        $u = usuarioPeloId($_SESSION['usuario']['id']);
+        if (!$u) {
+            unset($_SESSION['usuario']);
+            return null;
         }
+        guardarNaSessao($u);
         return $_SESSION['usuario'];
     }
     $usuario = entrarPeloCookie();
@@ -57,7 +56,7 @@ function exigirLogin($urlEntrar)
 /** Confere usuário e senha. Devolve o usuário ou null. */
 function conferirSenha($login, $senha)
 {
-    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel, senha_hash FROM usuarios WHERE login = ?');
+    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel, ativo, senha_hash FROM usuarios WHERE login = ?');
     $st->execute([mb_strtolower(trim($login))]);
     $u = $st->fetch();
     if (!$u || !password_verify($senha, $u['senha_hash']) || !podeEntrar($u)) {
@@ -71,15 +70,29 @@ function conferirSenha($login, $senha)
     return $u;
 }
 
-/** Professor só entra se a igreja dele existe e está ativa. O administrador entra sempre. */
+/** Só entra quem está ativo. O professor precisa ainda que a igreja dele exista e esteja ativa. */
 function podeEntrar(array $u)
 {
+    if (isset($u['ativo']) && !(int) $u['ativo']) {
+        return false;
+    }
     return ehAdmin($u) || dadosDaIgreja(isset($u['igreja_id']) ? $u['igreja_id'] : 0);
+}
+
+/** Senha provisória fácil de ditar: 10 letras e números, sem os que se confundem (0/O, 1/l/I). */
+function gerarSenha()
+{
+    $letras = 'abcdefghjkmnpqrstuvwxyz23456789';
+    $senha = '';
+    for ($i = 0; $i < 10; $i++) {
+        $senha .= $letras[random_int(0, strlen($letras) - 1)];
+    }
+    return $senha;
 }
 
 function usuarioPeloId($id)
 {
-    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel FROM usuarios WHERE id = ?');
+    $st = db()->prepare('SELECT id, nome, login, classe, igreja_id, papel, ativo FROM usuarios WHERE id = ?');
     $st->execute([(int) $id]);
     $u = $st->fetch();
     return $u && podeEntrar($u) ? $u : null;
@@ -139,7 +152,7 @@ function entrarPeloCookie()
     }
     list($seletor, $validador) = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
     $st = db()->prepare(
-        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login, u.classe, u.igreja_id, u.papel
+        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login, u.classe, u.igreja_id, u.papel, u.ativo
            FROM acessos_lembrados a JOIN usuarios u ON u.id = a.usuario_id
           WHERE a.seletor = ?'
     );

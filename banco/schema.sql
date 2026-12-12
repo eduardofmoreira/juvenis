@@ -31,6 +31,9 @@ CREATE TABLE IF NOT EXISTS usuarios (
   classe      VARCHAR(10) NULL,           -- 'pre' ou 'adol' (NULL = professor das duas classes)
   igreja_id   INT UNSIGNED NULL,          -- igreja do professor (NULL só para o administrador geral)
   papel       VARCHAR(10) NOT NULL DEFAULT 'professor', -- 'professor' ou 'admin' (cadastra igrejas e logins)
+  telefone    VARCHAR(30) NOT NULL DEFAULT '',          -- contato do professor
+  email_contato VARCHAR(150) NOT NULL DEFAULT '',       -- contato (não se chama "email" por causa de uma migração antiga)
+  ativo       TINYINT(1) NOT NULL DEFAULT 1,            -- 0 = não entra mais, mas o cadastro fica guardado
   criado_em   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uk_usuarios_login (login),

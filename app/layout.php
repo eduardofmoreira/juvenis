@@ -18,12 +18,14 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null)
         ];
         if (ehAdmin($usuario)) {
             $menu[] = [$base . 'admin/igrejas.php', 'Igrejas'];
+            $menu[] = [$base . 'admin/professores.php', 'Professores'];
         } else {
             $menu[] = [$base . 'admin/base.php', 'Minha base'];
         }
         if (podeTrocarClasse($usuario)) {
             $menu[] = [$base . 'classe.php', 'Trocar classe'];
         }
+        $menu[] = [$base . 'senha.php', 'Minha senha'];
         $menu[] = [$base . 'sair.php', 'Sair (' . $usuario['nome'] . ')'];
     }
     ?><!doctype html>

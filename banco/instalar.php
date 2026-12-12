@@ -94,6 +94,12 @@ if (!temColuna($pdo, 'usuarios', 'igreja_id')) {
     $pdo->exec('UPDATE usuarios SET igreja_id = 1');
     echo "Colunas usuarios.igreja_id e usuarios.papel criadas (usuários atuais na igreja 1).\n";
 }
+if (!temColuna($pdo, 'usuarios', 'ativo')) {
+    $pdo->exec("ALTER TABLE usuarios ADD telefone VARCHAR(30) NOT NULL DEFAULT '' AFTER papel,
+                ADD email_contato VARCHAR(150) NOT NULL DEFAULT '' AFTER telefone,
+                ADD ativo TINYINT(1) NOT NULL DEFAULT 1 AFTER email_contato");
+    echo "Colunas usuarios.telefone, usuarios.email_contato e usuarios.ativo criadas (cadastro dos professores).\n";
+}
 if (!temColuna($pdo, 'juvenis', 'igreja_id')) {
     $pdo->exec('ALTER TABLE juvenis ADD igreja_id INT UNSIGNED NOT NULL DEFAULT 1 AFTER id,
                 DROP INDEX uk_juvenis_nome, ADD UNIQUE KEY uk_juvenis_igreja_nome (igreja_id, nome),
