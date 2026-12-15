@@ -25,11 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         db()->prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?')
             ->execute([password_hash($nova, PASSWORD_DEFAULT), $usuario['id']]);
-        // Os outros aparelhos com "manter conectado" precisam entrar de novo com a senha nova
-        db()->prepare('DELETE FROM acessos_lembrados WHERE usuario_id = ?')->execute([$usuario['id']]);
-        if (!empty($_COOKIE[COOKIE_LEMBRAR])) {
-            criarCookieLembrar((int) $usuario['id']); // este aparelho continua conectado
-        }
         avisar('Senha trocada. Use a senha nova da próxima vez que entrar.');
         redirecionar('admin/');
     }

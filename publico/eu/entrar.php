@@ -1,19 +1,33 @@
 <?php
-/* Entrada do juvenil com o código que o professor entregou. */
+/*
+ * Entrada do juvenil com o código que o professor entregou.
+ * O link do avatar (entrar.php?c=CODIGO&ir=avatar) entra direto e abre "Meu avatar".
+ */
 require __DIR__ . '/../../app/bootstrap.php';
 
-if (juvenilLogado()) {
-    redirecionar('./');
-}
-
+$destino = isset($_GET['ir']) && $_GET['ir'] === 'avatar' ? 'avatar.php' : './';
 $erro = null;
 $codigo = '';
+if (isset($_GET['c']) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    // O link vale mais que a conta já aberta no aparelho (celular da família com dois irmãos)
+    $atual = juvenilDaSessao();
+    $doLink = juvenilPeloCodigo($_GET['c']);
+    if ($doLink && $atual && $atual['id'] === (int) $doLink['id']) {
+        redirecionar($destino);
+    }
+    if (entrarJuvenil($_GET['c'])) {
+        redirecionar($destino); // tira o código da barra de endereço
+    }
+    $erro = 'Este link não vale mais: o professor gerou um código novo. Peça o link novo ou digite o código abaixo.';
+} elseif (juvenilLogado()) {
+    redirecionar($destino);
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $codigo = isset($_POST['codigo']) ? (string) $_POST['codigo'] : '';
     if (!csrfValido(isset($_POST['csrf']) ? $_POST['csrf'] : '')) {
         $erro = 'A página ficou aberta tempo demais. Tente de novo.';
     } elseif (entrarJuvenil($codigo)) {
-        redirecionar('./');
+        redirecionar($destino);
     } else {
         $erro = 'Código não encontrado. Confira as letras ou peça um código novo ao professor.';
     }

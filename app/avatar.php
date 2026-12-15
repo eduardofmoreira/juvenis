@@ -422,3 +422,115 @@ function avatarAcessorio($tipo, $cor, $escura)
     }
     return '';
 }
+
+/* ---------- Editor do avatar (cadastro do juvenil no painel e "Meu avatar" no celular) ---------- */
+
+/** Botões redondos de cor (rádio) para pele, cabelo, roupa e fundo. */
+function avatarAmostras($campo, array $cores, $atual, $titulo)
+{
+    $h = '<div class="amostras" role="radiogroup" aria-label="' . e($titulo) . '">';
+    foreach (array_values($cores) as $i => $cor) {
+        $h .= '<label title="' . e($titulo . ' ' . ($i + 1)) . '"><input type="radio" name="av_' . $campo . '" value="' . $i . '"'
+            . ($i === (int) $atual ? ' checked' : '') . '><span style="background:' . e($cor) . '"></span></label>';
+    }
+    return $h . '</div>';
+}
+
+function avatarOpcoes($campo, array $lista, $atual)
+{
+    $h = '<select name="av_' . $campo . '" id="av_' . $campo . '">';
+    foreach ($lista as $valor => $rotulo) {
+        $h .= '<option value="' . e($valor) . '"' . ($valor === $atual ? ' selected' : '') . '>' . e($rotulo) . '</option>';
+    }
+    return $h . '</select>';
+}
+
+/**
+ * Escreve o editor dentro de um <form>: o campo escondido "avatar" leva o código
+ * genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo.
+ * $base é o caminho até a pasta publico/ ("../" no painel e na área do juvenil).
+ */
+function avatarEditor(array $av, $base)
+{
+    ?>
+  <fieldset class="avatar-editor">
+    <legend>Avatar</legend>
+    <input type="hidden" name="avatar" id="avatar" value="<?= e(avatarCodigo($av)) ?>">
+    <div class="avatar-topo">
+      <img id="avatar-previa" class="avatar grande" src="<?= e($base) ?>avatar.php?a=<?= e(rawurlencode(avatarCodigo($av))) ?>" alt="Avatar escolhido">
+      <div>
+        <div class="seg" role="radiogroup" aria-label="Gênero">
+          <label><input type="radio" name="av_genero" value="m" <?= $av['genero'] === 'm' ? 'checked' : '' ?>><span>Menino</span></label>
+          <label><input type="radio" name="av_genero" value="f" <?= $av['genero'] === 'f' ? 'checked' : '' ?>><span>Menina</span></label>
+        </div>
+        <button type="button" class="alt" id="avatar-sortear">Sortear outro</button>
+        <p class="dica">Escolha uma sugestão abaixo ou ajuste cada detalhe.</p>
+      </div>
+    </div>
+
+    <div class="galeria" id="avatar-galeria">
+      <?php foreach (avatarSugestoes() as $sug): ?>
+        <button type="button" data-avatar="<?= e($sug) ?>" class="<?= $sug[0] === $av['genero'] ? '' : 'oculto' ?>"><img src="<?= e($base) ?>avatar.php?a=<?= e(rawurlencode($sug)) ?>" alt="Sugestão de avatar"></button>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="avatar-campos">
+      <div><span class="rotulo">Pele</span><?= avatarAmostras('pele', AVATAR_PELES, $av['pele'], 'Tom de pele') ?></div>
+      <div><label for="av_cabelo" class="rotulo">Cabelo</label><?= avatarOpcoes('cabelo', AVATAR_CABELOS, $av['cabelo']) ?></div>
+      <div><span class="rotulo">Cor do cabelo</span><?= avatarAmostras('corCabelo', AVATAR_CORES_CABELO, $av['corCabelo'], 'Cor do cabelo') ?></div>
+      <div><label for="av_olhos" class="rotulo">Olhos</label><?= avatarOpcoes('olhos', AVATAR_OLHOS, $av['olhos']) ?></div>
+      <div><label for="av_roupa" class="rotulo">Roupa</label><?= avatarOpcoes('roupa', AVATAR_ROUPAS, $av['roupa']) ?></div>
+      <div><span class="rotulo">Cor da roupa</span><?= avatarAmostras('corRoupa', AVATAR_CORES_ROUPA, $av['corRoupa'], 'Cor da roupa') ?></div>
+      <div><label for="av_acessorio" class="rotulo">Acessório</label><?= avatarOpcoes('acessorio', AVATAR_ACESSORIOS, $av['acessorio']) ?></div>
+      <div><span class="rotulo">Fundo</span><?= avatarAmostras('fundo', AVATAR_FUNDOS, $av['fundo'], 'Fundo') ?></div>
+    </div>
+  </fieldset>
+<script>
+// Editor do avatar: monta o código genero.pele.cabelo.corCabelo.olhos.roupa.corRoupa.acessorio.fundo
+var AVATAR = <?= json_encode(['sorteio' => AVATAR_SORTEIO, 'olhos' => array_keys(AVATAR_OLHOS),
+    'base' => $base, 'n' => ['pele' => count(AVATAR_PELES), 'corCabelo' => count(AVATAR_CORES_CABELO), 'corRoupa' => count(AVATAR_CORES_ROUPA), 'fundo' => count(AVATAR_FUNDOS)]]) ?>;
+(function () {
+  var form = document.getElementById('avatar').form;
+  var partes = ['genero', 'pele', 'cabelo', 'corCabelo', 'olhos', 'roupa', 'corRoupa', 'acessorio', 'fundo'];
+  function ler(campo) {
+    var el = form.elements['av_' + campo];
+    if (el.tagName === 'SELECT') return el.value;
+    for (var i = 0; i < el.length; i++) if (el[i].checked) return el[i].value;
+    return '';
+  }
+  function escrever(campo, valor) {
+    var el = form.elements['av_' + campo];
+    if (el.tagName === 'SELECT') { el.value = valor; return; }
+    for (var i = 0; i < el.length; i++) el[i].checked = el[i].value === String(valor);
+  }
+  function atualizar() {
+    var codigo = partes.map(ler).join('.');
+    document.getElementById('avatar').value = codigo;
+    document.getElementById('avatar-previa').src = AVATAR.base + 'avatar.php?a=' + encodeURIComponent(codigo);
+    var g = ler('genero'), bts = document.querySelectorAll('#avatar-galeria button');
+    for (var i = 0; i < bts.length; i++) bts[i].className = bts[i].getAttribute('data-avatar').charAt(0) === g ? '' : 'oculto';
+  }
+  function aplicar(codigo) {
+    var v = codigo.split('.');
+    for (var i = 0; i < partes.length; i++) escrever(partes[i], v[i]);
+    atualizar();
+  }
+  function sorteio(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
+  function num(n) { return Math.floor(Math.random() * n); }
+  document.getElementById('avatar-sortear').addEventListener('click', function () {
+    var g = ler('genero'), r = AVATAR.sorteio[g];
+    aplicar([g, num(AVATAR.n.pele), sorteio(r.cabelo), num(AVATAR.n.corCabelo), sorteio(AVATAR.olhos),
+      sorteio(r.roupa), num(AVATAR.n.corRoupa), sorteio(r.acessorio), num(AVATAR.n.fundo)].join('.'));
+  });
+  document.getElementById('avatar-galeria').addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b.tagName !== 'BUTTON') b = b.parentNode;
+    if (b && b.getAttribute('data-avatar')) aplicar(b.getAttribute('data-avatar'));
+  });
+  var campos = form.querySelectorAll('[name^="av_"]');
+  for (var i = 0; i < campos.length; i++) campos[i].addEventListener('change', atualizar);
+})();
+
+</script>
+<?php
+}

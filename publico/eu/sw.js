@@ -6,7 +6,7 @@
  * Também mostra o lembrete diário de estudo (push sem conteúdo: o texto vem de lembrete.php?texto).
  * Ao mudar algum arquivo de PRECACHE, troque VERSAO para os aparelhos baixarem de novo.
  */
-var VERSAO = 'eu-v2';
+var VERSAO = 'eu-v3';
 var PRECACHE = ['offline.html', '../estilo.css', 'icones/icone-192.png', 'icones/favicon-32.png'];
 
 self.addEventListener('install', function (e) {

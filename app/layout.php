@@ -12,23 +12,26 @@ function cabecalho($titulo, $base = '', $usuario = null, ?array $menu = null, $p
     // Base e igreja em uso, embaixo da marca
     $igreja = igrejaAtual() ? dadosDaIgreja(igrejaAtual()) : null;
     if ($menu === null && $usuario) {
+        // [endereço, rótulo, páginas que deixam o item aceso, grupo]. Grupo "conta" fica à direita, menor.
         $menu = [
-            [$base . './', 'Plataforma'],
-            [$base . 'admin/', 'Turma'],
-            [$base . 'admin/pontos.php', 'Pontos'],
+            [$base . './', 'Plataforma', ['index.php'], ''],
+            [$base . 'admin/', 'Turma', ['admin/index.php', 'admin/juvenil.php'], ''],
+            [$base . 'admin/pontos.php', 'Pontos do sábado', ['admin/pontos.php'], ''],
+            [$base . 'admin/avatares.php', 'Links do avatar', ['admin/avatares.php'], ''],
         ];
         if (ehAdmin($usuario)) {
-            $menu[] = [$base . 'admin/igrejas.php', 'Igrejas'];
-            $menu[] = [$base . 'admin/professores.php', 'Professores'];
+            $menu[] = [$base . 'admin/igrejas.php', 'Igrejas', ['admin/igrejas.php', 'admin/igreja.php'], ''];
+            $menu[] = [$base . 'admin/professores.php', 'Professores', ['admin/professores.php', 'admin/usuario.php'], ''];
         } else {
-            $menu[] = [$base . 'admin/base.php', 'Minha base'];
+            $menu[] = [$base . 'admin/base.php', 'Minha base', ['admin/base.php'], ''];
         }
         if (podeTrocarClasse($usuario)) {
-            $menu[] = [$base . 'classe.php', 'Trocar classe'];
+            $menu[] = [$base . 'classe.php', 'Trocar classe', ['classe.php'], 'conta'];
         }
-        $menu[] = [$base . 'senha.php', 'Minha senha'];
-        $menu[] = [$base . 'sair.php', 'Sair (' . $usuario['nome'] . ')'];
+        $menu[] = [$base . 'senha.php', 'Minha senha', ['senha.php'], 'conta'];
+        $menu[] = [$base . 'sair.php', 'Sair (' . explode(' ', trim($usuario['nome']))[0] . ')', [], 'conta'];
     }
+    $pagina = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '';
     ?><!doctype html>
 <html lang="pt-BR">
 <head>
@@ -95,7 +98,16 @@ if ('serviceWorker' in navigator) {
     if ($igreja): ?><small><?= e(nomeDaIgreja($igreja)) ?></small><?php endif; ?></span></a>
   <?php if ($menu): ?>
   <nav>
-    <?php foreach ($menu as $m): ?><a href="<?= e($m[0]) ?>"><?= e($m[1]) ?></a> <?php endforeach; ?>
+    <?php foreach ($menu as $m):
+        $aceso = false;
+        foreach (isset($m[2]) ? $m[2] : [] as $pg) {
+            // admin/index.php acende "Turma"; o index.php da raiz (sem admin/ antes) acende "Plataforma"
+            if (substr($pagina, -strlen('/' . $pg)) === '/' . $pg && ($pg !== 'index.php' || substr($pagina, -16) !== '/admin/index.php')) {
+                $aceso = true;
+            }
+        }
+        $classes = trim((!empty($m[3]) ? $m[3] : '') . ($aceso ? ' ativo' : ''));
+    ?><a href="<?= e($m[0]) ?>"<?= $classes !== '' ? ' class="' . $classes . '"' : '' ?><?= $aceso ? ' aria-current="page"' : '' ?>><?= e($m[1]) ?></a> <?php endforeach; ?>
   </nav>
   <?php endif; ?>
 </div></header>
@@ -152,7 +164,7 @@ function iniciais($nome)
 /** Menu da área do juvenil (publico/eu/). */
 function menuJuvenil()
 {
-    return [['./', 'Meu painel'], ['licao.php', 'Lição'], ['loja.php', 'Loja'], ['sair.php', 'Sair']];
+    return [['./', 'Meu painel', ['eu/index.php']], ['licao.php', 'Lição', ['eu/licao.php']], ['avatar.php', 'Meu avatar', ['eu/avatar.php']], ['loja.php', 'Loja', ['eu/loja.php']], ['sair.php', 'Sair']];
 }
 
 /**
@@ -176,4 +188,44 @@ function barraXp($atual, $total)
 {
     $pct = $total > 0 ? max(0, min(100, round($atual * 100 / $total))) : 100;
     return '<div class="barra-xp" role="progressbar" aria-valuenow="' . $pct . '" aria-valuemin="0" aria-valuemax="100"><i style="width:' . $pct . '%"></i></div>';
+}
+
+/**
+ * Caixa com o código novo do juvenil e o link pessoal do avatar: copiar e enviar pelo WhatsApp.
+ * O código só aparece uma vez (no banco fica o hash), então a caixa só sai logo depois de gerar.
+ */
+function caixaLinkAvatar($nome, $codigo, $compacta = false)
+{
+    static $script = false;
+    $link = linkDoAvatar($codigo);
+    ?>
+    <div class="aviso ok codigo-novo<?= $compacta ? ' compacta' : '' ?>">
+      <?php if (!$compacta): ?>Código de <?= e($nome) ?>: <?php endif; ?><span class="codigo"><?= e($codigo) ?></span>
+      <input type="text" class="link-avatar" value="<?= e($link) ?>" readonly aria-label="Link do avatar de <?= e($nome) ?>">
+      <div class="acoes">
+        <button type="button" class="pequeno" data-copiar>Copiar o link</button>
+        <a class="btn alt pequeno" href="<?= e(whatsappDoAvatar($nome, $link)) ?>" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      </div>
+      <?php if (!$compacta): ?>
+      <p>O link abre o Passaporte do Céu já conectado e vai direto para "Meu avatar". Ele também pode entrar em <strong><?= e(enderecoPublico()) ?>eu/</strong> e digitar o código. Por segurança, o código e o link não aparecem de novo: se ele perder, gere outro.</p>
+      <?php endif; ?>
+    </div>
+    <?php
+    if (!$script) {
+        $script = true; ?>
+    <script>
+    document.addEventListener('click', function (ev) {
+      var b = ev.target;
+      if (!b || !b.hasAttribute || !b.hasAttribute('data-copiar')) return;
+      var campo = b.parentNode.parentNode.querySelector('.link-avatar');
+      campo.focus();
+      campo.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      if (!ok && navigator.clipboard) { navigator.clipboard.writeText(campo.value); ok = true; }
+      b.textContent = ok ? 'Link copiado!' : 'Selecione e copie';
+      setTimeout(function () { b.textContent = 'Copiar o link'; }, 2500);
+    });
+    </script>
+    <?php }
 }

@@ -1,11 +1,14 @@
 <?php
 /*
- * Login dos professores. A sessão dura enquanto o navegador estiver aberto.
- * "Manter conectado" grava um cookie (seletor:validador) e o hash do validador
- * na tabela acessos_lembrados, para a TV não pedir senha toda semana.
+ * Login dos professores. A sessão dura enquanto o navegador estiver aberto e cai
+ * depois de MINUTOS_INATIVO sem uso: cada vez que alguém abre a plataforma ou o
+ * painel, o usuário e a senha são pedidos de novo.
+ * O antigo "manter conectado" (cookie juvenis_lembrar + tabela acessos_lembrados)
+ * não vale mais: o cookie que ainda estiver no aparelho é apagado.
  */
 
 const COOKIE_LEMBRAR = 'juvenis_lembrar';
+const MINUTOS_INATIVO = 180;
 
 /**
  * Usuário logado (id, nome, login, classe, igreja_id, papel) ou null.
@@ -14,7 +17,15 @@ const COOKIE_LEMBRAR = 'juvenis_lembrar';
 function usuarioLogado()
 {
     iniciarSessao();
+    esquecerAparelho();
     if (!empty($_SESSION['usuario'])) {
+        // Parado tempo demais (TV esquecida ligada, computador emprestado): pede a senha de novo
+        $visto = isset($_SESSION['usuario_visto']) ? (int) $_SESSION['usuario_visto'] : 0;
+        if ($visto && time() - $visto > (int) config('minutos_inativo', MINUTOS_INATIVO) * 60) {
+            unset($_SESSION['usuario'], $_SESSION['usuario_visto']);
+            return null;
+        }
+        $_SESSION['usuario_visto'] = time();
         // Recarrega do banco a cada página: quem foi desativado ou excluído sai na hora,
         // e mudanças de nome, classe ou igreja valem sem precisar entrar de novo
         $u = usuarioPeloId($_SESSION['usuario']['id']);
@@ -25,11 +36,19 @@ function usuarioLogado()
         guardarNaSessao($u);
         return $_SESSION['usuario'];
     }
-    $usuario = entrarPeloCookie();
-    if ($usuario) {
-        guardarNaSessao($usuario);
+    return null;
+}
+
+/** Apaga o cookie do antigo "manter conectado" (e o registro dele no banco), se o aparelho ainda tiver um. */
+function esquecerAparelho()
+{
+    if (empty($_COOKIE[COOKIE_LEMBRAR])) {
+        return;
     }
-    return $usuario;
+    $partes = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
+    db()->prepare('DELETE FROM acessos_lembrados WHERE seletor = ?')->execute([$partes[0]]);
+    gravarCookie(COOKIE_LEMBRAR, '', time() - 3600);
+    unset($_COOKIE[COOKIE_LEMBRAR]);
 }
 
 /**
@@ -98,24 +117,18 @@ function usuarioPeloId($id)
     return $u && podeEntrar($u) ? $u : null;
 }
 
-function entrarComo(array $usuario, $lembrar)
+function entrarComo(array $usuario)
 {
     iniciarSessao();
     session_regenerate_id(true);
     guardarNaSessao($usuario);
-    if ($lembrar) {
-        criarCookieLembrar((int) $usuario['id']);
-    }
+    $_SESSION['usuario_visto'] = time();
 }
 
 function sairDaConta()
 {
     iniciarSessao();
-    if (!empty($_COOKIE[COOKIE_LEMBRAR])) {
-        $partes = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
-        db()->prepare('DELETE FROM acessos_lembrados WHERE seletor = ?')->execute([$partes[0]]);
-        gravarCookie(COOKIE_LEMBRAR, '', time() - 3600);
-    }
+    esquecerAparelho();
     $_SESSION = [];
     session_destroy();
     gravarCookie(session_name(), '', time() - 3600);
@@ -131,41 +144,6 @@ function guardarNaSessao(array $usuario)
         'igreja_id' => !empty($usuario['igreja_id']) ? (int) $usuario['igreja_id'] : null,
         'papel'  => isset($usuario['papel']) && $usuario['papel'] === 'admin' ? 'admin' : 'professor',
     ];
-}
-
-function criarCookieLembrar($usuarioId)
-{
-    $seletor = bin2hex(random_bytes(12));
-    $validador = bin2hex(random_bytes(32));
-    $dias = (int) config('dias_lembrar', 365);
-    $expira = time() + $dias * 86400;
-    db()->exec('DELETE FROM acessos_lembrados WHERE expira_em < NOW()');
-    db()->prepare('INSERT INTO acessos_lembrados (usuario_id, seletor, validador_hash, expira_em) VALUES (?, ?, ?, ?)')
-        ->execute([$usuarioId, $seletor, hash('sha256', $validador), date('Y-m-d H:i:s', $expira)]);
-    gravarCookie(COOKIE_LEMBRAR, $seletor . ':' . $validador, $expira);
-}
-
-function entrarPeloCookie()
-{
-    if (empty($_COOKIE[COOKIE_LEMBRAR]) || strpos($_COOKIE[COOKIE_LEMBRAR], ':') === false) {
-        return null;
-    }
-    list($seletor, $validador) = explode(':', $_COOKIE[COOKIE_LEMBRAR], 2);
-    $st = db()->prepare(
-        'SELECT a.validador_hash, a.expira_em, u.id, u.nome, u.login, u.classe, u.igreja_id, u.papel, u.ativo
-           FROM acessos_lembrados a JOIN usuarios u ON u.id = a.usuario_id
-          WHERE a.seletor = ?'
-    );
-    $st->execute([$seletor]);
-    $linha = $st->fetch();
-    if (!$linha || strtotime($linha['expira_em']) < time()
-        || !hash_equals($linha['validador_hash'], hash('sha256', $validador)) || !podeEntrar($linha)) {
-        gravarCookie(COOKIE_LEMBRAR, '', time() - 3600);
-        return null;
-    }
-    session_regenerate_id(true);
-    unset($linha['validador_hash'], $linha['expira_em']);
-    return $linha;
 }
 
 function gravarCookie($nome, $valor, $expira)
@@ -316,4 +294,35 @@ function sairJuvenil()
     iniciarSessao();
     unset($_SESSION['juvenil_id'], $_SESSION['juvenil_codigo']);
     gravarCookie(COOKIE_JUVENIL, '', time() - 3600);
+}
+
+/**
+ * Endereço completo da pasta publico/ (com https:// e o domínio), a partir de qualquer
+ * página do painel ou da área do juvenil. Ex.: https://ma.adapteme.com.br/
+ */
+function enderecoPublico()
+{
+    $caminho = parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH);
+    $caminho = preg_replace('#(admin|eu)/[^/]*$#', '', $caminho);
+    $caminho = preg_replace('#[^/]*$#', '', $caminho);
+    $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+    return (estaEmHttps() ? 'https' : 'http') . '://' . $host . $caminho;
+}
+
+/**
+ * Link pessoal do juvenil: entra na área dele com o código e abre o editor do avatar.
+ * O código vai no endereço, então o link vale até o professor gerar outro código.
+ */
+function linkDoAvatar($codigo)
+{
+    return enderecoPublico() . 'eu/entrar.php?c=' . rawurlencode(codigoNormalizar($codigo)) . '&ir=avatar';
+}
+
+/** Endereço do WhatsApp com a mensagem pronta para enviar o link ao juvenil (ou aos pais). */
+function whatsappDoAvatar($nome, $link)
+{
+    $primeiro = explode(' ', trim($nome))[0];
+    $texto = 'Oi, ' . $primeiro . '! Monte o seu avatar do Passaporte do Céu: ' . $link
+        . ' (o link é só seu, não passe para ninguém).';
+    return 'https://wa.me/?text=' . rawurlencode($texto);
 }

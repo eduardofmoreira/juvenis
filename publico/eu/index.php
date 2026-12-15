@@ -26,11 +26,14 @@ cabecalho('Meu painel', '../', null, menuJuvenil(), true);
 ?>
 <section class="painel cartao-eu">
   <p class="pass-topo eyebrow"><span>Passaporte do Céu</span><span>Filipenses 3:20</span></p>
+  <div class="meu-avatar">
   <?php if ($imagem): ?>
     <img class="avatar grande" src="<?= e($imagem) ?>" alt="Seu avatar">
   <?php else: ?>
     <span class="avatar grande"><?= e(iniciais($eu['nome'])) ?></span>
   <?php endif; ?>
+  <a class="btn alt pequeno mudar-avatar" href="avatar.php">Mudar avatar</a>
+  </div>
   <div class="info">
     <h1>Olá, <?= e($primeiroNome) ?>!</h1>
     <p class="nivel">Nível <?= $x['nivel'] ?> · <?= e($x['nivel_nome']) ?></p>

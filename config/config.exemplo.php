@@ -19,6 +19,7 @@ return [
     // as fotos só são entregues pelo foto.php, para quem estiver logado.
     'pasta_fotos' => __DIR__ . '/../armazenamento/fotos',
 
-    // Por quantos dias o aparelho fica conectado quando a pessoa marca "manter conectado".
-    'dias_lembrar' => 365,
+    // Minutos sem uso até a plataforma e o painel pedirem o usuário e a senha de novo.
+    // Fechar o navegador também desconecta.
+    'minutos_inativo' => 180,
 ];

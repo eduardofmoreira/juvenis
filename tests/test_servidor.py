@@ -205,9 +205,11 @@ async def xp_e_loja(b, pg):
     await pg.goto(URL + 'admin/')
     await pg.locator('li', has_text='Teste Bruno').locator('a:has-text("Editar")').click()
     check('Nível 2 · Aprendiz' in await pg.locator('#acesso').inner_text(), 'cadastro mostra nível e XP')
-    await pg.click('button:has-text("Gerar código de acesso")')
+    await pg.click('button:has-text("Gerar código e link do avatar")')
     codigo = (await pg.locator('.codigo-novo .codigo').inner_text()).strip()
     check(re.match(r'^[A-Z2-9]{4}-[A-Z2-9]{4}$', codigo) is not None, f'código gerado ({codigo})')
+    link_avatar = await pg.locator('.codigo-novo .link-avatar').input_value()
+    check(link_avatar.endswith('eu/entrar.php?c=' + codigo.replace('-', '') + '&ir=avatar'), 'link do avatar com o código')
     await pg.reload()
     check(await pg.locator('.codigo-novo').count() == 0, 'código aparece uma vez só')
 
@@ -233,6 +235,19 @@ async def xp_e_loja(b, pg):
     over = await kp.evaluate('document.documentElement.scrollWidth - innerWidth')
     check(over <= 0, f'painel cabe no celular ({over})')
     await kp.screenshot(path='tests/out/srv_eu_painel.png', full_page=True)
+
+    # link do avatar num celular novo: entra direto em "Meu avatar" e salva
+    cel2 = await b.new_context(viewport={'width': 400, 'height': 850})
+    lp = await cel2.new_page()
+    await lp.goto(link_avatar)
+    check(lp.url.endswith('eu/avatar.php'), 'link do avatar entra e abre "Meu avatar"')
+    await lp.locator('#avatar-galeria button:not(.oculto)').nth(1).click()
+    escolhido = await lp.locator('#avatar').input_value()
+    await lp.click('button:has-text("Salvar meu avatar")')
+    await lp.wait_for_load_state()
+    check('Avatar salvo' in await lp.inner_text('.aviso'), 'juvenil salva o próprio avatar')
+    await lp.screenshot(path='tests/out/srv_eu_avatar.png', full_page=True)
+    await cel2.close()
 
     await kp.goto(URL + 'eu/loja.php')
     await kp.locator('#bone_azul button:has-text("Comprar")').click()
@@ -273,7 +288,9 @@ async def xp_e_loja(b, pg):
     # gerar outro código desconecta o celular
     await pg.goto(URL + 'admin/')
     await pg.locator('li', has_text='Teste Bruno').locator('a:has-text("Editar")').click()
+    pg.once('dialog', lambda d: asyncio.ensure_future(d.accept()))  # "o código antigo vai parar de funcionar"
     await pg.click('button:has-text("Gerar outro código")')
+    await pg.wait_for_load_state()
     await kp.goto(URL + 'eu/')
     check('entrar.php' in kp.url, 'código novo desconecta o aparelho antigo')
     check(not kerrs, f'sem erros de JS no celular {kerrs}')
@@ -324,7 +341,16 @@ async def main():
         capa = pg.locator('img.cover')
         check(await capa.count() == 1 and await capa.evaluate('i => i.complete && i.naturalWidth > 0'), 'capa da revista aparece na tela inicial')
         cookies = {c['name'] for c in await ctx.cookies()}
-        check('juvenis_lembrar' in cookies, 'cookie "manter conectado" criado')
+        check('juvenis_lembrar' not in cookies, 'sem cookie "manter conectado"')
+        sessao = [c for c in await ctx.cookies() if c['name'] == 'juvenis_sessao']
+        check(sessao and sessao[0]['expires'] == -1, 'a sessão acaba ao fechar o navegador')
+        # navegador fechado e aberto de novo (mesmos cookies, menos o de sessão): pede a senha
+        outro = await b.new_context()
+        await outro.add_cookies([c for c in await ctx.cookies() if c['name'] != 'juvenis_sessao'])
+        op = await outro.new_page()
+        await op.goto(URL + 'admin/')
+        check('entrar.php' in op.url and 'Painel de administração' in await op.inner_text('h1'), 'painel pede usuário e senha de novo')
+        await outro.close()
 
         # limpa sobras de execuções anteriores
         for n in ('Teste Ana Foto', 'Teste Bruno'):

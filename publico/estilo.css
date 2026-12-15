@@ -29,6 +29,19 @@ h2{font-size:28px}
 .colunas>*{-webkit-flex:1 1 260px;flex:1 1 260px;margin-right:16px}
 .topo nav a{margin:4px 0 4px 14px;font-weight:700;color:#f7f2e8;text-decoration:none;border-bottom:2px solid #3b3772;padding-bottom:1px}
 .topo nav a:hover,.topo nav a:focus{border-bottom-color:#ffc94d;color:#ffc94d}
+.topo nav a{white-space:nowrap}
+.lista:not(.pontos) .info{-webkit-flex-basis:0;flex-basis:0}
+.topo nav a.ativo{color:#ffc94d;border-bottom-color:#ffc94d}
+.topo nav a.conta{font-weight:400;font-size:14px;color:#b4afd9}
+.topo nav a.conta.ativo{color:#ffc94d}
+.topo nav a.conta+a.conta{margin-left:10px}
+.topo nav a:not(.conta)+a.conta{margin-left:28px}
+@media (max-width:600px){
+  .topo nav{width:100%;margin-top:6px}
+  .topo nav a{display:inline-block;margin:4px 12px 4px 0;font-size:15px}
+  .topo nav a:not(.conta)+a.conta{margin-left:0}
+  .topo nav a.conta{font-size:13px}
+}
 
 .painel{background:#242150;border:2px solid #3b3772;border-radius:12px;padding:20px;margin:16px 0}
 .muted{color:#b4afd9}
@@ -62,7 +75,7 @@ input:focus,select:focus{outline:3px solid #ffc94d;outline-offset:1px;border-col
 .lista{list-style:none;margin:0;padding:0}
 .lista li{display:flex;align-items:center;flex-wrap:wrap;border-top:2px solid #3b3772;padding:12px 0}
 .lista li:first-child{border-top:0}
-.lista .info{-webkit-box-flex:1;-webkit-flex:1 1 220px;flex:1 1 220px;min-width:0;margin:0 12px}
+.lista .info{-webkit-box-flex:1;-webkit-flex:1 1 160px;flex:1 1 160px;min-width:0;margin:0 12px}
 .lista .nome{font-weight:800;font-size:19px}
 .lista .inativo .nome{text-decoration:line-through;color:#b4afd9}
 .selo{display:inline-block;font:700 11px/1.5 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.03em;text-transform:uppercase;border:1.5px solid #b4afd9;border-radius:4px;padding:1px 7px;margin-left:6px;color:#b4afd9;vertical-align:middle}
@@ -117,6 +130,15 @@ select{font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;bo
 .barra-xp i{display:block;height:100%;background:#ffc94d;border-radius:999px}
 .codigo-novo .codigo{display:inline-block;font:700 30px/1.2 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:3px;background:#100e26;color:#ffc94d;border:2px dashed #ffc94d;border-radius:8px;padding:4px 14px;margin:6px 0}
 .codigo-novo p{font-weight:700;margin:8px 0 0}
+.codigo-novo .link-avatar{display:block;width:100%;margin:8px 0 4px;font:400 14px "Space Mono",ui-monospace,Consolas,monospace}
+.codigo-novo .acoes{margin-top:4px}
+.codigo-novo.compacta{margin:0;padding:10px 12px}
+.codigo-novo.compacta .codigo{font-size:20px;padding:2px 10px;letter-spacing:2px}
+.links-avatar li{align-items:flex-start}
+.links-avatar .link-novo{-webkit-flex:1 1 100%;flex:1 1 100%;margin-top:10px}
+.meu-avatar{text-align:center}
+.meu-avatar .avatar{display:block;margin:0 auto}
+.mudar-avatar{margin:8px 0 0 !important}
 
 /* ---------- Área do juvenil ---------- */
 .campo-codigo{font:700 26px "Space Mono",ui-monospace,Consolas,monospace !important;letter-spacing:4px;text-transform:uppercase;text-align:center}
