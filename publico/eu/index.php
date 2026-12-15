@@ -50,7 +50,7 @@ cabecalho('Meu painel', '../', null, menuJuvenil(), true);
     <span>talentos</span>
     <a class="btn" href="loja.php">Ir à loja</a>
   </div>
-  <p class="mrz" aria-hidden="true"><?= e(linhaPassaporte($eu['nome'], $x['nivel'], $x['xp'])) ?></p>
+  <p class="mrz"><?= e(linhaPassaporte($j['avatar'], $x['nivel'], $x['xp'])) ?></p>
 </section>
 
 <?php if ($semana): ?>

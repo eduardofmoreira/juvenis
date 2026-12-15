@@ -168,19 +168,13 @@ function menuJuvenil()
 }
 
 /**
- * Linha de leitura do "Passaporte do Céu" (como a faixa de letras no pé de um passaporte):
- * P<CEU<NOME<SOBRENOME<<NIVEL2<<124XP<<<…  Só letras sem acento, números e "<".
+ * Rodapé do cartão do juvenil no "Passaporte do Céu": "Cidadã do Céu · Nível 1 · 0 XP".
+ * O gênero vem do avatar (primeira parte do código: m ou f).
  */
-function linhaPassaporte($nome, $nivel, $xp)
+function linhaPassaporte($avatar, $nivel, $xp)
 {
-    $nome = strtr(mb_strtoupper($nome), [
-        'Á' => 'A', 'À' => 'A', 'Â' => 'A', 'Ã' => 'A', 'Ä' => 'A', 'É' => 'E', 'Ê' => 'E', 'È' => 'E', 'Ë' => 'E',
-        'Í' => 'I', 'Ì' => 'I', 'Î' => 'I', 'Ï' => 'I', 'Ó' => 'O', 'Ò' => 'O', 'Ô' => 'O', 'Õ' => 'O', 'Ö' => 'O',
-        'Ú' => 'U', 'Ù' => 'U', 'Û' => 'U', 'Ü' => 'U', 'Ç' => 'C', 'Ñ' => 'N',
-    ]);
-    $nome = trim(preg_replace('/[^A-Z0-9]+/', '<', $nome), '<');
-    $linha = 'P<CEU<' . $nome . '<<NIVEL' . (int) $nivel . '<<' . (int) $xp . 'XP<<FILIPENSES<3<20';
-    return str_pad($linha, 88, '<');
+    $cidada = is_string($avatar) && substr($avatar, 0, 1) === 'f';
+    return ($cidada ? 'Cidadã' : 'Cidadão') . ' do Céu · Nível ' . (int) $nivel . ' · ' . (int) $xp . ' XP';
 }
 
 /** Barra de progresso (0 a 100). */

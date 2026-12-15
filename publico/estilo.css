@@ -160,7 +160,7 @@ select{font:inherit;color:#f7f2e8;background:#100e26;border:2px solid #3b3772;bo
 .pass-topo{width:100%;margin:0 0 8px !important;padding-bottom:10px;border-bottom:1.5px dashed #3b3772;display:flex;flex-wrap:wrap;justify-content:space-between}
 .pass-topo span{margin-right:12px}
 .pass-topo span+span{color:#b4afd9}
-.mrz{width:100%;margin:12px -20px -16px !important;padding:10px 20px;background:#100e26;font:700 13px/1.5 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.12em;color:#b4afd9;white-space:nowrap;overflow:hidden;width:-webkit-calc(100% + 40px);width:calc(100% + 40px)}
+.mrz{width:100%;margin:12px -20px -16px !important;padding:10px 20px;background:#100e26;font:700 13px/1.5 "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#b4afd9;width:-webkit-calc(100% + 40px);width:calc(100% + 40px)}
 .talentos{text-align:center;background:#100e26;border:2px solid #ffc94d;border-radius:10px;padding:12px 18px}
 .talentos strong{display:block;font:900 48px/1 "Big Shoulders Display","Arial Narrow",sans-serif;color:#ffc94d}
 .talentos span{display:block;font:700 12px "Space Mono",ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
