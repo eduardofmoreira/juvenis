@@ -160,8 +160,8 @@ As capturas de tela e a saída de cada teste (`<teste>.log`) ficam em `tests/out
     - itens temáticos de cada trimestre;
 - [ ] Relatório de presença por juvenil e aniversariantes no admin (os dados já estão em `presencas` e `juvenis`).
 - [ ] Editar as lições pelo admin. Hoje elas são corrigidas no `data/` e importadas com `banco/instalar.php`.
-- [ ] **Publicar a correção das perguntas repetidas.** O `pick` novo e as variações de Verso e Ordem estão no `src` e no `dist`, mas ainda não foram publicados no artefato nem enviados ao repo `eduardofmoreira/juvenis`.
-- [ ] Confirmar se o GitHub Pages está ativo (Settings > Pages > Branch `main` / root).
+- [ ] **Publicar a correção das perguntas repetidas no artefato.** O repo já está em dia: a `servidor` tem o projeto inteiro e a `main` (só `index.html` e `.nojekyll`, histórico próprio) recebeu o `dist/index.html` em 2026-12-14. Para atualizar a `main`, faça um commit por cima dela trocando só o `index.html`; nunca envie a `servidor` para lá.
+- [ ] Ativar o GitHub Pages (Settings > Pages > Branch `main` / root). Em 2026-12-14, `eduardofmoreira.github.io/juvenis/` ainda dava 404.
 - [ ] **Testar na TV real.** Até agora tudo foi testado só por simulação.
 - [ ] **Revisar as perguntas da apresentação** (`questions`, nas 26 lições). Em 2026-12 foram redistribuídas pelos dias da semana (campo `d`), com perguntas novas sobre os textos de cada dia, escritas sem a revista em mãos.
 - [ ] **Revisar as perguntas extras do jogo** (`questions_game` e `tf_game` nas 13 lições). Foram escritas a partir do `data/` e dos textos bíblicos e ainda não foram conferidas com a revista.
