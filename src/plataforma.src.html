@@ -498,7 +498,9 @@ const MONTHS={janeiro:0,fevereiro:1,"março":2,abril:3,maio:4,junho:5,julho:6,ag
 const MNAMES=Object.keys(MONTHS);
 const DAYNAMES=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
 function lDate(l){const m=l.date.match(/(\d+)\s+de\s+([a-zç]+)/i);return m?new Date(+DATA.capa.year||2026,MONTHS[m[2].toLowerCase()],+m[1]):null}
-function currentN(){const t=new Date();t.setHours(0,0,0,0);let n=LESSONS[0].n;for(const l of LESSONS){const d=lDate(l);if(d&&d<=t)n=l.n}return n}
+/* Lição "desta semana". Pré-adolescentes: a partir do sábado da aula. Adolescentes (dates "semana"): a semana de
+   estudo vem antes da aula, então a lição vale desde o domingo depois da aula anterior (no sábado ainda é a lição dada no dia). */
+function currentN(){const t=new Date();t.setHours(0,0,0,0);const off=DATA.capa&&DATA.capa.dates==="semana"?6:0;let n=LESSONS[0].n;for(const l of LESSONS){const b=lDate(l);if(!b)continue;const d=new Date(b);d.setDate(d.getDate()-off);if(d<=t)n=l.n}return n}
 
 /* ---------- utilidades ---------- */
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
